@@ -24,6 +24,7 @@ struct GestaltTab: View {
             didBootstrap = true
             group = wq.getAppGroup()
         }
+        .toolbar(.visible, for: .tabBar)
         .overlay {
             if mgr.shouldRespring {
                 RespringView()

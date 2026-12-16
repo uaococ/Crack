@@ -1,20 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  RootView.swift
-//  Crack root: Gestalt / Tools / Backups / About tabs, first-run welcome.
+//  Crack root: Gestalt / Tools / Backups / About tabs.
 //
 
 import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
-    @AppStorage("Facet.acceptedWelcome.v2") private var acceptedWelcome = false
     @State private var tab = 0
 
     var body: some View {
         TabView(selection: $tab) {
             GestaltTab()
-                .tabItem { Label("Gestalt", image: "GestaltMark") }
+                .tabItem { Label("Gestalt", systemImage: "slider.horizontal.3") }
                 .tag(0)
             NavigationStack { ToolsView() }
                 .tabItem { Label(L("Tools"), systemImage: "square.grid.2x2") }
@@ -28,9 +27,6 @@ struct RootView: View {
         }
         .tint(.blue)
         .task { await model.bootstrap() }
-        .sheet(isPresented: Binding(get: { !acceptedWelcome }, set: { _ in })) {
-            WelcomeView { acceptedWelcome = true }
-        }
         .fullScreenCover(isPresented: $model.isRespringing) {
             RespringView()
                 .brightness(-1.0)
