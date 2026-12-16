@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  RootView.swift
-//  Crack root: Gestalt / Tools / Backups / About tabs.
+//  Crack root: WQ / hotd0g / Backups / About tabs.
 //
 
 import SwiftUI
@@ -13,10 +13,10 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $tab) {
             GestaltTab()
-                .tabItem { Label("Gestalt", systemImage: "slider.horizontal.3") }
+                .tabItem { Label("WQ", systemImage: "slider.horizontal.3") }
                 .tag(0)
             NavigationStack { ToolsView() }
-                .tabItem { Label(L("Tools"), systemImage: "square.grid.2x2") }
+                .tabItem { Label("hotd0g", systemImage: "square.grid.2x2") }
                 .tag(1)
             NavigationStack { BackupsView() }
                 .tabItem { Label(L("Backups"), systemImage: "clock.arrow.circlepath") }
@@ -27,10 +27,12 @@ struct RootView: View {
         }
         .tint(.blue)
         .task { await model.bootstrap() }
-        .fullScreenCover(isPresented: $model.isRespringing) {
-            RespringView()
-                .brightness(-1.0)
-                .ignoresSafeArea()
+        .overlay {
+            if model.isRespringing {
+                RespringView()
+                    .brightness(-1.0)
+                    .ignoresSafeArea()
+            }
         }
     }
 }
