@@ -1,0 +1,491 @@
+//
+//  CSStoreEngine.swift
+//  Gestalt
+//
+//  [Experimental / 测试特性] High-speed LaunchServices CSStore2 ("bdsl") container &
+//  localized display-name engine with automatic fallback to pathleak.
+//
+
+import Foundation
+
+struct CSStoreSnapshot {
+    let storePath: String
+    let layoutLabel: String
+    let hasBundleIDMap: Bool
+    let appContainers: [String: String]      // "/var/mobile/Containers/Data/Application/<UUID>" -> bundleID ("" in salvage mode)
+    let pluginContainers: [String: String]   // "/var/mobile/Containers/Data/PluginKitPlugin/<UUID>" -> bundleID ("" in salvage mode)
+    let appGroups: [String]                  // "/var/mobile/Containers/Shared/AppGroup/<UUID>"
+    let daemonContainers: [String]           // "/var/mobile/Containers/Data/InternalDaemon/<UUID>"
+    let displayNames: [String: String]
+    let bundleNames: [String: String]
+    let loadedAt: Date
+}
+
+final class CSStoreEngine {
+    static let shared = CSStoreEngine()
+    static let fastScanDefaultsKey = "useCSStoreFastScan"
+
+    private let stateLock = NSLock()
+    private let cachedStorePathKey = "gestalt_csstore_path_v1"
+    private var currentSnapshot: CSStoreSnapshot?
+    private var lastStatSig: String = ""
+    private var didMissInCurrentSession = false
+    private var didQueryMCM = false
+    private var cachedMCMByRoot: [String: [String]] = [:]
+
+    private init() {}
+
+
+    var isFastScanEnabled: Bool {
+        if UserDefaults.standard.object(forKey: Self.fastScanDefaultsKey) == nil {
+            return true
+        }
+        return UserDefaults.standard.bool(forKey: Self.fastScanDefaultsKey)
+    }
+
+    static func normalizeVarPath(_ rawPath: String) -> String {
+        var p = (rawPath as NSString).standardizingPath
+        if p.hasPrefix("/private/var/") {
+            p = String(p.dropFirst(8))
+        }
+        return p
+    }
+
+    private func probeMaxInode() -> UInt64 {
+        let probeURL = fm.temporaryDirectory.appendingPathComponent(".cs_probe_\(UUID().uuidString)")
+        defer { try? fm.removeItem(at: probeURL) }
+        do {
+            try "1".write(to: probeURL, atomically: true, encoding: .utf8)
+            var st = stat()
+            if stat(probeURL.path, &st) == 0, st.st_ino > 0 {
+                return st.st_ino + 4096
+            }
+        } catch {}
+        return 20_000_000
+    }
+
+    private func statSignature(at path: String) -> (sig: String, size: Int64)? {
+        var st = stat()
+        guard stat(path, &st) == 0, (st.st_mode & S_IFMT) == S_IFREG else { return nil }
+        let sig = "\(st.st_dev):\(st.st_ino):\(st.st_size):\(st.st_mtimespec.tv_sec):\(st.st_mtimespec.tv_nsec)"
+        return (sig, st.st_size)
+    }
+
+    private func pickNewestStore(inCachesDir cachesDir: String) -> String? {
+        guard let entries = try? fm.contentsOfDirectory(atPath: cachesDir) else { return nil }
+        var bestPath: String?
+        var bestSec: Int = -1
+        var bestNsec: Int = -1
+        for name in entries where name.hasPrefix("com.apple.LaunchServices-") && name.hasSuffix(".csstore") {
+            let full = (cachesDir as NSString).appendingPathComponent(name)
+            var st = stat()
+            guard stat(full, &st) == 0,
+                  (st.st_mode & S_IFMT) == S_IFREG,
+                  st.st_size >= 0x1000,
+                  st.st_size <= 64 * 1024 * 1024 else { continue }
+            if st.st_mtimespec.tv_sec > bestSec ||
+                (st.st_mtimespec.tv_sec == bestSec && st.st_mtimespec.tv_nsec > bestNsec) {
+                bestSec = st.st_mtimespec.tv_sec
+                bestNsec = st.st_mtimespec.tv_nsec
+                bestPath = full
+            }
+        }
+        return bestPath
+    }
+
+    private func filterExistingPaths(_ paths: [String]) -> [String] {
+        var out: [String] = []
+        out.reserveCapacity(paths.count)
+        var st = stat()
+        for p in paths {
+            if lstat(p, &st) != 0 && errno == ENOENT {
+                let priv = "/private" + p
+                if lstat(priv, &st) != 0 && errno == ENOENT {
+                    continue
+                }
+            }
+            out.append(p)
+        }
+        return out
+    }
+
+    @discardableResult
+    func loadSnapshot(allowInodeDiscovery: Bool = true) -> CSStoreSnapshot? {
+        guard isFastScanEnabled else { return nil }
+
+        stateLock.lock()
+        defer { stateLock.unlock() }
+
+        var candidatePath = UserDefaults.standard.string(forKey: cachedStorePathKey)
+        if let existingSnap = currentSnapshot, let existingPath = candidatePath {
+            let cachesDir = (existingPath as NSString).deletingLastPathComponent
+            let wasActive = wq.hasActiveAccess(path: cachesDir)
+            if !wasActive {
+                _ = wq.grantAccess(path: cachesDir, requireWrite: false)
+            }
+            defer {
+                if !wasActive { wq.releaseAccess(path: cachesDir) }
+            }
+            if let newest = pickNewestStore(inCachesDir: cachesDir),
+               let info = statSignature(at: newest),
+               newest == existingSnap.storePath && info.sig == lastStatSig {
+                return existingSnap
+            }
+        }
+
+        // Try cached InternalDaemon Caches directory first
+        if let saved = candidatePath, !saved.isEmpty {
+            let cachesDir = (saved as NSString).deletingLastPathComponent
+            let libraryDir = (cachesDir as NSString).deletingLastPathComponent
+            let containerRoot = libraryDir.hasSuffix("/Library") ? (libraryDir as NSString).deletingLastPathComponent : ""
+            var tempGrants: [String] = []
+            func tryGrant(_ p: String) -> Bool {
+                guard !p.isEmpty else { return false }
+                if fm.isReadableFile(atPath: p) || wq.hasActiveAccess(path: p) { return true }
+                if wq.grantAccess(path: p, requireWrite: false).0 {
+                    tempGrants.append(p)
+                    return true
+                }
+                return false
+            }
+            let granted = tryGrant(cachesDir) || tryGrant(containerRoot)
+            if granted {
+                let refreshed = pickNewestStore(inCachesDir: cachesDir) ?? saved
+                if !fm.isReadableFile(atPath: refreshed) {
+                    _ = tryGrant(refreshed)
+                }
+                if let snap = readAndParseStore(at: refreshed) {
+                    for g in tempGrants.reversed() { wq.releaseAccess(path: g) }
+                    currentSnapshot = snap
+                    UserDefaults.standard.set(refreshed, forKey: cachedStorePathKey)
+                    return snap
+                }
+            }
+            for g in tempGrants.reversed() { wq.releaseAccess(path: g) }
+            candidatePath = nil
+        }
+
+        guard allowInodeDiscovery, !didMissInCurrentSession else { return currentSnapshot }
+
+        let t0 = CFAbsoluteTimeGetCurrent()
+        let maxInode = probeMaxInode()
+        let candidates = csstore_scan_latest_paths(maxInode)
+        guard !candidates.isEmpty else {
+            didMissInCurrentSession = true
+            print("(csstore) top-down inode scan did not locate LaunchServices .csstore (cached miss for session)")
+            return nil
+        }
+
+        for discovered in candidates {
+            let cachesDir = (discovered as NSString).deletingLastPathComponent
+            let libraryDir = (cachesDir as NSString).deletingLastPathComponent
+            let containerRoot = libraryDir.hasSuffix("/Library") ? (libraryDir as NSString).deletingLastPathComponent : ""
+
+            var newlyGrantedPaths: [String] = []
+            func ensureAccess(_ p: String) -> Bool {
+                guard !p.isEmpty else { return false }
+                if fm.isReadableFile(atPath: p) || wq.hasActiveAccess(path: p) { return true }
+                if wq.grantAccess(path: p, requireWrite: false).0 {
+                    newlyGrantedPaths.append(p)
+                    return true
+                }
+                return false
+            }
+
+            var granted = fm.isReadableFile(atPath: cachesDir) || wq.hasActiveAccess(path: cachesDir)
+            if !granted && discovered.contains("/Containers/") {
+                granted = ensureAccess(cachesDir)
+                if !granted && !containerRoot.isEmpty {
+                    granted = ensureAccess(containerRoot)
+                }
+            }
+
+            let targetFile = granted ? (pickNewestStore(inCachesDir: cachesDir) ?? discovered) : discovered
+            if !fm.isReadableFile(atPath: targetFile) && targetFile.contains("/Containers/") {
+                if !containerRoot.isEmpty {
+                    _ = ensureAccess(containerRoot)
+                }
+                if !fm.isReadableFile(atPath: targetFile) {
+                    _ = ensureAccess(targetFile)
+                }
+            }
+
+            let parsedSnap = readAndParseStore(at: targetFile)
+            for p in newlyGrantedPaths.reversed() {
+                wq.releaseAccess(path: p)
+            }
+
+            if let snap = parsedSnap {
+                currentSnapshot = snap
+                UserDefaults.standard.set(targetFile, forKey: cachedStorePathKey)
+                let elapsedMs = Int((CFAbsoluteTimeGetCurrent() - t0) * 1000)
+                print(GL("[*] (csstore) 已通过 CSStore2 (\(snap.layoutLabel)) 加载容器图谱：\(snap.appContainers.count) 个应用, \(snap.pluginContainers.count) 个插件, \(snap.appGroups.count) 个共享组（路径: \(targetFile), 耗时 \(elapsedMs)ms）"))
+                return snap
+            } else {
+                print(GL("(csstore) 候选文件无法读取或解析失败: \(targetFile)"))
+            }
+        }
+
+        didMissInCurrentSession = true
+        return nil
+    }
+
+    // MARK: - Schema-Independent CSStore2 ("bdsl" + NSURL Bookmark TLV) Fallback
+
+    private static func isHexASCII(_ b: UInt8) -> Bool {
+        return (b >= 0x30 && b <= 0x39) || (b >= 0x41 && b <= 0x46) || (b >= 0x61 && b <= 0x66)
+    }
+
+    private static func parseUUID36(_ ptr: UnsafePointer<UInt8>) -> String? {
+        for idx in 0..<36 {
+            let b = ptr[idx]
+            if idx == 8 || idx == 13 || idx == 18 || idx == 23 {
+                if b != 0x2D { return nil }
+            } else if !isHexASCII(b) {
+                return nil
+            }
+        }
+        var upper = [UInt8](repeating: 0, count: 36)
+        for idx in 0..<36 {
+            let b = ptr[idx]
+            upper[idx] = (b >= 0x61 && b <= 0x66) ? (b - 32) : b
+        }
+        return String(bytes: upper, encoding: .ascii)
+    }
+
+    private static func salvageFromCSStoreBytes(_ data: Data) -> (apps: [String], plugins: [String], groups: [String], daemons: [String]) {
+        var apps = Set<String>()
+        var plugins = Set<String>()
+        var groups = Set<String>()
+        var daemons = Set<String>()
+
+        let slashApp = Array("/Containers/Data/Application/".utf8)
+        let slashPlug = Array("/Containers/Data/PluginKitPlugin/".utf8)
+        let slashDaemon = Array("/Containers/Data/InternalDaemon/".utf8)
+        let slashGroup = Array("/Containers/Shared/AppGroup/".utf8)
+
+        // Universal NSURL minimalBookmark ("book") TLV path component signatures:
+        // [uint32 len][uint32 type = 0x00000101][4-byte padded UTF-8][0x24 00 00 00 01 01 00 00][36-byte UUID]
+        let tlvData: [UInt8] = [0x04, 0, 0, 0, 1, 1, 0, 0, 0x44, 0x61, 0x74, 0x61]
+        let tlvApp: [UInt8] = tlvData + [0x0b, 0, 0, 0, 1, 1, 0, 0, 0x41, 0x70, 0x70, 0x6c, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x00, 0x24, 0, 0, 0, 1, 1, 0, 0]
+        let tlvPlug: [UInt8] = tlvData + [0x0f, 0, 0, 0, 1, 1, 0, 0, 0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x4b, 0x69, 0x74, 0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x00, 0x24, 0, 0, 0, 1, 1, 0, 0]
+        let tlvDaemon: [UInt8] = tlvData + [0x0e, 0, 0, 0, 1, 1, 0, 0, 0x49, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x44, 0x61, 0x65, 0x6d, 0x6f, 0x6e, 0x00, 0x00, 0x24, 0, 0, 0, 1, 1, 0, 0]
+        let tlvSharedGroup: [UInt8] = [0x06, 0, 0, 0, 1, 1, 0, 0, 0x53, 0x68, 0x61, 0x72, 0x65, 0x64, 0x00, 0x00, 0x08, 0, 0, 0, 1, 1, 0, 0, 0x41, 0x70, 0x70, 0x47, 0x72, 0x6f, 0x75, 0x70, 0x24, 0, 0, 0, 1, 1, 0, 0]
+
+        data.withUnsafeBytes { rawBuf in
+            guard let base = rawBuf.bindMemory(to: UInt8.self).baseAddress else { return }
+            let n = rawBuf.count
+            guard n > 96 else { return }
+
+            func matches(_ offset: Int, _ pattern: [UInt8]) -> Bool {
+                guard offset + pattern.count + 36 <= n else { return false }
+                return memcmp(base.advanced(by: offset), pattern, pattern.count) == 0
+            }
+
+            var i = 0
+            let limit = n - 64
+            while i <= limit {
+                let b = base[i]
+                if b == 0x2F && base[i + 1] == 0x43 { // "/C"
+                    if matches(i, slashApp), let u = parseUUID36(base.advanced(by: i + slashApp.count)) {
+                        apps.insert("/var/mobile/Containers/Data/Application/" + u)
+                        i += slashApp.count + 36
+                        continue
+                    } else if matches(i, slashPlug), let u = parseUUID36(base.advanced(by: i + slashPlug.count)) {
+                        plugins.insert("/var/mobile/Containers/Data/PluginKitPlugin/" + u)
+                        i += slashPlug.count + 36
+                        continue
+                    } else if matches(i, slashGroup), let u = parseUUID36(base.advanced(by: i + slashGroup.count)) {
+                        groups.insert("/var/mobile/Containers/Shared/AppGroup/" + u)
+                        i += slashGroup.count + 36
+                        continue
+                    } else if matches(i, slashDaemon), let u = parseUUID36(base.advanced(by: i + slashDaemon.count)) {
+                        daemons.insert("/var/mobile/Containers/Data/InternalDaemon/" + u)
+                        i += slashDaemon.count + 36
+                        continue
+                    }
+                } else if b == 0x04 && base[i + 4] == 1 && base[i + 5] == 1 {
+                    if matches(i, tlvApp), let u = parseUUID36(base.advanced(by: i + tlvApp.count)) {
+                        apps.insert("/var/mobile/Containers/Data/Application/" + u)
+                        i += tlvApp.count + 36
+                        continue
+                    } else if matches(i, tlvPlug), let u = parseUUID36(base.advanced(by: i + tlvPlug.count)) {
+                        plugins.insert("/var/mobile/Containers/Data/PluginKitPlugin/" + u)
+                        i += tlvPlug.count + 36
+                        continue
+                    } else if matches(i, tlvDaemon), let u = parseUUID36(base.advanced(by: i + tlvDaemon.count)) {
+                        daemons.insert("/var/mobile/Containers/Data/InternalDaemon/" + u)
+                        i += tlvDaemon.count + 36
+                        continue
+                    }
+                } else if b == 0x06 && base[i + 4] == 1 && base[i + 5] == 1 {
+                    if matches(i, tlvSharedGroup), let u = parseUUID36(base.advanced(by: i + tlvSharedGroup.count)) {
+                        groups.insert("/var/mobile/Containers/Shared/AppGroup/" + u)
+                        i += tlvSharedGroup.count + 36
+                        continue
+                    }
+                }
+                i += 1
+            }
+        }
+        return (Array(apps), Array(plugins), Array(groups), Array(daemons))
+    }
+
+    private func readAndParseStore(at storePath: String) -> CSStoreSnapshot? {
+        guard let before = statSignature(at: storePath),
+              before.size >= 0x1000,
+              before.size <= 64 * 1024 * 1024,
+              let data = try? Data(contentsOf: URL(fileURLWithPath: storePath)),
+              let after = statSignature(at: storePath),
+              before.sig == after.sig else {
+            return nil
+        }
+
+        let salvaged = Self.salvageFromCSStoreBytes(data)
+        let filteredDaemons = filterExistingPaths(salvaged.daemons).sorted()
+
+        if let raw = csstore_parse_data(data),
+           let rawApps = raw["appContainers"] as? [String: String],
+           let rawPlugins = raw["pluginContainers"] as? [String: String],
+           let rawGroups = raw["appGroups"] as? [String],
+           let disp = raw["displayNames"] as? [String: String],
+           let bnames = raw["bundleNames"] as? [String: String],
+           let layout = raw["layout"] as? String {
+            let validAppPaths = Set(filterExistingPaths(Array(rawApps.keys)))
+            let filteredApps = rawApps.filter { validAppPaths.contains($0.key) }
+
+            let validPluginPaths = Set(filterExistingPaths(Array(rawPlugins.keys)))
+            let filteredPlugins = rawPlugins.filter { validPluginPaths.contains($0.key) }
+
+            let mergedGroups = Set(rawGroups).union(salvaged.groups)
+            let filteredGroups = filterExistingPaths(Array(mergedGroups)).sorted()
+
+            if !filteredApps.isEmpty {
+                lastStatSig = before.sig
+                return CSStoreSnapshot(
+                    storePath: storePath,
+                    layoutLabel: layout,
+                    hasBundleIDMap: true,
+                    appContainers: filteredApps,
+                    pluginContainers: filteredPlugins,
+                    appGroups: filteredGroups,
+                    daemonContainers: filteredDaemons,
+                    displayNames: disp,
+                    bundleNames: bnames,
+                    loadedAt: Date()
+                )
+            }
+        }
+
+        // Schema-independent fallback for iOS 26.3.x / newer CSStore2 struct revisions:
+        // extracts verified container UUIDs directly from the CSStore string pool & NSURL bookmarks.
+        let salvagedApps = filterExistingPaths(salvaged.apps)
+        guard salvagedApps.count >= 2 else { return nil }
+        let salvagedPlugins = filterExistingPaths(salvaged.plugins)
+        let salvagedGroups = filterExistingPaths(salvaged.groups).sorted()
+
+        var appDict: [String: String] = [:]
+        appDict.reserveCapacity(salvagedApps.count)
+        for p in salvagedApps { appDict[p] = "" }
+
+        var pluginDict: [String: String] = [:]
+        pluginDict.reserveCapacity(salvagedPlugins.count)
+        for p in salvagedPlugins { pluginDict[p] = "" }
+
+        lastStatSig = before.sig
+        return CSStoreSnapshot(
+            storePath: storePath,
+            layoutLabel: "bookmark-salvage",
+            hasBundleIDMap: false,
+            appContainers: appDict,
+            pluginContainers: pluginDict,
+            appGroups: salvagedGroups,
+            daemonContainers: filteredDaemons,
+            displayNames: [:],
+            bundleNames: [:],
+            loadedAt: Date()
+        )
+    }
+
+    // MARK: - Public Queries
+
+    private func loadMCMIfNeeded() -> [String: [String]] {
+        stateLock.lock()
+        if didQueryMCM {
+            let copy = cachedMCMByRoot
+            stateLock.unlock()
+            return copy
+        }
+        stateLock.unlock()
+
+        let raw = csstore_mcm_list_containers() ?? [:]
+        stateLock.lock()
+        didQueryMCM = true
+        cachedMCMByRoot = raw
+        stateLock.unlock()
+        return raw
+    }
+
+    func containerPaths(forRoot rootPath: String) -> [String]? {
+        guard isFastScanEnabled else { return nil }
+        let normRoot = Self.normalizeVarPath(rootPath)
+
+        // 1. Instant containermanager query (<5ms on builds where containermanagerd permits listing)
+        let mcm = loadMCMIfNeeded()
+        if let mcmPaths = mcm[normRoot], mcmPaths.count > 1 {
+            return mcmPaths
+        }
+
+        // 2. LaunchServices CSStore2 ("bdsl") binary store
+        let supportedRoots: Set<String> = [
+            "/var/mobile/Containers/Data/Application",
+            "/var/mobile/Containers/Data/PluginKitPlugin",
+            "/var/mobile/Containers/Shared/AppGroup",
+            "/var/mobile/Containers/Data/InternalDaemon"
+        ]
+        guard supportedRoots.contains(normRoot),
+              let snap = loadSnapshot(allowInodeDiscovery: true) else {
+            return nil
+        }
+        switch normRoot {
+        case "/var/mobile/Containers/Data/Application":
+            return snap.appContainers.keys.sorted()
+        case "/var/mobile/Containers/Data/PluginKitPlugin":
+            return snap.pluginContainers.isEmpty ? nil : snap.pluginContainers.keys.sorted()
+        case "/var/mobile/Containers/Shared/AppGroup":
+            return snap.appGroups.count >= 5 ? snap.appGroups : nil
+        case "/var/mobile/Containers/Data/InternalDaemon":
+            return snap.daemonContainers.count >= 2 ? snap.daemonContainers : nil
+        default:
+            return nil
+        }
+    }
+
+    func bundleID(forContainerPath path: String, allowDiscovery: Bool = false) -> String? {
+        let norm = Self.normalizeVarPath(path)
+        guard let snap = loadSnapshot(allowInodeDiscovery: allowDiscovery),
+              snap.hasBundleIDMap else { return nil }
+        if let appBID = snap.appContainers[norm], !appBID.isEmpty {
+            return appBID
+        }
+        if let plugBID = snap.pluginContainers[norm], !plugBID.isEmpty {
+            return plugBID
+        }
+        return nil
+    }
+
+    /// Returns `(snapshotLoaded, matchedContainerPath)`. When `snapshotLoaded == true` and
+    /// `matchedContainerPath == nil`, the app is definitively not installed in LaunchServices,
+    /// avoiding any slow fallback xattr scan.
+    func lookupAppContainer(forBundleID bundleID: String) -> (Bool, String?) {
+        guard let snap = loadSnapshot(allowInodeDiscovery: true),
+              snap.hasBundleIDMap else {
+            return (false, nil)
+        }
+        let hit = snap.appContainers.first(where: { $0.value.caseInsensitiveCompare(bundleID) == .orderedSame })?.key
+        return (true, hit)
+    }
+
+
+
+}

@@ -38,10 +38,10 @@ final class AppModel: ObservableObject {
     @Published var diagnostics = ""
     @Published var isRespringing = false
 
-    /// Present the WebKit-based NeoSpring respring (ported from GestaltX).
+    /// Present the Gestalt respring view (direct trigger, no waiting wrapper).
     func respring() {
         guard !isRespringing else { return }
-        FacetLog.shared.append("[springboard] respring requested (NeoSpring)")
+        FacetLog.shared.append("[springboard] respring requested (Gestalt)")
         isRespringing = true
     }
 

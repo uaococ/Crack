@@ -1,0 +1,5531 @@
+{
+  "sourceLanguage": "zh-Hans",
+  "strings": {
+    "%@ 你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 参数。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n\nYou can select \"Rebuild Clean Factory Cache\" below to let iOS regenerate 100%% genuine factory parameters directly from logic board hardware fuses on reboot."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 参数。"
+          }
+        }
+      }
+    },
+    "(csstore) 候选文件无法读取或解析失败: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(csstore) Failed to read or parse candidate file: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(csstore) 候选文件无法读取或解析失败: %@"
+          }
+        }
+      }
+    },
+    "(wq) Mach-O 签名段解析到 %lld 个 App Group": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) Parsed %lld App Groups from Mach-O code signature"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) Mach-O 签名段解析到 %lld 个 App Group"
+          }
+        }
+      }
+    },
+    "(wq) SecTask 读取到 %lld 个已签名 App Group": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) Read %lld signed App Groups via SecTask"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) SecTask 读取到 %lld 个已签名 App Group"
+          }
+        }
+      }
+    },
+    "(wq) 当前使用 App Group：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) Active App Group: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) 当前使用 App Group：%@"
+          }
+        }
+      }
+    },
+    "(wq) 未找到可直接打开的 App Group 容器，回退使用首个签名项：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) No directly accessible App Group container found; falling back to first signed entry: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(wq) 未找到可直接打开的 App Group 容器，回退使用首个签名项：%@"
+          }
+        }
+      }
+    },
+    "80% 充电上限": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "80% Limit"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "80% 充电上限"
+          }
+        }
+      }
+    },
+    "80% 充电上限底层槽位 (80ChargeLimit)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "80% Limit Slot (80ChargeLimit)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "80% 充电上限底层槽位 (80ChargeLimit)"
+          }
+        }
+      }
+    },
+    "<Data: %lld 字节>": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<Data: %lld bytes>"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<Data: %lld 字节>"
+          }
+        }
+      }
+    },
+    "<Dict: %lld 项>": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<Dict: %lld items>"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<Dict: %lld 项>"
+          }
+        }
+      }
+    },
+    "<已变更 %lld 个字节>": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<Changed %lld bytes>"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "<已变更 %lld 个字节>"
+          }
+        }
+      }
+    },
+    "AOD 鲜艳度": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AOD Vibrancy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AOD 鲜艳度"
+          }
+        }
+      }
+    },
+    "Apple Pencil 底层槽位": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Pencil Hardware Slot"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Pencil 底层槽位"
+          }
+        }
+      }
+    },
+    "Apple Pencil 支持": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Pencil Support"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Pencil 支持"
+          }
+        }
+      }
+    },
+    "Apple 内部安装模式": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Internal Install Mode"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 内部安装模式"
+          }
+        }
+      }
+    },
+    "Apple 智能底层槽位 (GenerativeModelSystems)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence Slot (GenerativeModelSystems)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能底层槽位 (GenerativeModelSystems)"
+          }
+        }
+      }
+    },
+    "BasebandRegionSKU（基带射频参数，篡改可致基带死锁）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BasebandRegionSKU (Baseband RF SKU — tampering may brick cellular baseband)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BasebandRegionSKU（基带射频参数，篡改可致基带死锁）"
+          }
+        }
+      }
+    },
+    "CacheData 长度 (%lld 字节) 与系统库计算的精确长度 (%lld 字节，%lld 槽位) 不一致，拒绝修改！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CacheData size (%lld bytes) does not match exact size calculated from system library (%lld bytes, %lld slots); modification refused!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CacheData 长度 (%lld 字节) 与系统库计算的精确长度 (%lld 字节，%lld 槽位) 不一致，拒绝修改！"
+          }
+        }
+      }
+    },
+    "CacheData[0x%X] · 槽位 %d (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CacheData[0x%X] · Slot %d (%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CacheData[0x%X] · 槽位 %d (%@)"
+          }
+        }
+      }
+    },
+    "FaceTime 空间音频": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spatial FaceTime Audio"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FaceTime 空间音频"
+          }
+        }
+      }
+    },
+    "FaceTime 空间音频 (spatial-facetime-audio)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spatial FaceTime Audio (spatial-facetime-audio)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FaceTime 空间音频 (spatial-facetime-audio)"
+          }
+        }
+      }
+    },
+    "FaceTime 空间音频（属于 CacheData 二进制槽位，请直接使用主界面对应开关）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spatial FaceTime Audio (CacheData binary slot — use the dedicated toggle on Tweaks)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FaceTime 空间音频（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"
+          }
+        }
+      }
+    },
+    "MobileGestalt 文件缺少 CacheUUID 字段，拒绝修改。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileGestalt plist is missing CacheUUID; modification refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileGestalt 文件缺少 CacheUUID 字段，拒绝修改。"
+          }
+        }
+      }
+    },
+    "MobileGestalt 文件缺少二进制 CacheData 字段，拒绝修改。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileGestalt plist is missing binary CacheData; modification refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileGestalt 文件缺少二进制 CacheData 字段，拒绝修改。"
+          }
+        }
+      }
+    },
+    "PWM 调光底层槽位 (PulseWidthMaximization)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PWM Dimming Slot (PulseWidthMaximization)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PWM 调光底层槽位 (PulseWidthMaximization)"
+          }
+        }
+      }
+    },
+    "PWM 调光开关": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PWM Dimming Toggle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PWM 调光开关"
+          }
+        }
+      }
+    },
+    "RegionInfo（iOS 27 非缓存键，注入将触发开机缓存重置）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RegionInfo (iOS 27 non-cached key — injecting triggers boot cache rebuild)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RegionInfo（iOS 27 非缓存键，注入将触发开机缓存重置）"
+          }
+        }
+      }
+    },
+    "RegionalBehaviorChinaBrick（非缓存硬件键，注入将触发开机重置）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RegionalBehaviorChinaBrick (non-cached hardware key — injecting triggers boot reset)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RegionalBehaviorChinaBrick（非缓存硬件键，注入将触发开机重置）"
+          }
+        }
+      }
+    },
+    "WSKU（无线电射频校准数据，篡改可致 Wi-Fi/蓝牙瘫痪）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WSKU (Wireless RF calibration data — tampering may break Wi-Fi/Bluetooth)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WSKU（无线电射频校准数据，篡改可致 Wi-Fi/蓝牙瘫痪）"
+          }
+        }
+      }
+    },
+    "WifiAntennaSKUVersion（天线校准参数，禁止篡改）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WifiAntennaSKUVersion (Antenna calibration data — do not modify)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WifiAntennaSKUVersion（天线校准参数，禁止篡改）"
+          }
+        }
+      }
+    },
+    "[!] (mg-cache) 修改后自检未通过，拒绝修改：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) Post-patch self-check failed; modification refused: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) 修改后自检未通过，拒绝修改：%@"
+          }
+        }
+      }
+    },
+    "[!] (mg-cache) 拒绝修改 green-tea：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) Refused to modify green-tea: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) 拒绝修改 green-tea：%@"
+          }
+        }
+      }
+    },
+    "[!] (mg-cache) 拒绝修改 wapi：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) Refused to modify wapi: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) 拒绝修改 wapi：%@"
+          }
+        }
+      }
+    },
+    "[!] (mg-cache) 本机动态解析未通过，已锁定二进制缓存修改：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) Dynamic on-device resolution failed; binary cache editing locked: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[!] (mg-cache) 本机动态解析未通过，已锁定二进制缓存修改：%@"
+          }
+        }
+      }
+    },
+    "[*] (csstore) 已通过 CSStore2 (%@) 加载容器图谱：%lld 个应用, %lld 个插件, %lld 个共享组（路径: %@, 耗时 %lldms）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] (csstore) Loaded container graph via CSStore2 (%@): %lld apps, %lld plugins, %lld App Groups (path: %@, %lldms)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] (csstore) 已通过 CSStore2 (%@) 加载容器图谱：%lld 个应用, %lld 个插件, %lld 个共享组（路径: %@, 耗时 %lldms）"
+          }
+        }
+      }
+    },
+    "[*] (mg-cache) 本机动态解析成功：UUID=%@, 槽位=%d (%d字节), green-tea=0x%X, not-green-tea=0x%X, wapi=%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] (mg-cache) Dynamic on-device resolution succeeded: UUID=%@, Slots=%d (%d bytes), green-tea=0x%X, not-green-tea=0x%X, wapi=%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] (mg-cache) 本机动态解析成功：UUID=%@, 槽位=%d (%d字节), green-tea=0x%X, not-green-tea=0x%X, wapi=%@"
+          }
+        }
+      }
+    },
+    "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (%@)！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] (mg-vault) App reinstall detected; losslessly recovered Factory Backup (%@) from system vault!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (%@)！"
+          }
+        }
+      }
+    },
+    "[*] 运行环境：%@ %@，设备标识符：%@ (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] Environment: %@ %@, Device Identifier: %@ (%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[*] 运行环境：%@ %@，设备标识符：%@ (%@)"
+          }
+        }
+      }
+    },
+    "[测试] 120Hz 触控投递槽位 (TouchDelivery120Hz)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] 120Hz Touch Delivery Slot (TouchDelivery120Hz)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 120Hz 触控投递槽位 (TouchDelivery120Hz)"
+          }
+        }
+      }
+    },
+    "[测试] 120Hz 触控采样投递": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] 120Hz Touch Sample Delivery"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 120Hz 触控采样投递"
+          }
+        }
+      }
+    },
+    "[测试] AOD 低功耗翻页帧缓冲": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] AOD Low-Power Flipbook Buffer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] AOD 低功耗翻页帧缓冲"
+          }
+        }
+      }
+    },
+    "[测试] AOD 低功耗翻页帧缓冲槽位 (AODFlipbook)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] AOD Flipbook Buffer Slot (AODFlipbook)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] AOD 低功耗翻页帧缓冲槽位 (AODFlipbook)"
+          }
+        }
+      }
+    },
+    "[测试] CarPlay Ultra 多屏车载": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] CarPlay Ultra Multi-Display"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] CarPlay Ultra 多屏车载"
+          }
+        }
+      }
+    },
+    "[测试] CarPlay Ultra 多屏车载槽位 (CarPlay2)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] CarPlay Ultra Multi-Display Slot (CarPlay2)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] CarPlay Ultra 多屏车载槽位 (CarPlay2)"
+          }
+        }
+      }
+    },
+    "[测试] CarPlay Ultra 新一代车载": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Next-Gen CarPlay Ultra"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] CarPlay Ultra 新一代车载"
+          }
+        }
+      }
+    },
+    "[测试] HDR 深度延迟渲染": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] HDR Deferred Processing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] HDR 深度延迟渲染"
+          }
+        }
+      }
+    },
+    "[测试] HDR 深度延迟渲染槽位 (HDRDeferredProcessing)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] HDR Deferred Processing Slot (HDRDeferredProcessing)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] HDR 深度延迟渲染槽位 (HDRDeferredProcessing)"
+          }
+        }
+      }
+    },
+    "[测试] P3 广色域视频录制": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] P3 Wide Color Video Recording"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] P3 广色域视频录制"
+          }
+        }
+      }
+    },
+    "[测试] P3 广色域视频录制槽位 (P3ColorspaceVideo)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] P3 Wide Color Video Slot (P3ColorspaceVideo)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] P3 广色域视频录制槽位 (P3ColorspaceVideo)"
+          }
+        }
+      }
+    },
+    "[测试] 临床助听器音频均衡": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Clinical Hearing Aid Audio EQ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 临床助听器音频均衡"
+          }
+        }
+      }
+    },
+    "[测试] 临床助听均衡器槽位 (hearingaid-audio-equalization)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Hearing Aid EQ Slot (hearingaid-audio-equalization)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 临床助听均衡器槽位 (hearingaid-audio-equalization)"
+          }
+        }
+      }
+    },
+    "[测试] 保留地区强制快门音 (KeyboardMutePreservesShutter)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Preserve Regional Shutter Sound (KeyboardMutePreservesShutter)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 保留地区强制快门音 (KeyboardMutePreservesShutter)"
+          }
+        }
+      }
+    },
+    "[测试] 动态色调映射": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Dynamic Tone Mapping"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 动态色调映射"
+          }
+        }
+      }
+    },
+    "[测试] 动态色调映射槽位 (ToneMapping)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Dynamic Tone Mapping Slot (ToneMapping)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 动态色调映射槽位 (ToneMapping)"
+          }
+        }
+      }
+    },
+    "[测试] 助听低功耗音频槽位 (hearingaid-low-energy-audio)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Hearing Aid LE Audio Slot (hearingaid-low-energy-audio)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 助听低功耗音频槽位 (hearingaid-low-energy-audio)"
+          }
+        }
+      }
+    },
+    "[测试] 助听降功耗模式槽位 (hearingaid-power-reduction)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Hearing Aid Power Reduction Slot (hearingaid-power-reduction)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 助听降功耗模式槽位 (hearingaid-power-reduction)"
+          }
+        }
+      }
+    },
+    "[测试] 地区快门音豁免槽位 (RegionalCameraShutterRelaxation)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Regional Shutter Sound Relaxation Slot (RegionalCameraShutterRelaxation)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 地区快门音豁免槽位 (RegionalCameraShutterRelaxation)"
+          }
+        }
+      }
+    },
+    "[测试] 地区相机快门音豁免": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Regional Camera Shutter Sound Relaxation"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 地区相机快门音豁免"
+          }
+        }
+      }
+    },
+    "[测试] 户外极限运动模式": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Workout Ultra Mode"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 户外极限运动模式"
+          }
+        }
+      }
+    },
+    "[测试] 户外极限运动模式槽位 (WorkoutUltraMode)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Workout Ultra Mode Slot (WorkoutUltraMode)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 户外极限运动模式槽位 (WorkoutUltraMode)"
+          }
+        }
+      }
+    },
+    "[测试] 户外高亮全天候显示": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] High-Luminance Always-On Display"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 户外高亮全天候显示"
+          }
+        }
+      }
+    },
+    "[测试] 户外高亮息屏显示槽位 (HighLuminanceAOD)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] High-Luminance AOD Slot (HighLuminanceAOD)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 户外高亮息屏显示槽位 (HighLuminanceAOD)"
+          }
+        }
+      }
+    },
+    "[测试] 日光照射时长监测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Time in Daylight Tracking"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 日光照射时长监测"
+          }
+        }
+      }
+    },
+    "[测试] 日光照射时长监测槽位 (TimeInDaylight)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Time in Daylight Slot (TimeInDaylight)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 日光照射时长监测槽位 (TimeInDaylight)"
+          }
+        }
+      }
+    },
+    "[测试] 旧机型保留强制快门音": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Preserve Mandatory Shutter on Legacy Devices"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 旧机型保留强制快门音"
+          }
+        }
+      }
+    },
+    "[测试] 旧机型保留强制快门音 (LegacyShutterPreserve)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Legacy Mandatory Shutter Slot (LegacyShutterPreserve)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 旧机型保留强制快门音 (LegacyShutterPreserve)"
+          }
+        }
+      }
+    },
+    "[测试] 旧机型智能充电截止": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Legacy Dynamic End-of-Charge"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 旧机型智能充电截止"
+          }
+        }
+      }
+    },
+    "[测试] 旧机型智能充电截止槽位 (DynamicEndOfChargeLegacyHW)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Legacy Dynamic End-of-Charge Slot (DynamicEndOfChargeLegacyHW)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 旧机型智能充电截止槽位 (DynamicEndOfChargeLegacyHW)"
+          }
+        }
+      }
+    },
+    "[测试] 旧机型电池健康详情槽位 (BatteryModelInfoLegacyHW)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Legacy Battery Health Info Slot (BatteryModelInfoLegacyHW)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 旧机型电池健康详情槽位 (BatteryModelInfoLegacyHW)"
+          }
+        }
+      }
+    },
+    "[测试] 旧机型电池循环与日期显示": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Legacy Battery Cycle Count & Date Display"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 旧机型电池循环与日期显示"
+          }
+        }
+      }
+    },
+    "[测试] 物理触感档位阻尼": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Tactile Hardware Detents"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 物理触感档位阻尼"
+          }
+        }
+      }
+    },
+    "[测试] 物理触感档位阻尼槽位 (HardwareDetents)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Hardware Detents Slot (HardwareDetents)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 物理触感档位阻尼槽位 (HardwareDetents)"
+          }
+        }
+      }
+    },
+    "[测试] 电容触敏相机控制": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Touch-Sensitive Camera Control"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 电容触敏相机控制"
+          }
+        }
+      }
+    },
+    "[测试] 电容触敏相机控制槽位 (TouchSensitiveCameraControl)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Touch-Sensitive Camera Control Slot (TouchSensitiveCameraControl)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 电容触敏相机控制槽位 (TouchSensitiveCameraControl)"
+          }
+        }
+      }
+    },
+    "[测试] 相册局部光效重绘": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Photos Local Light Effects"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 相册局部光效重绘"
+          }
+        }
+      }
+    },
+    "[测试] 相册局部光效重绘槽位 (PhotosLocalLight)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Photos Local Light Slot (PhotosLocalLight)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 相册局部光效重绘槽位 (PhotosLocalLight)"
+          }
+        }
+      }
+    },
+    "[测试] 相机微幅触觉反馈": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Camera Micro-Haptics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 相机微幅触觉反馈"
+          }
+        }
+      }
+    },
+    "[测试] 相机微幅触觉反馈槽位 (CameraHaptics)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Camera Haptics Slot (CameraHaptics)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 相机微幅触觉反馈槽位 (CameraHaptics)"
+          }
+        }
+      }
+    },
+    "[测试] 睡眠呼吸暂停风险检测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Sleep Apnea Breathing Disturbances"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 睡眠呼吸暂停风险检测"
+          }
+        }
+      }
+    },
+    "[测试] 睡眠呼吸紊乱检测槽位 (BreathingDisturbances)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Breathing Disturbances Slot (BreathingDisturbances)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 睡眠呼吸紊乱检测槽位 (BreathingDisturbances)"
+          }
+        }
+      }
+    },
+    "[测试] 离线端侧 Siri 能力": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Offline On-Device Siri Capability"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 离线端侧 Siri 能力"
+          }
+        }
+      }
+    },
+    "[测试] 离线端侧 Siri 能力槽位 (OnDeviceSiriCapability)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] On-Device Siri Capability Slot (OnDeviceSiriCapability)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 离线端侧 Siri 能力槽位 (OnDeviceSiriCapability)"
+          }
+        }
+      }
+    },
+    "[测试] 立体声视频拾音": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Stereo Audio Video Recording"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 立体声视频拾音"
+          }
+        }
+      }
+    },
+    "[测试] 立体声视频拾音槽位 (StereoAudioRecording)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Stereo Audio Recording Slot (StereoAudioRecording)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 立体声视频拾音槽位 (StereoAudioRecording)"
+          }
+        }
+      }
+    },
+    "[测试] 端侧 Siri Hub 意图路由": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] On-Device Siri Hub Intent Routing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 端侧 Siri Hub 意图路由"
+          }
+        }
+      }
+    },
+    "[测试] 端侧 Siri Hub 路由槽位 (DeviceSupportsSiriHub)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Siri Hub Routing Slot (DeviceSupportsSiriHub)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 端侧 Siri Hub 路由槽位 (DeviceSupportsSiriHub)"
+          }
+        }
+      }
+    },
+    "[测试] 端侧指令模型剪枝槽位 (InstructionFollowingPruningModels)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Instruction Model Pruning Slot (InstructionFollowingPruningModels)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 端侧指令模型剪枝槽位 (InstructionFollowingPruningModels)"
+          }
+        }
+      }
+    },
+    "[测试] 美版血氧软件限制开关": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] US (LL/A) Blood Oxygen Software Restriction"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 美版血氧软件限制开关"
+          }
+        }
+      }
+    },
+    "[测试] 美版血氧软件限制槽位 (USLegallyCompliantBloodOxygen)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] US (LL/A) Blood Oxygen Restriction Slot (USLegallyCompliantBloodOxygen)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 美版血氧软件限制槽位 (USLegallyCompliantBloodOxygen)"
+          }
+        }
+      }
+    },
+    "[测试] 超取景框空间捕获": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Spatial Over-Capture"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 超取景框空间捕获"
+          }
+        }
+      }
+    },
+    "[测试] 超取景框空间捕获槽位 (SpatialOverCapture)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Spatial Over-Capture Slot (SpatialOverCapture)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 超取景框空间捕获槽位 (SpatialOverCapture)"
+          }
+        }
+      }
+    },
+    "[测试] 高低功耗双麦并发拾音": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Concurrent Dual HP/LP Mic Capture"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 高低功耗双麦并发拾音"
+          }
+        }
+      }
+    },
+    "[测试] 高低功耗双麦并发槽位 (ConcurrentHPLPMics)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[Beta] Concurrent HP/LP Mics Slot (ConcurrentHPLPMics)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[测试] 高低功耗双麦并发槽位 (ConcurrentHPLPMics)"
+          }
+        }
+      }
+    },
+    "false (0x00 · 国行默认)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · CN CH/A default)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · 国行默认)"
+          }
+        }
+      }
+    },
+    "false (0x00 · 已解除)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · Unlocked)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · 已解除)"
+          }
+        }
+      }
+    },
+    "false (0x00 · 已解除强制音)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · Mandatory shutter lifted)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · 已解除强制音)"
+          }
+        }
+      }
+    },
+    "false (0x00 · 已解除血氧限制)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · Blood Oxygen unlocked)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · 已解除血氧限制)"
+          }
+        }
+      }
+    },
+    "false (0x00 · 强制快门音)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · Mandatory shutter sound)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · 强制快门音)"
+          }
+        }
+      }
+    },
+    "false (0x00 · 默认关闭)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · Disabled by default)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · 默认关闭)"
+          }
+        }
+      }
+    },
+    "false (0x00 · 默认隐藏)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · Hidden by default)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "false (0x00 · 默认隐藏)"
+          }
+        }
+      }
+    },
+    "green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "green-tea (CacheData binary slot — do not inject into CacheExtra)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）"
+          }
+        }
+      }
+    },
+    "green-tea（明文冲突键，禁止注入 CacheExtra）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "green-tea (plaintext conflicting key — do not inject into CacheExtra)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "green-tea（明文冲突键，禁止注入 CacheExtra）"
+          }
+        }
+      }
+    },
+    "iOS 27 音频智能 (Audio Intelligence)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Audio Intelligence"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 音频智能 (Audio Intelligence)"
+          }
+        }
+      }
+    },
+    "iOS 27 音频智能底层槽位 (Audio Intelligence)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 Audio Intelligence Slot"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 音频智能底层槽位 (Audio Intelligence)"
+          }
+        }
+      }
+    },
+    "iPad 设备模式": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad Device Mode"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad 设备模式"
+          }
+        }
+      }
+    },
+    "not-green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not-green-tea (CacheData binary slot — do not inject into CacheExtra)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not-green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）"
+          }
+        }
+      }
+    },
+    "not-green-tea（明文冲突键，禁止注入 CacheExtra）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not-green-tea (plaintext conflicting key — do not inject into CacheExtra)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not-green-tea（明文冲突键，禁止注入 CacheExtra）"
+          }
+        }
+      }
+    },
+    "true (0x01 · 保留强制音)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · Keep mandatory shutter)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 保留强制音)"
+          }
+        }
+      }
+    },
+    "true (0x01 · 允许静音)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · Mute allowed)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 允许静音)"
+          }
+        }
+      }
+    },
+    "true (0x01 · 受专利限制)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · Patent-restricted)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 受专利限制)"
+          }
+        }
+      }
+    },
+    "true (0x01 · 受限)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · Restricted)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 受限)"
+          }
+        }
+      }
+    },
+    "true (0x01 · 已启用)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · Enabled)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 已启用)"
+          }
+        }
+      }
+    },
+    "true (0x01 · 无线局域网)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · WLAN label)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 无线局域网)"
+          }
+        }
+      }
+    },
+    "true (0x01 · 显示循环/日期)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · Show cycles/dates)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 显示循环/日期)"
+          }
+        }
+      }
+    },
+    "true (0x01 · 非国行)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · Non-CN)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "true (0x01 · 非国行)"
+          }
+        }
+      }
+    },
+    "wapi 描述符存在歧义或对齐不一致，已拒绝解析。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambiguous or misaligned wapi descriptor; resolution refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wapi 描述符存在歧义或对齐不一致，已拒绝解析。"
+          }
+        }
+      }
+    },
+    "wapi（属于 CacheData 二进制槽位，禁止注入 CacheExtra）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wapi (CacheData binary slot — do not inject into CacheExtra)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wapi（属于 CacheData 二进制槽位，禁止注入 CacheExtra）"
+          }
+        }
+      }
+    },
+    "wapi（明文冲突键，禁止注入 CacheExtra）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wapi (plaintext conflicting key — do not inject into CacheExtra)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wapi（明文冲突键，禁止注入 CacheExtra）"
+          }
+        }
+      }
+    },
+    "zh.%@ 汉化修复版": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zh.%@ (Enhanced Build)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zh.%@ 汉化修复版"
+          }
+        }
+      }
+    },
+    "个人实时翻译 (Personal Translator)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Live Translation (Personal Translator)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人实时翻译 (Personal Translator)"
+          }
+        }
+      }
+    },
+    "个人实时翻译底层槽位 (Personal Translator)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personal Live Translation Slot (Personal Translator)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人实时翻译底层槽位 (Personal Translator)"
+          }
+        }
+      }
+    },
+    "中": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中"
+          }
+        }
+      }
+    },
+    "保存": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "修改前后 CacheData 校验未通过，已拒绝写入。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre/post-patch CacheData verification failed; write refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修改前后 CacheData 校验未通过，已拒绝写入。"
+          }
+        }
+      }
+    },
+    "健康": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "健康"
+          }
+        }
+      }
+    },
+    "健康高血压趋势评估 (HypertensionNotifications)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health Hypertension Notifications (HypertensionNotifications)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "健康高血压趋势评估 (HypertensionNotifications)"
+          }
+        }
+      }
+    },
+    "全天候显示 (AOD)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always-On Display (AOD)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天候显示 (AOD)"
+          }
+        }
+      }
+    },
+    "全天候显示底层槽位 (AOD)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always-On Display Low-Level Slot (AOD)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天候显示底层槽位 (AOD)"
+          }
+        }
+      }
+    },
+    "全天候显示时间": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always-On Display Time"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天候显示时间"
+          }
+        }
+      }
+    },
+    "全天候显示时间槽位 (AlwaysOnTime)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always-On Display Time Slot (AlwaysOnTime)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天候显示时间槽位 (AlwaysOnTime)"
+          }
+        }
+      }
+    },
+    "全天候显示鲜艳度槽位 (AODVibrancy)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always-On Display Vibrancy Slot (AODVibrancy)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天候显示鲜艳度槽位 (AODVibrancy)"
+          }
+        }
+      }
+    },
+    "关闭": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "内核拒绝下发沙盒扩展令牌（目标不在 containermanagerd 可授权的容器路径内）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kernel denied sandbox extension token (target is outside containermanagerd-authorizable container paths)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内核拒绝下发沙盒扩展令牌（目标不在 containermanagerd 可授权的容器路径内）"
+          }
+        }
+      }
+    },
+    "内部版本标识": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internal Build Indicator"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内部版本标识"
+          }
+        }
+      }
+    },
+    "写入文件块失败 (errno=%d)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to write file chunk (errno=%d)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写入文件块失败 (errno=%d)"
+          }
+        }
+      }
+    },
+    "写入系统文件失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to write system file: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写入系统文件失败：%@"
+          }
+        }
+      }
+    },
+    "写后描述符字节比对不一致": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Post-write file descriptor byte mismatch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写后描述符字节比对不一致"
+          }
+        }
+      }
+    },
+    "写后读回校验失败且自动回滚异常，请勿重启并前往高级设置检查缓存！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Post-write read-back verification failed and automatic rollback encountered an error. Do NOT reboot—check your cache in Advanced Settings immediately!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写后读回校验失败且自动回滚异常，请勿重启并前往高级设置检查缓存！"
+          }
+        }
+      }
+    },
+    "写后读回校验未通过（%@），已自动原位安全回滚至修改前状态！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Post-write read-back verification failed (%@); safely rolled back in place to the pre-modification state!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写后读回校验未通过（%@），已自动原位安全回滚至修改前状态！"
+          }
+        }
+      }
+    },
+    "创建查询句柄失败": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to create query handle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建查询句柄失败"
+          }
+        }
+      }
+    },
+    "创建符号链接失败": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to create symbolic link"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建符号链接失败"
+          }
+        }
+      }
+    },
+    "删除": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
+          }
+        }
+      }
+    },
+    "功能槽位 %lld (%@) 未通过 8 字节布尔有效性校验，已拒绝修改！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feature slot %lld (%@) failed 8-byte boolean validity check; modification rejected!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "功能槽位 %lld (%@) 未通过 8 字节布尔有效性校验，已拒绝修改！"
+          }
+        }
+      }
+    },
+    "动态解析失败，已拒绝修改！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic resolution failed; modification rejected!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "动态解析失败，已拒绝修改！"
+          }
+        }
+      }
+    },
+    "原位写入或物理落盘校验失败，已执行原位回滚：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In-place write or physical disk-flush verification failed; rolled back in place: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原位写入或物理落盘校验失败，已执行原位回滚：%@"
+          }
+        }
+      }
+    },
+    "原机值": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原机值"
+          }
+        }
+      }
+    },
+    "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于未修改状态）。 建议立即将原始备份同步更新为 %@ 的文件，以免后续误用旧版备份覆盖。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original backup is from an older iOS version (%@), while your device is now on %@ (current cache is unmodified stock).\n\nIt is recommended to update your Factory Backup to the stock %@ file immediately to avoid accidentally overwriting with an outdated backup later."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于未修改状态）。 建议立即将原始备份同步更新为 %@ 的文件，以免后续误用旧版备份覆盖。"
+          }
+        }
+      }
+    },
+    "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！ 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup's CacheData length (%lld bytes) does not match the current system (%lld bytes); direct write has been blocked!\n\nTap \"Rebuild Clean Stock Cache\" and reboot to safely restore 100%% factory state."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！ 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。"
+          }
+        }
+      }
+    },
+    "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup's CacheUUID (%@) does not match the current system (%@); the safety guardrail blocked direct overwriting.\n\nTap \"Rebuild Clean Stock Cache\" and reboot to safely restore 100%% factory state."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。"
+          }
+        }
+      }
+    },
+    "原始备份缺失或校验未通过！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Factory Backup missing or failed verification!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始备份缺失或校验未通过！"
+          }
+        }
+      }
+    },
+    "取消": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "台前调度": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage Manager"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "台前调度"
+          }
+        }
+      }
+    },
+    "台前调度底层槽位 (EnhancedMultitasking)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stage Manager Low-Level Slot (EnhancedMultitasking)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "台前调度底层槽位 (EnhancedMultitasking)"
+          }
+        }
+      }
+    },
+    "名称": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
+          }
+        }
+      }
+    },
+    "回滚文件失败 (errno=%d)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to roll back file (errno=%d)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回滚文件失败 (errno=%d)"
+          }
+        }
+      }
+    },
+    "图形性能等级": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphics Performance Tier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图形性能等级"
+          }
+        }
+      }
+    },
+    "地区代码 (RegionCode)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region Code (RegionCode)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地区代码 (RegionCode)"
+          }
+        }
+      }
+    },
+    "备份文件 SHA-256 完整性摘要校验未通过（预期 %@...，实际 %@...），可能已被篡改或损坏！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup file SHA-256 integrity check failed (expected %@..., got %@...); the file may be tampered with or corrupted!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份文件 SHA-256 完整性摘要校验未通过（预期 %@...，实际 %@...），可能已被篡改或损坏！"
+          }
+        }
+      }
+    },
+    "备份文件结构已损坏：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup file structure corrupted: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份文件结构已损坏：%@"
+          }
+        }
+      }
+    },
+    "多任务侧拉覆盖": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide Over Multitasking"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多任务侧拉覆盖"
+          }
+        }
+      }
+    },
+    "多任务固定分屏": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split View Multitasking"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多任务固定分屏"
+          }
+        }
+      }
+    },
+    "多任务浮动应用": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floating App Multitasking"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多任务浮动应用"
+          }
+        }
+      }
+    },
+    "多任务画中画": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picture in Picture Multitasking"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多任务画中画"
+          }
+        }
+      }
+    },
+    "大": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大"
+          }
+        }
+      }
+    },
+    "大小": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
+          }
+        }
+      }
+    },
+    "字符串 (String)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "String"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "字符串 (String)"
+          }
+        }
+      }
+    },
+    "安全拦截：禁止向目标文件原位写入 0 字节空数据！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safety Block: Writing 0-byte empty data in place to target file is prohibited!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全拦截：禁止向目标文件原位写入 0 字节空数据！"
+          }
+        }
+      }
+    },
+    "安全研究设备 (SRD)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security Research Device (SRD)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全研究设备 (SRD)"
+          }
+        }
+      }
+    },
+    "小": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小"
+          }
+        }
+      }
+    },
+    "屏幕子类型": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Subtype"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏幕子类型"
+          }
+        }
+      }
+    },
+    "屏幕子类型 (Subtype)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Subtype (Subtype)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏幕子类型 (Subtype)"
+          }
+        }
+      }
+    },
+    "已准备缓存重建！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to Rebuild Stock Cache!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已准备缓存重建！"
+          }
+        }
+      }
+    },
+    "已安全拦截不匹配的 CacheUUID 还原": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safely Blocked Mismatched CacheUUID Restore"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安全拦截不匹配的 CacheUUID 还原"
+          }
+        }
+      }
+    },
+    "已安全拦截跨 iOS 版本备份覆盖": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safely Blocked Cross-iOS-Version Backup Overwrite"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安全拦截跨 iOS 版本备份覆盖"
+          }
+        }
+      }
+    },
+    "已安全拦截长度不一致的二进制缓存还原": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safely Blocked Mismatched-Length Binary Cache Restore"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安全拦截长度不一致的二进制缓存还原"
+          }
+        }
+      }
+    },
+    "已恢复并校验参数！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Factory Parameters Restored & Verified!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢复并校验参数！"
+          }
+        }
+      }
+    },
+    "已拦截跨机型备份还原！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocked Cross-Model Backup Restore!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拦截跨机型备份还原！"
+          }
+        }
+      }
+    },
+    "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed the current MobileGestalt cache and safely archived old backups. Please [MANUALLY REBOOT YOUR DEVICE] immediately—iOS will regenerate 100% Pristine Factory Parameters from hardware fuses on boot."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。"
+          }
+        }
+      }
+    },
+    "已自动找回初始备份！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatically Recovered Initial Factory Backup!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已自动找回初始备份！"
+          }
+        }
+      }
+    },
+    "已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restored this device's Factory Backup with SHA-256 and physical disk-flush verification, and cleared local custom toggle remnants. Please [MANUALLY REBOOT YOUR DEVICE] once to ensure all low-level parameters are fully restored."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。"
+          }
+        }
+      }
+    },
+    "布尔值 (Bool)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boolean (Bool)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "布尔值 (Bool)"
+          }
+        }
+      }
+    },
+    "应用": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用"
+          }
+        }
+      }
+    },
+    "应用 MobileGestalt 失败！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to apply MobileGestalt!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用 MobileGestalt 失败！"
+          }
+        }
+      }
+    },
+    "应用设置": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用设置"
+          }
+        }
+      }
+    },
+    "底层二进制缓存 (CacheData)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low-Level Binary Cache (CacheData)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "底层二进制缓存 (CacheData)"
+          }
+        }
+      }
+    },
+    "底层二进制缓存其他偏移 (CacheData)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other Low-Level Binary Cache Offsets (CacheData)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "底层二进制缓存其他偏移 (CacheData)"
+          }
+        }
+      }
+    },
+    "开关机提示音": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Power On & Off Sounds"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开关机提示音"
+          }
+        }
+      }
+    },
+    "开关机提示音底层槽位 (BootChime)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boot Chime Low-Level Slot (BootChime)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开关机提示音底层槽位 (BootChime)"
+          }
+        }
+      }
+    },
+    "开启“自定义机型名称”时名称不能为空！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Model Name cannot be empty when enabled!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启“自定义机型名称”时名称不能为空！"
+          }
+        }
+      }
+    },
+    "当前 %@ 版本暂不支持！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current %@ Version Not Supported!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前 %@ 版本暂不支持！"
+          }
+        }
+      }
+    },
+    "当前各项配置与系统缓存文件中的内容完全一致，无需重复写入。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All current settings already match the system cache file; no write needed."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前各项配置与系统缓存文件中的内容完全一致，无需重复写入。"
+          }
+        }
+      }
+    },
+    "当前系统库未能唯一解析 wapi 槽位偏移。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to uniquely resolve the wapi slot offset in the current system library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前系统库未能唯一解析 wapi 槽位偏移。"
+          }
+        }
+      }
+    },
+    "当前系统库未解析出有效的 wapi 槽位，拒绝修改该项。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not resolve a valid wapi slot in the current system library; modification refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前系统库未解析出有效的 wapi 槽位，拒绝修改该项。"
+          }
+        }
+      }
+    },
+    "当前运行环境不是 iOS 实机，已禁用二进制 CacheData 修改。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current runtime is not a physical iOS device; binary CacheData modification has been disabled."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前运行环境不是 iOS 实机，已禁用二进制 CacheData 修改。"
+          }
+        }
+      }
+    },
+    "待写入的 MobileGestalt 数据过小（%lld 字节），已拦截写入。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MobileGestalt data to write is too small (%lld bytes); write blocked."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待写入的 MobileGestalt 数据过小（%lld 字节），已拦截写入。"
+          }
+        }
+      }
+    },
+    "待写入的 Plist 缺少有效的 CacheData 二进制段，已拦截写入。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plist to write is missing a valid CacheData binary segment; write blocked."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待写入的 Plist 缺少有效的 CacheData 二进制段，已拦截写入。"
+          }
+        }
+      }
+    },
+    "待写入的 Plist 缺少有效的 CacheExtra 字典，已拦截写入。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plist to write is missing a valid CacheExtra dictionary; write blocked."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待写入的 Plist 缺少有效的 CacheExtra 字典，已拦截写入。"
+          }
+        }
+      }
+    },
+    "待写入的数据不是合法的 Plist 字典，已拦截写入。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data to write is not a valid Plist dictionary; write blocked."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待写入的数据不是合法的 Plist 字典，已拦截写入。"
+          }
+        }
+      }
+    },
+    "手写体合成底层槽位 (Handwriting Synthesis)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handwriting Synthesis Hardware Slot (Handwriting Synthesis)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手写体合成底层槽位 (Handwriting Synthesis)"
+          }
+        }
+      }
+    },
+    "打开文件描述符失败 (errno=%d)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to open file descriptor (errno=%d)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开文件描述符失败 (errno=%d)"
+          }
+        }
+      }
+    },
+    "找不到或无法读取备份文件 %@！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup file %@ not found or unreadable!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到或无法读取备份文件 %@！"
+          }
+        }
+      }
+    },
+    "拒绝导入：该备份的 CacheData 字节长度 (%lld) 与当前系统 (%lld) 不一致！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import refused: Backup CacheData byte length (%lld) does not match current system (%lld)!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒绝导入：该备份的 CacheData 字节长度 (%lld) 与当前系统 (%lld) 不一致！"
+          }
+        }
+      }
+    },
+    "拒绝导入：该备份系统版本 (%@) 与当前系统 (%@) 不一致！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import refused: Backup iOS build (%@) does not match current system (%@)!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拒绝导入：该备份系统版本 (%@) 与当前系统 (%@) 不一致！"
+          }
+        }
+      }
+    },
+    "按下快门瞬间抓拍 (ResponsiveShutter)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zero-Lag Capture (ResponsiveShutter)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下快门瞬间抓拍 (ResponsiveShutter)"
+          }
+        }
+      }
+    },
+    "按下快门瞬间抓拍（属于 CacheData 二进制槽位，请直接使用主界面对应开关）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Responsive Shutter (Binary CacheData slot - please use the corresponding toggle on the main screen)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下快门瞬间抓拍（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"
+          }
+        }
+      }
+    },
+    "描述符表槽位覆盖率异常（%lld/%lld），已拒绝解析。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abnormal descriptor table slot coverage (%lld/%lld); parsing refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "描述符表槽位覆盖率异常（%lld/%lld），已拒绝解析。"
+          }
+        }
+      }
+    },
+    "提示": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
+          }
+        }
+      }
+    },
+    "操作": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作"
+          }
+        }
+      }
+    },
+    "操作按钮": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action Button"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作按钮"
+          }
+        }
+      }
+    },
+    "操作按钮底层槽位 (RingerButton)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action Button Hardware Slot (RingerButton)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作按钮底层槽位 (RingerButton)"
+          }
+        }
+      }
+    },
+    "整数 (Int)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Integer (Int)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整数 (Int)"
+          }
+        }
+      }
+    },
+    "文件": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
+          }
+        }
+      }
+    },
+    "无法从 MobileGestalt 读取原始硬件配置": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read original hardware configuration from MobileGestalt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法从 MobileGestalt 读取原始硬件配置"
+          }
+        }
+      }
+    },
+    "无法从内存只读加载 /usr/lib/libMobileGestalt.dylib 段数据。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to load /usr/lib/libMobileGestalt.dylib segment data read-only from memory."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法从内存只读加载 /usr/lib/libMobileGestalt.dylib 段数据。"
+          }
+        }
+      }
+    },
+    "无法唯一确定 green-tea / not-green-tea 的缓存槽位或表对齐不一致，已拒绝修改。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not uniquely determine the green-tea / not-green-tea cache slots or detected table alignment mismatch; modification refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法唯一确定 green-tea / not-green-tea 的缓存槽位或表对齐不一致，已拒绝修改。"
+          }
+        }
+      }
+    },
+    "无法构建待写入的 CacheExtra 字典！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to build CacheExtra dictionary for writing!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法构建待写入的 CacheExtra 字典！"
+          }
+        }
+      }
+    },
+    "无法解析 MobileGestalt 字典数据": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to parse MobileGestalt dictionary data"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法解析 MobileGestalt 字典数据"
+          }
+        }
+      }
+    },
+    "无法访问 App Group": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot Access App Group"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问 App Group"
+          }
+        }
+      }
+    },
+    "无法读取原始备份！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read factory backup!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取原始备份！"
+          }
+        }
+      }
+    },
+    "无法读取原文件": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read source file"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取原文件"
+          }
+        }
+      }
+    },
+    "无法读取原文件备份数据，已中止原位写入！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read backup data of original file; in-place write aborted!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取原文件备份数据，已中止原位写入！"
+          }
+        }
+      }
+    },
+    "无线局域网显示标记 (wapi)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WLAN (Mainland Wi-Fi Label) Flag (wapi)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无线局域网显示标记 (wapi)"
+          }
+        }
+      }
+    },
+    "日期": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日期"
+          }
+        }
+      }
+    },
+    "更新原始备份": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Factory Backup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新原始备份"
+          }
+        }
+      }
+    },
+    "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No valid OriginalGestalt.plist found. Use \"Rebuild Clean Factory System Cache\" below to automatically regenerate factory settings on reboot."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。"
+          }
+        }
+      }
+    },
+    "未知": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        }
+      }
+    },
+    "未能在系统库中定位有效的 MobileGestalt 查询描述符表。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to locate a valid MobileGestalt query descriptor table in the system library."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能在系统库中定位有效的 MobileGestalt 查询描述符表。"
+          }
+        }
+      }
+    },
+    "未能在系统库中找到唯一的 CacheUUID 标识，已拒绝修改。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to find a unique CacheUUID identifier in the system library; modification refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能在系统库中找到唯一的 CacheUUID 标识，已拒绝修改。"
+          }
+        }
+      }
+    },
+    "机型伪装": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Spoofing"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "机型伪装"
+          }
+        }
+      }
+    },
+    "机型标识符 (ProductType)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Identifier (ProductType)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "机型标识符 (ProductType)"
+          }
+        }
+      }
+    },
+    "检测到 ArtworkTraits (%@) 字段缺失或非有效字典结构，为防止丢失屏幕特征已拦截写入！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected missing or invalid ArtworkTraits (%@) dictionary structure; write blocked to prevent losing display traits!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到 ArtworkTraits (%@) 字段缺失或非有效字典结构，为防止丢失屏幕特征已拦截写入！"
+          }
+        }
+      }
+    },
+    "检测到 CacheExtra 中已存在覆盖键 %@，为确保安全已拒绝修改 CacheData。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected an existing override key %@ in CacheExtra; CacheData modification refused for safety."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到 CacheExtra 中已存在覆盖键 %@，为确保安全已拒绝修改 CacheData。"
+          }
+        }
+      }
+    },
+    "检测到内部安装模式 (InternalInstall / InternalBuild) 处于开启状态（说明安装本应用前设备曾被其他工具修改，与 Apple 智能互斥；现在你可直接关闭对应开关清除该残留）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected Internal Install mode (InternalInstall / InternalBuild) enabled (modified by another tool prior to installing this app, which conflicts with Apple Intelligence; you can now turn off the corresponding toggle directly to clear this residue)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到内部安装模式 (InternalInstall / InternalBuild) 处于开启状态（说明安装本应用前设备曾被其他工具修改，与 Apple 智能互斥；现在你可直接关闭对应开关清除该残留）"
+          }
+        }
+      }
+    },
+    "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。 点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 参数！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected that your factory backup was created on an older iOS build (%@) while your device is now on %@; the binary slot layout has changed and overwriting directly carries risk.\n\nTap \"Rebuild Clean Factory System Cache\" below to safely delete the stale cache and let iOS %@ recalculate 100%% factory parameters automatically upon reboot!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。 点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 参数！"
+          }
+        }
+      }
+    },
+    "检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的 MobileGestalt 备份（SHA-256 校验通过）。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected app reinstallation; losslessly restored your original unmodified Factory Backup of MobileGestalt from the system vault (SHA-256 verified)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的 MobileGestalt 备份（SHA-256 校验通过）。"
+          }
+        }
+      }
+    },
+    "检测到未授权的无关缓存字节变动（偏移 0x%X：0x%02X -> 0x%02X），已强制中止写入！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected unauthorized modification to unrelated cache bytes (offset 0x%X: 0x%02X -> 0x%02X); write aborted!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到未授权的无关缓存字节变动（偏移 0x%X：0x%02X -> 0x%02X），已强制中止写入！"
+          }
+        }
+      }
+    },
+    "检测到机型标识符 (%@) 与内核真实硬件型号 (%@) 不符（可能曾开启机型伪装）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected mismatch between Model Identifier (%@) and true kernel hardware model (%@) (Model Spoofing may be active)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到机型标识符 (%@) 与内核真实硬件型号 (%@) 不符（可能曾开启机型伪装）"
+          }
+        }
+      }
+    },
+    "检测到系统版本已更新": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System Update Detected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到系统版本已更新"
+          }
+        }
+      }
+    },
+    "检测到销售地区已处于美版 (LL)，但底层仍带有国行硬件独有的 WAPI 标记（说明安装本应用前设备已改过地区）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detected US (LL/A) sales region code (LL) while Mainland China (CH/A) WAPI hardware flag remains active (region was modified prior to installing this app)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到销售地区已处于美版 (LL)，但底层仍带有国行硬件独有的 WAPI 标记（说明安装本应用前设备已改过地区）"
+          }
+        }
+      }
+    },
+    "槽位 %lld（有效位偏移 0x%@）未被系统标记为有效 (validity != 1)，拒绝修改！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slot %lld (validity offset 0x%@) is not marked valid by the system (validity != 1); modification refused!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "槽位 %lld（有效位偏移 0x%@）未被系统标记为有效 (validity != 1)，拒绝修改！"
+          }
+        }
+      }
+    },
+    "沙盒查询被拒绝": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sandbox Query Denied"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沙盒查询被拒绝"
+          }
+        }
+      }
+    },
+    "没有待应用的更改": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Pending Changes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有待应用的更改"
+          }
+        }
+      }
+    },
+    "液态玻璃低功耗槽位 (LiquidGlassLowPower)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liquid Glass Low-Power Slot (LiquidGlassLowPower)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "液态玻璃低功耗槽位 (LiquidGlassLowPower)"
+          }
+        }
+      }
+    },
+    "液态玻璃低功耗渲染": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liquid Glass Low-Power Rendering"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "液态玻璃低功耗渲染"
+          }
+        }
+      }
+    },
+    "混音 Audio Mix（属于 CacheData 二进制槽位，请直接使用主界面对应开关）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio Mix (Binary CacheData slot - please use the corresponding toggle on the main screen)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "混音 Audio Mix（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"
+          }
+        }
+      }
+    },
+    "清空": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空"
+          }
+        }
+      }
+    },
+    "清除并重建缓存": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear & Rebuild Cache"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除并重建缓存"
+          }
+        }
+      }
+    },
+    "灵动岛底层槽位 (DynamicIsland)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic Island Low-Level Slot (DynamicIsland)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "灵动岛底层槽位 (DynamicIsland)"
+          }
+        }
+      }
+    },
+    "灵动岛特性": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic Island Subtype"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "灵动岛特性"
+          }
+        }
+      }
+    },
+    "物理闪存同步 F_FULLFSYNC 失败 (errno=%d)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Physical flash sync F_FULLFSYNC failed (errno=%d)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "物理闪存同步 F_FULLFSYNC 失败 (errno=%d)"
+          }
+        }
+      }
+    },
+    "监管型号 (RegulatoryModelNumber)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regulatory Model Number (RegulatoryModelNumber)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监管型号 (RegulatoryModelNumber)"
+          }
+        }
+      }
+    },
+    "目标文件": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target File"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标文件"
+          }
+        }
+      }
+    },
+    "目标路径": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target Path"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标路径"
+          }
+        }
+      }
+    },
+    "目标路径不存在": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target path does not exist"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标路径不存在"
+          }
+        }
+      }
+    },
+    "目标路径为空": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target path is empty"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标路径为空"
+          }
+        }
+      }
+    },
+    "相册与相机混音 (Audio Mix)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos & Camera Audio Mix"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相册与相机混音 (Audio Mix)"
+          }
+        }
+      }
+    },
+    "相册消除底层槽位 (Photos Clean Up)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos Clean Up Low-Level Slot (Photos Clean Up)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相册消除底层槽位 (Photos Clean Up)"
+          }
+        }
+      }
+    },
+    "相机": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机"
+          }
+        }
+      }
+    },
+    "相机控制按键": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera Control Button"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机控制按键"
+          }
+        }
+      }
+    },
+    "相机控制按键底层槽位 (CameraButton)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera Control Button Low-Level Slot (CameraButton)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机控制按键底层槽位 (CameraButton)"
+          }
+        }
+      }
+    },
+    "硬件特性槽位 (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware Feature Slot (%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "硬件特性槽位 (%@)"
+          }
+        }
+      }
+    },
+    "确定": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定"
+          }
+        }
+      }
+    },
+    "确定要彻底重建 MobileGestalt 缓存吗？": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to completely rebuild the factory MobileGestalt cache?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定要彻底重建 MobileGestalt 缓存吗？"
+          }
+        }
+      }
+    },
+    "确认": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认"
+          }
+        }
+      }
+    },
+    "确认一键恢复本机参数？": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm One-Tap Factory Restore for this device?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认一键恢复本机参数？"
+          }
+        }
+      }
+    },
+    "确认恢复": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Restore to Factory"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认恢复"
+          }
+        }
+      }
+    },
+    "确认覆盖": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Overwrite"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认覆盖"
+          }
+        }
+      }
+    },
+    "确认重建": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Rebuild"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认重建"
+          }
+        }
+      }
+    },
+    "磁盘读回数据与预期键值/类型不一致": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read-back data on disk does not match expected key value or type"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "磁盘读回数据与预期键值/类型不一致"
+          }
+        }
+      }
+    },
+    "空间音频录制 (spatial-audio-recording)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spatial Audio Recording (spatial-audio-recording)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空间音频录制 (spatial-audio-recording)"
+          }
+        }
+      }
+    },
+    "空间音频录制（属于 CacheData 二进制槽位，请直接使用主界面对应开关）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spatial Audio Recording (binary CacheData slot - please use the corresponding toggle on the main screen)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空间音频录制（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"
+          }
+        }
+      }
+    },
+    "立即注销": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respring Now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即注销"
+          }
+        }
+      }
+    },
+    "符号链接": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbolic Link"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "符号链接"
+          }
+        }
+      }
+    },
+    "类型": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "类型"
+          }
+        }
+      }
+    },
+    "系统库中发现多个 UUID 候选（%lld 个），拒绝猜测偏移！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multiple UUID candidates (%lld) found in system library; refusing to guess offset!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统库中发现多个 UUID 候选（%lld 个），拒绝猜测偏移！"
+          }
+        }
+      }
+    },
+    "系统库段大小或地址范围异常，已拒绝解析。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abnormal section size or address range in system library; resolution refused."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统库段大小或地址范围异常，已拒绝解析。"
+          }
+        }
+      }
+    },
+    "系统库镜像缺少必要的 __cstring 或 __const 段数据。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System library image is missing required __cstring or __const section data."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统库镜像缺少必要的 __cstring 或 __const 段数据。"
+          }
+        }
+      }
+    },
+    "缓存数据校验未通过，已拒绝修改！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache data verification failed; modification rejected!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存数据校验未通过，已拒绝修改！"
+          }
+        }
+      }
+    },
+    "缓存文件 CacheUUID (%@) 与本机系统库 (%@) 不一致，拒绝修改！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache file CacheUUID (%@) does not match local system library (%@); modification rejected!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存文件 CacheUUID (%@) 与本机系统库 (%@) 不一致，拒绝修改！"
+          }
+        }
+      }
+    },
+    "缓存槽位索引超出合法范围。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cache slot index is out of valid bounds."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存槽位索引超出合法范围。"
+          }
+        }
+      }
+    },
+    "缺少 App Group 签名权限（result: -1）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing App Group entitlement (result: -1)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少 App Group 签名权限（result: -1）"
+          }
+        }
+      }
+    },
+    "缺少对应的 SHA-256 完整性校验文件！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing corresponding SHA-256 integrity checksum file!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少对应的 SHA-256 完整性校验文件！"
+          }
+        }
+      }
+    },
+    "翻译": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻译"
+          }
+        }
+      }
+    },
+    "自定义": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义"
+          }
+        }
+      }
+    },
+    "自定义机型名称": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Model Name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义机型名称"
+          }
+        }
+      }
+    },
+    "自定义键 %@ 已被防白苹果护栏拦截：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom key %@ was blocked by the bootloop safety guardrail: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义键 %@ 已被防白苹果护栏拦截：%@"
+          }
+        }
+      }
+    },
+    "自定义键值": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Keys"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义键值"
+          }
+        }
+      }
+    },
+    "获取 MobileGestalt 写入权限失败！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to acquire write access to MobileGestalt!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 MobileGestalt 写入权限失败！"
+          }
+        }
+      }
+    },
+    "获取 MobileGestalt 目录写入权限失败，请完全退出并重新打开本应用后再试。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to acquire write access to the MobileGestalt directory. Please fully quit and reopen the app, then try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 MobileGestalt 目录写入权限失败，请完全退出并重新打开本应用后再试。"
+          }
+        }
+      }
+    },
+    "裁剪文件尾部失败 (errno=%d)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to truncate trailing bytes (errno=%d)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裁剪文件尾部失败 (errno=%d)"
+          }
+        }
+      }
+    },
+    "解析系统函数失败": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to resolve system function"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析系统函数失败"
+          }
+        }
+      }
+    },
+    "警告！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warning!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "警告！"
+          }
+        }
+      }
+    },
+    "设备产品名称": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device Product Name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备产品名称"
+          }
+        }
+      }
+    },
+    "设备市场名称": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device Marketing Name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备市场名称"
+          }
+        }
+      }
+    },
+    "设置": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        }
+      }
+    },
+    "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup belongs to a different device model (%@) and does not match this device's actual hardware (%@). Writing it directly will cause a bootloop soft-brick! Tap \"Rebuild Clean System Factory Cache\" to restore this device's factory configuration."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。"
+          }
+        }
+      }
+    },
+    "该路径似乎仍无法被当前应用沙盒正常读写": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This path still cannot be read or written properly by the current app sandbox"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该路径似乎仍无法被当前应用沙盒正常读写"
+          }
+        }
+      }
+    },
+    "该路径似乎仍无法被当前应用沙盒正常读取": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This path still cannot be read properly by the current app sandbox"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该路径似乎仍无法被当前应用沙盒正常读取"
+          }
+        }
+      }
+    },
+    "读取 MobileGestalt 失败！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read MobileGestalt!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取 MobileGestalt 失败！"
+          }
+        }
+      }
+    },
+    "读取设备当前 MobileGestalt 原始文件失败（文件为空或无权限），已中止写入以保护系统！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read the device's current raw MobileGestalt file (empty file or permission denied). Write aborted to protect the system!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取设备当前 MobileGestalt 原始文件失败（文件为空或无权限），已中止写入以保护系统！"
+          }
+        }
+      }
+    },
+    "路径": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Path"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路径"
+          }
+        }
+      }
+    },
+    "车祸检测": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash Detection"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车祸检测"
+          }
+        }
+      }
+    },
+    "车祸检测底层槽位 (CollisionSOS)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash Detection Low-Level Slot (CollisionSOS)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "车祸检测底层槽位 (CollisionSOS)"
+          }
+        }
+      }
+    },
+    "轻点唤醒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to Wake"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点唤醒"
+          }
+        }
+      }
+    },
+    "轻点唤醒底层槽位 (TapToWake)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to Wake Low-Level Slot (TapToWake)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点唤醒底层槽位 (TapToWake)"
+          }
+        }
+      }
+    },
+    "返回": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
+          }
+        }
+      }
+    },
+    "还原 MobileGestalt 失败！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to restore MobileGestalt!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原 MobileGestalt 失败！"
+          }
+        }
+      }
+    },
+    "退出": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        }
+      }
+    },
+    "退出并手动重启": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit & Reboot Manually"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出并手动重启"
+          }
+        }
+      }
+    },
+    "重建系统纯净缓存": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebuild Clean System Factory Cache"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重建系统纯净缓存"
+          }
+        }
+      }
+    },
+    "重建缓存失败！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to rebuild cache!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重建缓存失败！"
+          }
+        }
+      }
+    },
+    "重新生成原始备份": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenerate Factory Backup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新生成原始备份"
+          }
+        }
+      }
+    },
+    "重新生成原始备份前，请确保当前已还原所有修改，否则当前处于开启状态的修改会被写入新的原始备份中！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before regenerating the Factory Backup, make sure all tweaks have been reverted - otherwise any currently active tweaks will be baked into the new Factory Backup!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新生成原始备份前，请确保当前已还原所有修改，否则当前处于开启状态的修改会被写入新的原始备份中！"
+          }
+        }
+      }
+    },
+    "重置 MobileGestalt 将删除系统原始缓存文件并让系统在重启时重新生成。这有助于彻底清除无法还原的修改，但存在极低概率引发异常，请谨慎操作。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetting MobileGestalt deletes the raw system cache file so iOS regenerates a fresh copy on reboot. This helps thoroughly clear tweaks that cannot be reverted normally, though it carries a very small risk of unexpected issues - proceed with caution."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置 MobileGestalt 将删除系统原始缓存文件并让系统在重启时重新生成。这有助于彻底清除无法还原的修改，但存在极低概率引发异常，请谨慎操作。"
+          }
+        }
+      }
+    },
+    "销售地区 (RegionInfo)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sales Region (RegionInfo)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "销售地区 (RegionInfo)"
+          }
+        }
+      }
+    },
+    "错误码：%lld（%@）。修改将无法保存生效，请尝试重启本应用后再试。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error code: %lld (%@). Changes cannot be saved or applied; please restart the app and try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误码：%lld（%@）。修改将无法保存生效，请尝试重启本应用后再试。"
+          }
+        }
+      }
+    },
+    "键值": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键值"
+          }
+        }
+      }
+    },
+    "非常抱歉，Gestalt 依赖的沙盒逃逸漏洞在当前系统版本中已被修复，请退出应用。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorry, the sandbox escape exploit required by Gestalt has been patched in your current iOS version. Please exit the app."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非常抱歉，Gestalt 依赖的沙盒逃逸漏洞在当前系统版本中已被修复，请退出应用。"
+          }
+        }
+      }
+    },
+    "顶层系统保留字段": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top-Level System Reserved Fields"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顶层系统保留字段"
+          }
+        }
+      }
+    },
+    "首次备份异常状态提示": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial Backup Warning"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次备份异常状态提示"
+          }
+        }
+      }
+    },
+    "高级设置": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced Settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级设置"
+          }
+        }
+      }
+    },
+    "高血压趋势评估（属于 CacheData 二进制槽位，请直接使用主界面对应开关）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hypertension Notifications (binary CacheData slot - please use the corresponding toggle on the main screen)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高血压趋势评估（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"
+          }
+        }
+      }
+    },
+    "默认": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认"
+          }
+        }
+      }
+    },
+    "（不存在 / 已移除）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Not Present / Removed)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（不存在 / 已移除）"
+          }
+        }
+      }
+    },
+    "如果注销后没有生效，请手动重启！": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If it still doesn't take effect after logging out, please restart your phone manually!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果注销后没有生效，请手动重启！"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

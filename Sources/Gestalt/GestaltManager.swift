@@ -1,0 +1,24 @@
+//
+//  GestaltManager.swift
+//  Gestalt
+//
+//  Created by lunginspector on 8/24/26.
+//
+
+import Foundation
+import Combine
+
+var build: String {
+    GL("zh.\(AppInfo.appBuild) 汉化修复版")
+}
+
+enum AppMsg {
+    static var unsupported: String { GL("非常抱歉，Gestalt 依赖的沙盒逃逸漏洞在当前系统版本中已被修复，请退出应用。") }
+}
+
+final class GestaltManager: ObservableObject {
+    static let shared = GestaltManager()
+    @Published var shouldRespring = false
+    
+    init() {}
+}
