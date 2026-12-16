@@ -23,7 +23,6 @@
 "Could not list cards: " = "Could not list cards: ";
 "Could not obtain a lease: " = "Could not obtain a lease: ";
 "Could not obtain access: " = "Could not obtain access: ";
-"Credits & Licenses" = "Credits & Licenses";
 "Delete" = "Delete";
 "Diagnostics" = "Diagnostics";
 "Every change backs up the original file first, and can be restored from the Backups tab." = "Every change backs up the original file first, and can be restored from the Backups tab.";
@@ -31,8 +30,6 @@
 "Experimental" = "Experimental";
 "Failed: " = "Failed: ";
 "Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots.";
-"For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk.";
-"GitHub Repository" = "GitHub Repository";
 "Hidden SpringBoard preferences" = "Hidden SpringBoard preferences";
 "Lock tone files" = "Lock tone files";
 "Locking files…" = "Locking files…";
@@ -78,7 +75,6 @@
 "Status" = "Status";
 "Supported" = "Supported";
 "Supported OS" = "Supported OS";
-"System" = "System";
 "Target" = "Target";
 "The bundled silent tones are missing." = "The bundled silent tones are missing.";
 "The original recording tones were restored." = "The original recording tones were restored.";
@@ -93,7 +89,6 @@
 "Unknown" = "Unknown";
 "Unlocking files…" = "Unlocking files…";
 "Version" = "Version";
-"Wallet" = "Wallet";
 "Wallet Card Face" = "Wallet Card Face";
 "Welcome" = "Welcome";
 "Welcome to Facet" = "Welcome to Facet";
@@ -137,7 +132,6 @@
 "No activity yet." = "No activity yet.";
 "Session Log" = "Session Log";
 "Clear" = "Clear";
-"What each operation did" = "What each operation did";
 
 /* v0.3 — respring + structured log */
 "Refresh SpringBoard" = "Refresh SpringBoard";
@@ -155,8 +149,6 @@
 "Filter by level" = "Filter by level";
 "No entries match this filter." = "No entries match this filter.";
 "Share Log" = "Share Log";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "Facet is released under the GNU GPL v3. Source is available in the repository above.";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries.";
 "Silence recording tones" = "Silence recording tones";
 "Original tones backed up" = "Original tones backed up";
 "Tones silenced" = "Tones silenced";
@@ -301,7 +293,7 @@
 "Clears all badges or a single app's badge, then refreshes SpringBoard." = "Clears all badges or a single app's badge, then refreshes SpringBoard.";
 "Leave empty to clear all apps." = "Leave empty to clear all apps.";
 "Clear badge for ${app} and respring" = "Clear badge for ${app} and respring";
-"Sandbox Token (blobswap)" = "Sandbox Token (blobswap)";
+"Sandbox Token" = "Sandbox Token";
 "Paste Token from Clipboard" = "Paste Token from Clipboard";
 "Clear Imported Tokens" = "Clear Imported Tokens";
 "Activation Helper" = "Activation Helper";
@@ -497,3 +489,4 @@
 "Removes Safari’s 500-tab limit." = "Removes Safari’s 500-tab limit.";
 "Safari automatic dark mode for web pages" = "Safari automatic dark mode for web pages";
 "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+).";
+"Current OS Version" = "Current OS Version";

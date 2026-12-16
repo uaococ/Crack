@@ -17,46 +17,29 @@ struct AboutView: View {
                     }
                 }
                 .padding(.vertical, 6)
-                Link(destination: Brand.github) {
-                    Label {
-                        Text(L("GitHub Repository"))
-                    } icon: {
-                        Image("GitHubMark")
-                            .renderingMode(.template)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundStyle(Color(uiColor: .label))
-                    }
-                }
             }
 
             Section {
                 LabeledContent(L("Supported OS"), value: Brand.osRange)
-                LabeledContent("iOS", value: UIDevice.current.systemVersion)
+                LabeledContent(L("Current OS Version"), value: UIDevice.current.systemVersion)
             }
 
             Section {
                 NavigationLink {
                     SandboxTokenView()
                 } label: {
-                    Label(L("Sandbox Token (blobswap)"), systemImage: "key.horizontal")
+                    Label(L("Sandbox Token"), systemImage: "key.horizontal")
+                }
+                NavigationLink {
+                    LogView()
+                } label: {
+                    Label(L("Session Log"), systemImage: "terminal")
                 }
                 NavigationLink {
                     DiagnosticsView()
                 } label: {
                     Label(L("Diagnostics"), systemImage: "stethoscope")
                 }
-                NavigationLink {
-                    CreditsView()
-                } label: {
-                    Label(L("Credits & Licenses"), systemImage: "text.book.closed")
-                }
-            }
-
-            Section {
-                Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk."))
-                    .font(.footnote).foregroundStyle(.secondary)
             } footer: {
                 footer
             }
@@ -65,94 +48,16 @@ struct AboutView: View {
     }
 
     private var footer: some View {
-        let year = Calendar.current.component(.year, from: .now)
-        return VStack(spacing: 8) {
-            Text("Version: \(Brand.version) (\(Brand.build))")
-                .foregroundStyle(.secondary)
-            Text("Developed by \(Brand.developer)")
-                .foregroundStyle(.secondary.opacity(0.7))
-            Text("© \(String(year)) \(Brand.developer). All rights reserved.")
-                .foregroundStyle(.secondary.opacity(0.5))
-        }
-        .font(.caption)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        Text("Version: \(Brand.version) (\(Brand.build))")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
     }
 }
 
-// MARK: - Credits (separate page, like GestaltX)
-
-struct CreditsView: View {
-    private struct Credit: Identifiable {
-        let id = UUID()
-        let name: String
-        let author: String
-        let license: String
-        let url: String
-    }
-
-    private let credits: [Credit] = [
-        .init(name: "hotd0g", author: "Simon Münch (lostfnm)", license: "GPL-3.0",
-              url: "https://github.com/lostfnm/hotd0g"),
-        .init(name: "blobswap", author: "YangJiiii · rooootdev", license: "GPL-3.0",
-              url: "https://github.com/YangJiiii/blobswap"),
-        .init(name: "Device Toolbox (AI Home Organizer)", author: "Baby (ios151)", license: "Open Source",
-              url: "https://github.com/ios151/Scripting"),
-        .init(name: "WCLab", author: "huami1314", license: "GPL-3.0",
-              url: "https://github.com/huami1314/WCLab"),
-        .init(name: "NeoSpring", author: "rooootdev · neonmodder123 · skadz108", license: "GPL-3.0",
-              url: "https://github.com/rooootdev/neospring"),
-        .init(name: "Ketamine", author: "Nouvborne", license: "GPL-3.0",
-              url: "https://github.com/Nouvborne/Ketamine"),
-        .init(name: "AirCard-iOS", author: "Johnny Franks", license: "MIT",
-              url: "https://github.com/Mak5er/AirCard-iOS"),
-        .init(name: "AirBeep", author: "LinkPass888", license: "GPL-3.0",
-              url: "https://github.com/LinkPass888/AirBeep"),
-        .init(name: "Nugget", author: "leminlimez", license: "GPL-3.0",
-              url: "https://github.com/leminlimez/Nugget"),
-        .init(name: "GoldenNugget", author: "GoldensHQ", license: "AGPL-3.0",
-              url: "https://github.com/GoldensHQ/GoldenNugget"),
-        .init(name: "AirliftSilence", author: "YiHoooong", license: "MIT",
-              url: "https://github.com/YiHoooong/AirliftSilence"),
-    ]
-
-    var body: some View {
-        List {
-            Section(L("License")) {
-                Text("GNU GPL v3")
-                Text(L("Facet is released under the GNU GPL v3. Source is available in the repository above."))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section(L("Credits")) {
-                ForEach(credits) { credit in
-                    Link(destination: URL(string: credit.url)!) {
-                        HStack(alignment: .firstTextBaseline) {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(credit.name).foregroundStyle(.primary)
-                                Text(credit.author).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 8)
-                            Text(credit.license).font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                }
-            }
-
-            Section {
-                Text(L("NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries."))
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .navigationTitle(L("Credits & Licenses"))
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-// MARK: - Sandbox Token (blobswap)
+// MARK: - Sandbox Token
 
 struct SandboxTokenView: View {
     @State private var paths: [String] = Hotd0g.activeTokenPaths
@@ -241,13 +146,8 @@ struct SandboxTokenView: View {
                 }
             }
 
-            Section {
-                Link(destination: URL(string: "https://github.com/YangJiiii/blobswap")!) {
-                    Label("YangJiiii / blobswap", systemImage: "arrow.up.right.square")
-                }
-            }
         }
-        .navigationTitle(L("Sandbox Token (blobswap)"))
+        .navigationTitle(L("Sandbox Token"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             paths = Hotd0g.activeTokenPaths

@@ -23,7 +23,6 @@
 "Could not list cards: " = "列不出卡片：";
 "Could not obtain a lease: " = "拿不到租约：";
 "Could not obtain access: " = "拿不到访问权限：";
-"Credits & Licenses" = "鸣谢与许可";
 "Delete" = "删除";
 "Diagnostics" = "诊断";
 "Every change backs up the original file first, and can be restored from the Backups tab." = "每次修改都会先备份原始文件，可在「备份」里还原。";
@@ -31,8 +30,6 @@
 "Experimental" = "实验性";
 "Failed: " = "失败：";
 "Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "切换 SpringBoard 的隐藏偏好，比如让截图总带灵动岛。";
-"For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "仅供学习研究。改写系统文件属于非官方行为，可能让钱包、SpringBoard 或通话录音出现异常。所有原始文件都会先备份，但仍请自担风险。";
-"GitHub Repository" = "GitHub 仓库";
 "Hidden SpringBoard preferences" = "SpringBoard 隐藏偏好";
 "Lock tone files" = "锁定提示音文件";
 "Locking files…" = "正在锁定…";
@@ -78,7 +75,6 @@
 "Status" = "状态";
 "Supported" = "支持";
 "Supported OS" = "支持的系统";
-"System" = "系统";
 "Target" = "目标";
 "The bundled silent tones are missing." = "随附的静音素材不见了。";
 "The original recording tones were restored." = "已还原原始录音提示音。";
@@ -93,7 +89,6 @@
 "Unknown" = "未知";
 "Unlocking files…" = "正在解锁…";
 "Version" = "版本";
-"Wallet" = "钱包";
 "Wallet Card Face" = "钱包卡面";
 "Welcome" = "欢迎";
 "Welcome to Facet" = "欢迎使用 Facet";
@@ -137,7 +132,6 @@
 "No activity yet." = "暂无活动。";
 "Session Log" = "会话日志";
 "Clear" = "清空";
-"What each operation did" = "每步操作做了什么";
 
 /* v0.3 — respring + structured log */
 "Refresh SpringBoard" = "刷新 SpringBoard";
@@ -155,8 +149,6 @@
 "Filter by level" = "按级别筛选";
 "No entries match this filter." = "没有符合筛选的日志。";
 "Share Log" = "分享日志";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "Facet 以 GNU GPL v3 发布，源码见上方仓库。";
-"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring 刷新是基于 WebKit 的技巧，不是越狱，也不会改动系统二进制。";
 "Silence recording tones" = "静音录音提示音";
 "Original tones backed up" = "已备份原始提示音";
 "Tones silenced" = "已静音";
@@ -301,7 +293,7 @@
 "Clears all badges or a single app's badge, then refreshes SpringBoard." = "清除全部或指定单个应用的红点角标，并自动刷新 SpringBoard。";
 "Leave empty to clear all apps." = "留空则清除全部应用。";
 "Clear badge for ${app} and respring" = "清除 ${app} 的红点角标并注销";
-"Sandbox Token (blobswap)" = "沙盒 Token（blobswap）";
+"Sandbox Token" = "沙盒 Token";
 "Paste Token from Clipboard" = "从剪贴板粘贴 Token";
 "Clear Imported Tokens" = "清除已导入 Token";
 "Activation Helper" = "激活助手";
@@ -499,3 +491,4 @@
 "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "开启 Safari 内置的原生网页自动暗黑适配（白底网页自动转深色，iOS 27+）。";
 
 "Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate." = "签名证书与 Bundle ID 不匹配，系统服务拒绝了 XPC 连接。签名时请将 Bundle ID 修改为与证书一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 通配符证书重新签名。";
+"Current OS Version" = "当前系统版本";

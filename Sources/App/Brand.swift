@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  Brand.swift
-//  App name, links and the L() localization helper.
+//  App name and the L() localization helper.
 //
 
 import Foundation
@@ -13,8 +13,6 @@ func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }
 
 enum Brand {
     static let name = "Facet"
-    static let developer = "huamidev"
-    static let github = URL(string: "https://github.com/huami1314/Facet")!
 
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
