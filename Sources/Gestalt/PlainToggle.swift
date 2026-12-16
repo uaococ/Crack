@@ -34,6 +34,7 @@ struct PlainToggle: View {
                     }
                     VStack(alignment: .leading, spacing: 3) {
                         Text(text.loc)
+                                .font(.body)
                         if !subtitle.isEmpty {
                             Text(subtitle.loc)
                                 .font(.caption)

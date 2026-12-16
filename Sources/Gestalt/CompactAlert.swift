@@ -31,10 +31,11 @@ struct CompactAlert: View {
             VStack(alignment: .leading) {
                 if !title.isEmpty {
                     Text(title.loc)
+                        .font(.body)
                         .fontWeight(.medium)
                 }
                 Text(text.loc)
-                    .font(!title.isEmpty ? .subheadline : .body)
+                    .font(!title.isEmpty ? .caption : .body)
             }
         }
         .foregroundStyle(color)

@@ -131,6 +131,7 @@ struct GestaltView: View {
                 Section {
                     HStack {
                         Text("选择更改地区")
+                            .font(.body)
                         Spacer()
                         Button {
                             isShowingRegionMenu.toggle()
@@ -153,6 +154,7 @@ struct GestaltView: View {
                     PlainToggle(GL("更改销售地区"), isOn: store.mgSalesRegionAndRegModelBinding())
                     HStack {
                         Text("地区代码展示")
+                            .font(.body)
                         Spacer()
                         let segments = store.regionModifyResultSegments
                         HStack(spacing: 0) {
@@ -165,7 +167,7 @@ struct GestaltView: View {
                                     .foregroundStyle(segments[index].isChanged ? .blue : .secondary)
                             }
                         }
-                        .font(.subheadline)
+                        .font(.body)
                     }
                 }
 
@@ -230,6 +232,7 @@ struct GestaltView: View {
                 }
             }
             .listSectionSpacing(16)
+            .font(.body)
             .environment(\.defaultMinListRowHeight, 40)
             .navigationTitle("Gestalt")
             .navigationBarTitleDisplayMode(.large)
