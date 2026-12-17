@@ -245,13 +245,8 @@ enum MGFactoryRestoreOutcome {
     case failed(reason: String)
 }
 
-struct MGOriginalBackupStatus {
-    let isValid: Bool
-    let detail: String
-}
-
 struct MGOriginalBackupOutcome {
-    let status: MGOriginalBackupStatus
+    let hasBackup: Bool
     let dirtyWarning: String?
 }
 
@@ -298,54 +293,6 @@ func mgVerifyOriginalBackupIntegrity() -> (Bool, String) {
     )
 }
 
-/// 系统容器原始备份的真实状态：文件完整性 + 机型/系统构建号/CacheUUID/数据长度与当前设备比对。
-func mgOriginalBackupStatus(liveDict: NSDictionary) -> MGOriginalBackupStatus {
-    let vaultDir = MGURL.systemVaultGestaltURL.deletingLastPathComponent()
-    if !FileManager.default.isReadableFile(atPath: vaultDir.path) {
-        _ = wq.grantAccess(path: vaultDir.path)
-    }
-    let integrity = mgVerifyOriginalBackupIntegrity()
-    guard integrity.0 else {
-        return MGOriginalBackupStatus(isValid: false, detail: integrity.1)
-    }
-    guard let vaultData = try? Data(contentsOf: MGURL.systemVaultGestaltURL),
-          let vaultDict = try? PropertyListSerialization.propertyList(from: vaultData, options: [], format: nil) as? NSDictionary else {
-        return MGOriginalBackupStatus(isValid: false, detail: GL("无法读取系统容器中的原始备份。"))
-    }
-    let vaultExtra = vaultDict["CacheExtra"] as? NSDictionary
-    let vaultProd = vaultExtra?[MGKey.prodType] as? String ?? ""
-    let kernelHW = machineName()
-    let vaultBuild = vaultDict["CacheVersion"] as? String ?? ""
-    let liveBuild = liveDict["CacheVersion"] as? String ?? ""
-    let vaultUUID = vaultDict["CacheUUID"] as? String ?? ""
-    let liveUUID = liveDict["CacheUUID"] as? String ?? ""
-    let vaultLen = (vaultDict["CacheData"] as? Data)?.count ?? 0
-    let liveLen = (liveDict["CacheData"] as? Data)?.count ?? 0
-
-    var mismatches: [String] = []
-    if vaultProd.isEmpty || kernelHW.isEmpty || vaultProd != kernelHW {
-        mismatches.append(GL("机型对不上（备份 \(vaultProd)，本机 \(kernelHW)）"))
-    }
-    if vaultBuild.isEmpty || vaultBuild != liveBuild {
-        mismatches.append(GL("系统构建号对不上（备份 \(vaultBuild)，当前 \(liveBuild)）"))
-    }
-    if vaultUUID.isEmpty || vaultUUID.caseInsensitiveCompare(liveUUID) != .orderedSame {
-        mismatches.append(GL("CacheUUID 对不上"))
-    }
-    if vaultLen == 0 || vaultLen != liveLen {
-        mismatches.append(GL("CacheData 长度对不上（备份 \(vaultLen) 字节，当前 \(liveLen) 字节）"))
-    }
-    guard mismatches.isEmpty else {
-        return MGOriginalBackupStatus(isValid: false, detail: mismatches.joined(separator: "\n"))
-    }
-    let modified = (try? FileManager.default.attributesOfItem(atPath: MGURL.systemVaultGestaltURL.path))?[.modificationDate] as? Date
-    let dateText = modified.map { DateFormatter.localizedString(from: $0, dateStyle: .medium, timeStyle: .short) } ?? "-"
-    return MGOriginalBackupStatus(
-        isValid: true,
-        detail: GL("备份时间：\(dateText)\n系统构建号：\(vaultBuild)\nSHA-256 校验通过，机型、CacheUUID 与数据长度均与当前设备一致。")
-    )
-}
-
 func mgDetectSuspectedThirdPartyModification(in dict: NSDictionary) -> String? {
     let extra = dict["CacheExtra"] as? NSDictionary ?? [:]
     let kernelMachine = machineName()
@@ -387,7 +334,7 @@ func mgDetectSuspectedThirdPartyModification(in dict: NSDictionary) -> String? {
 }
 
 /// 原始备份只存系统容器一份：
-/// - 已有备份：只校验，不覆盖、不弹窗；
+/// - 已有备份：不覆盖、不弹窗；
 /// - 没有备份：先查改动痕迹，无痕迹自动生成，有痕迹等用户确认后才存。
 func mgEnsureOriginalBackup(liveData: Data) throws -> MGOriginalBackupOutcome {
     let liveDict = (try? PropertyListSerialization.propertyList(from: liveData, options: [], format: nil) as? NSDictionary) ?? [:]
@@ -396,16 +343,13 @@ func mgEnsureOriginalBackup(liveData: Data) throws -> MGOriginalBackupOutcome {
         _ = wq.grantAccess(path: vaultDir.path)
     }
     if FileManager.default.fileExists(atPath: MGURL.systemVaultGestaltURL.path) {
-        return MGOriginalBackupOutcome(status: mgOriginalBackupStatus(liveDict: liveDict), dirtyWarning: nil)
+        return MGOriginalBackupOutcome(hasBackup: true, dirtyWarning: nil)
     }
     if let dirtyReason = mgDetectSuspectedThirdPartyModification(in: liveDict) {
-        return MGOriginalBackupOutcome(
-            status: MGOriginalBackupStatus(isValid: false, detail: GL("尚未生成原始备份：检测到当前状态可能已被修改，确认后才会保存。")),
-            dirtyWarning: dirtyReason
-        )
+        return MGOriginalBackupOutcome(hasBackup: false, dirtyWarning: dirtyReason)
     }
     try mgWriteOriginalBackup(liveData)
-    return MGOriginalBackupOutcome(status: mgOriginalBackupStatus(liveDict: liveDict), dirtyWarning: nil)
+    return MGOriginalBackupOutcome(hasBackup: true, dirtyWarning: nil)
 }
 
 func mgResetLocalTweakPreferences() {
