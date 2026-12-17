@@ -1,4 +1,4 @@
-// Gestalt tab: hosts GestaltView inside Facet (now Crack).
+// Gestalt tab: hosts GestaltView inside Facet.
 
 import SwiftUI
 import UIKit
