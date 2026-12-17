@@ -18,7 +18,6 @@ enum MGURL {
 
 enum MGMsg {
     static var revertComp: String { GL("已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。") }
-    static var revertConfirm: String { GL("即将执行本机参数恢复：\n\n1. 严格核对备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号；\n2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证；\n3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。") }
 }
 
 enum MGKey {
