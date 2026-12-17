@@ -26,8 +26,7 @@ struct GestaltView: View {
     
     @State private var mgBaselineDict: NSDictionary = [:]
     @State private var hasLoadedInitialData = false
-    @State private var backupStatus: MGOriginalBackupStatus?
-    @State private var showBackupStatus = false
+    @State private var hasOriginalBackup = false
     @State private var hasWriteAccess = false
     @State private var isShowingRegionMenu = false
 
@@ -184,8 +183,8 @@ struct GestaltView: View {
                 }
 
                 Section {
-                    Button("注销设备") {
-                        Alertinator.shared.alert(title: GL("确认注销设备？"), body: GL("确认后将注销当前设备！"), actionLabel: GL("确认注销"), action: { mgr.shouldRespring = true })
+                    Button("一键注销设备") {
+                        Alertinator.shared.alert(title: GL("确认一键注销设备？"), body: GL("确认后将注销当前设备！"), actionLabel: GL("确认注销"), action: { mgr.shouldRespring = true })
                     }
                     .foregroundStyle(.black)
                     HStack(spacing: 8) {
@@ -195,20 +194,14 @@ struct GestaltView: View {
                         .foregroundStyle(.black)
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
                         Spacer()
-                        Button {
-                            showBackupStatus = true
-                        } label: {
-                            Text(backupStatus?.isValid == true ? "已安全备份" : "备份校验未通过")
+                        if hasOriginalBackup {
+                            Text("已安全备份")
                                 .font(.caption2.weight(.semibold))
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
-                                .background(
-                                    Capsule()
-                                        .fill((backupStatus?.isValid == true ? Color.blue : Color.orange).opacity(0.18))
-                                )
-                                .foregroundStyle(backupStatus?.isValid == true ? Color.blue : Color.orange)
+                                .background(Capsule().fill(Color.blue.opacity(0.18)))
+                                .foregroundStyle(Color.blue)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -226,19 +219,6 @@ struct GestaltView: View {
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
                     }
                 }
-            }
-            .sheet(isPresented: $showBackupStatus) {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(backupStatus?.isValid == true ? "已安全备份" : "备份校验未通过")
-                        .font(.headline)
-                        .foregroundStyle(backupStatus?.isValid == true ? Color.blue : Color.orange)
-                    Text(backupStatus?.detail ?? "尚未校验原始备份。")
-                        .font(.body)
-                    Spacer()
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(24)
-                .presentationDetents([.medium])
             }
             .onAppear {
                 if ogMachineName.isEmpty {
@@ -285,7 +265,7 @@ struct GestaltView: View {
                 throw GL("无法解析 MobileGestalt 字典数据")
             }
             let backupOutcome = try mgEnsureOriginalBackup(liveData: mgData)
-            backupStatus = backupOutcome.status
+            hasOriginalBackup = backupOutcome.hasBackup
             if let dirtyWarn = backupOutcome.dirtyWarning {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                     Alertinator.shared.alert(
@@ -295,9 +275,9 @@ struct GestaltView: View {
                         action: {
                             do {
                                 try mgWriteOriginalBackup(mgData)
-                                backupStatus = mgOriginalBackupStatus(liveDict: parsedBaseline)
+                                hasOriginalBackup = true
                             } catch {
-                                backupStatus = MGOriginalBackupStatus(isValid: false, detail: error.localizedDescription)
+                                hasOriginalBackup = false
                             }
                         }
                     )
@@ -478,8 +458,8 @@ struct GestaltView: View {
 
     private func promptGestaltFactoryRestore() {
         Alertinator.shared.alert(
-            title: GL("确认一键恢复本机参数？"),
-            body: MGMsg.revertConfirm,
+            title: GL("确认一键恢复原始配置？"),
+            body: "",
             actionLabel: GL("确认恢复"),
             action: {
                 switch mgExecuteFactoryRestore() {
