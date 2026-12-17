@@ -98,10 +98,6 @@ final class PlistStore {
         try Hotd0g.writeCreating(snapshotPath(domain), bytes)
     }
 
-    func backupDate(_ domain: PlistDomain) -> Date? {
-        migrateLegacyIfNeeded(domain)
-        return Hotd0g.modificationDate(snapshotPath(domain))
-    }
 
     private func clearRecorded(_ domain: PlistDomain) {
         var map = UserDefaults.standard.dictionary(forKey: recordKey) as? [String: [String]] ?? [:]

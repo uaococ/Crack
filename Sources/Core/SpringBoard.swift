@@ -305,17 +305,12 @@ final class SpringBoardModel: ObservableObject {
     private var baseline: [String: Bool] = [:]
 
     var accessMethod: String { PlistStore.shared.accessMethod }
-    var hasBackup: Bool { PlistDomain.allCases.contains { PlistStore.shared.hasBackup($0) } }
 
     func hasBackup(for domains: Set<PlistDomain>) -> Bool {
         domains.contains { PlistStore.shared.hasBackup($0) }
     }
 
-    func backupDate(for domains: Set<PlistDomain>) -> Date? {
-        domains.compactMap { PlistStore.shared.backupDate($0) }.max()
-    }
 
-    var dirty: Bool { state != baseline }
 
     func isDirty(for domains: Set<PlistDomain>) -> Bool {
         SBCatalog.availableTweaks(for: domains).contains { state[$0.key] != baseline[$0.key] }

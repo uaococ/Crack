@@ -474,15 +474,7 @@ enum Hotd0g {
 
     // MARK: - Immutable flag
 
-    static func isLocked(_ path: String) -> Bool? {
-        let result = dict(hd_file_flags(path))
-        guard result["ok"] as? Bool == true else { return nil }
-        return (result["locked"] as? NSNumber)?.boolValue
-    }
 
-    static func setLocked(_ path: String, _ locked: Bool) throws {
-        try check(dict(hd_set_file_locked(path, locked)))
-    }
 
     // MARK: - Diagnostics / logging
 

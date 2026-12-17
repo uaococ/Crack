@@ -3,7 +3,7 @@
 //  Gestalt
 //
 //  Experimental fast container & app display-name resolver backed by
-//  LaunchServices CSStore2 ("bdsl") binary store and containermanager query.
+//  LaunchServices CSStore2 ("bdsl") binary store.
 //  GPL-3.0-or-later.
 //
 
@@ -14,10 +14,6 @@
 #include <stdint.h>
 
 NS_ASSUME_NONNULL_BEGIN
-
-/// Queries libsystem_containermanager directly (instant <5ms when permitted by OS).
-/// Maps normalized parent root path (/var/...) -> NSArray<NSString *> of container paths.
-NSDictionary<NSString *, NSArray<NSString *> *> *_Nullable csstore_mcm_list_containers(void);
 
 /// Scans APFS inodes top-down from `maxInode` using sandbox-safe `statfs(NSHomeDirectory())`
 /// to rapidly locate `com.apple.LaunchServices-*.csstore` candidates.

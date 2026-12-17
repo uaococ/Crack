@@ -190,34 +190,44 @@ final class CardStore {
         FacetLog.shared.append("[wallet] apply → \(card.displayName)")
         log("按卡内现有文件生成 \(skins.count) 个卡面：\(skins.keys.sorted().joined(separator: ", "))")
 
-        let stamp = Self.stamp()
-        let backupID = "\(card.id)-\(stamp)-\(UUID().uuidString)"
+        // 只保留第一次原始备份：已有备份时不再生成，旧的多份只留最早一份。
+        let existingBackups = backups().filter { $0.cardID == card.id }
+            .sorted { $0.createdAt < $1.createdAt }
+        let originalBackup = existingBackups.first
+        for extra in existingBackups.dropFirst() {
+            deleteBackup(backupID: extra.id)
+        }
+        let shouldCreateBackup = originalBackup == nil
+        let backupID = originalBackup?.id
+            ?? "\(card.id)-\(Self.stamp())-\(UUID().uuidString)"
         let backupDir = backupsDirectory.appendingPathComponent(backupID, isDirectory: true)
         var entries: [BackupManifest.Entry] = []
         var published = false
         // 清单发布前没有改动原卡，只清理本次未完成的备份。发布后即使写入失败也要保留。
         defer {
-            if !published {
+            if shouldCreateBackup && !published {
                 try? fm.removeItem(at: backupDir)
             }
         }
 
-        // 1. 备份被覆盖的文件
-        try fm.createDirectory(at: backupDir.appendingPathComponent("files"),
-                               withIntermediateDirectories: true)
-        for (name, _) in skins.sorted(by: { $0.key < $1.key }) {
-            let target = passDir + "/" + name
-            let existed = fm.fileExists(atPath: target)
-            if existed {
-                let stored = "skin__" + name
-                do {
-                    try fm.copyItem(atPath: target,
-                                    toPath: backupDir.appendingPathComponent("files/" + stored).path)
-                } catch {
-                    throw CardStoreError.io("备份 \(name) 失败：\(error.localizedDescription)")
+        if shouldCreateBackup {
+            // 1. 备份被覆盖的文件
+            try fm.createDirectory(at: backupDir.appendingPathComponent("files"),
+                                   withIntermediateDirectories: true)
+            for (name, _) in skins.sorted(by: { $0.key < $1.key }) {
+                let target = passDir + "/" + name
+                let existed = fm.fileExists(atPath: target)
+                if existed {
+                    let stored = "skin__" + name
+                    do {
+                        try fm.copyItem(atPath: target,
+                                        toPath: backupDir.appendingPathComponent("files/" + stored).path)
+                    } catch {
+                        throw CardStoreError.io("备份 \(name) 失败：\(error.localizedDescription)")
+                    }
                 }
+                entries.append(.init(kind: "skin", target: name, existed: existed, storage: existed ? "skin__" + name : nil))
             }
-            entries.append(.init(kind: "skin", target: name, existed: existed, storage: existed ? "skin__" + name : nil))
         }
 
         // 先备份缓存，清单落盘后才允许修改卡面，确保中途失败也能在列表找到备份。
@@ -234,21 +244,27 @@ final class CardStore {
                     guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
                         throw CardStoreError.io("缓存不是普通文件：\(leaf)")
                     }
-                    let stored = "cache__\(ext)__\(leaf)"
-                    try fm.copyItem(atPath: target,
-                                    toPath: backupDir.appendingPathComponent("files/" + stored).path)
+                    if shouldCreateBackup {
+                        let stored = "cache__\(ext)__\(leaf)"
+                        try fm.copyItem(atPath: target,
+                                        toPath: backupDir.appendingPathComponent("files/" + stored).path)
+                    }
                 }
-                entries.append(.init(kind: "cache", target: "\(ext)|\(leaf)", existed: existed,
-                                     storage: existed ? "cache__\(ext)__\(leaf)" : nil))
+                if shouldCreateBackup {
+                    entries.append(.init(kind: "cache", target: "\(ext)|\(leaf)", existed: existed,
+                                         storage: existed ? "cache__\(ext)__\(leaf)" : nil))
+                }
                 cacheTargets.append(URL(fileURLWithPath: target))
             }
         }
-        let manifest = BackupManifest(id: backupID, cardID: card.id, cardName: card.displayName,
-                                      createdAt: Date().timeIntervalSince1970, direction: "flash",
-                                      entries: entries)
-        let manifestData = try JSONEncoder().encode(manifest)
-        try manifestData.write(to: backupDir.appendingPathComponent("manifest.json"), options: .atomic)
-        published = true
+        if shouldCreateBackup {
+            let manifest = BackupManifest(id: backupID, cardID: card.id, cardName: card.displayName,
+                                          createdAt: Date().timeIntervalSince1970, direction: "flash",
+                                          entries: entries)
+            let manifestData = try JSONEncoder().encode(manifest)
+            try manifestData.write(to: backupDir.appendingPathComponent("manifest.json"), options: .atomic)
+            published = true
+        }
 
         // 2. 写入皮肤
         var written = 0
@@ -289,7 +305,6 @@ final class CardStore {
         var index = loadAppliedIndex()
         index[card.id] = Date().timeIntervalSince1970
         saveAppliedIndex(index)
-        pruneBackups(cardID: card.id, keep: 8)
 
         return ApplyResult(written: written, artworkHash: hash, backupID: backupID)
     }
@@ -315,7 +330,15 @@ final class CardStore {
                                    fileCount: manifest.entries.filter { $0.existed }.count,
                                    direction: manifest.direction))
         }
-        return out.sorted { $0.createdAt > $1.createdAt }
+        // 每张卡只保留最早的原始备份。
+        var earliest: [String: BackupEntry] = [:]
+        for entry in out {
+            if let existing = earliest[entry.cardID], existing.createdAt <= entry.createdAt {
+                continue
+            }
+            earliest[entry.cardID] = entry
+        }
+        return earliest.values.sorted { $0.createdAt > $1.createdAt }
     }
 
     @discardableResult
@@ -399,7 +422,7 @@ final class CardStore {
         return restored
     }
 
-    func deleteBackup(backupID: String) {
+    private func deleteBackup(backupID: String) {
         _ = try? acquire()
         Hotd0g.removeDirectoryRecursive(backupsDirectory.appendingPathComponent(backupID, isDirectory: true).path)
     }
@@ -515,13 +538,6 @@ final class CardStore {
         try? fm.createDirectory(at: baseDirectory, withIntermediateDirectories: true)
         if let data = try? JSONEncoder().encode(map) {
             try? data.write(to: indexURL)
-        }
-    }
-
-    private func pruneBackups(cardID: String, keep: Int) {
-        let all = backups().filter { $0.cardID == cardID }
-        for entry in all.dropFirst(keep) {
-            deleteBackup(backupID: entry.id)
         }
     }
 

@@ -11,24 +11,14 @@ import Combine
 
 enum MGURL {
     static let fsGestaltURL = URL(fileURLWithPath: "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
-    static let savedGestaltURL = URL.documentsDirectory.appendingPathComponent("OriginalGestalt.plist")
-    static let savedGestaltSHA256URL = URL.documentsDirectory.appendingPathComponent("OriginalGestalt.sha256")
     // System-level vault inside mobilegestaltcache Caches: survives sideload app uninstall/reinstall while excluded from iCloud/Finder migration
     static let systemVaultGestaltURL = URL(fileURLWithPath: "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/.gestalt_factory_vault.plist")
     static let systemVaultSHA256URL = URL(fileURLWithPath: "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/.gestalt_factory_vault.sha256")
 }
 
 enum MGMsg {
-    // warnings
-    static var mgReset: String { GL("重置 MobileGestalt 将删除系统原始缓存文件并让系统在重启时重新生成。这有助于彻底清除无法还原的修改，但存在极低概率引发异常，请谨慎操作。") }
-    
-    // info
-    static var mgResetComp: String { GL("已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。") }
     static var revertComp: String { GL("已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。") }
     static var revertConfirm: String { GL("即将执行本机参数恢复：\n\n1. 严格核对备份的 SHA-256 摘要、系统版本、CacheUUID 与真实硬件型号；\n2. 通过无零字节窗口原位刷盘 (pwrite + F_FULLFSYNC) 恢复 MobileGestalt 并读回验证；\n3. 同步复位本地自定义键值、自定义机型名与越界门禁开关，杜绝残留回写。") }
-
-    // settings
-    static var mgResetSavWarn: String { GL("重新生成原始备份前，请确保当前已还原所有修改，否则当前处于开启状态的修改会被写入新的原始备份中！") }
 }
 
 enum MGKey {
@@ -144,8 +134,7 @@ final class GestaltStore: ObservableObject {
         return mgCurrentDict["CacheExtra"] as? NSMutableDictionary ?? NSMutableDictionary()
     }
 
-    /// Set by the Settings tab after a backup import / regenerate / restore so
-    /// the Gestalt page reloads its staged dict the next time it appears.
+    /// Set after a factory restore so the Gestalt page reloads its staged dict.
     @Published var needsGestaltReload = false
 
     init() {}
@@ -157,7 +146,7 @@ final class GestaltStore: ObservableObject {
     
     // MARK: helpers
     func originalCacheExtraValue(forKey key: String) -> Any? {
-        guard let ogDict = NSDictionary(contentsOf: MGURL.savedGestaltURL),
+        guard let ogDict = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL),
               let ogCacheExtra = ogDict["CacheExtra"] as? NSDictionary else {
             return nil
         }
@@ -255,7 +244,7 @@ final class GestaltStore: ObservableObject {
     }
 
     func isConfirmedChinaHardwareFromCacheData() -> Bool {
-        let savedOrig = NSDictionary(contentsOf: MGURL.savedGestaltURL)
+        let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
         if case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict, checkWapiSlot: true) {
             if let origFlags = MGCacheDataCoordinator.shared.originalFlags(for: layout, savedOriginalDict: savedOrig) {
                 if origFlags.greenTea || origFlags.wapi == true {
@@ -442,7 +431,7 @@ final class GestaltStore: ObservableObject {
                     print(GL("[!] (mg-cache) 拒绝修改 green-tea：\(err.localizedDescription)"))
                     Alertinator.shared.alert(title: GL("动态解析失败，已拒绝修改！"), body: err.localizedDescription)
                 case .success((let layout, var data)):
-                    let savedOrig = NSDictionary(contentsOf: MGURL.savedGestaltURL)
+                    let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
                     if enabled {
                         data[layout.greenTeaOffset] = 0
                         data[layout.notGreenTeaOffset] = 1
@@ -491,7 +480,7 @@ final class GestaltStore: ObservableObject {
                         Alertinator.shared.alert(title: GL("动态解析失败，已拒绝修改！"), body: GL("当前系统库未能唯一解析 wapi 槽位偏移。"))
                         return
                     }
-                    let savedOrig = NSDictionary(contentsOf: MGURL.savedGestaltURL)
+                    let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
                     if enabled {
                         data[wOff] = 0
                     } else {

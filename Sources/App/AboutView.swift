@@ -234,17 +234,14 @@ struct DiagnosticsView: View {
 
     var body: some View {
         List {
-            Section {
-                Button {
-                    Task { await run() }
-                } label: {
+            if running {
+                Section {
                     HStack {
-                        Label(L("Run diagnostics"), systemImage: "play.circle")
+                        Text(L("Diagnostics"))
                         Spacer()
-                        if running { ProgressView() }
+                        ProgressView()
                     }
                 }
-                .disabled(running)
             }
             if !text.isEmpty {
                 Section {
@@ -263,9 +260,11 @@ struct DiagnosticsView: View {
         }
         .navigationTitle(L("Diagnostics"))
         .navigationBarTitleDisplayMode(.inline)
+        .task { await run() }
     }
 
     private func run() async {
+        guard !running else { return }
         running = true
         await model.runDiagnostics()
         await springboard.runDiagnostics()

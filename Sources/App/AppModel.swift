@@ -296,10 +296,6 @@ final class AppModel: ObservableObject {
         await rescan(showSpinner: false)
     }
 
-    func deleteBackup(_ entry: BackupEntry) {
-        CardStore.shared.deleteBackup(backupID: entry.id)
-        backups = CardStore.shared.backups()
-    }
 
     func runDiagnostics() async {
         guard !busy else { return }

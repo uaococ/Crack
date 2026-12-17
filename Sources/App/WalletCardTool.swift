@@ -84,13 +84,9 @@ struct CardDetailView: View {
         model.cards.first { $0.id == cardID }
     }
 
-    private var cardBackups: [BackupEntry] {
-        model.backups.filter { $0.cardID == cardID }
-    }
-
     /// Earliest backup for this card (its original artwork before the first edit).
     private var originalBackup: BackupEntry? {
-        cardBackups.last
+        model.backups.first { $0.cardID == cardID }
     }
 
     var body: some View {
@@ -146,34 +142,7 @@ struct CardDetailView: View {
                     if !card.passType.isEmpty {
                         LabeledContent(L("Type"), value: card.passType)
                     }
-                    LabeledContent(L("Backups"), value: "\(cardBackups.count)")
-                }
-
-                if cardBackups.count > 1 {
-                    Section(L("Backup History")) {
-                        ForEach(cardBackups) { entry in
-                            Button {
-                                pendingRestore = entry
-                            } label: {
-                                HStack {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(entry.createdAt, style: .date)
-                                            .font(.subheadline)
-                                            .foregroundStyle(.primary)
-                                        Text(entry.createdAt, style: .time)
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                    Spacer()
-                                    Text(L("Restore"))
-                                        .font(.subheadline)
-                                        .foregroundStyle(.blue)
-                                }
-                            }
-                            .disabled(model.busy)
-                        }
                     }
-                }
 
                 if card.organization.contains("Apple") {
                     Section {

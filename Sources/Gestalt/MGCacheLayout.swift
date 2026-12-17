@@ -533,9 +533,9 @@ final class MGCacheDataCoordinator {
         }
     }
 
-    /// Records the earliest observed valid flags for a CacheUUID (preferring OriginalGestalt.plist if its UUID matches).
+    /// Records the earliest observed valid flags for a CacheUUID (preferring the system-container original backup if its UUID matches).
     func recordBaselineIfNeeded(liveDict: NSDictionary, savedOriginalDict: NSDictionary?) {
-        // Prefer OriginalGestalt.plist if it matches this exact CacheUUID & layout
+        // Prefer the system-container original backup if it matches this exact CacheUUID & layout
         if let saved = savedOriginalDict,
            case .success((let layout, let savedData)) = resolveValidated(for: saved) {
             saveInitialFlagsIfAbsent(from: saved, data: savedData, layout: layout)
@@ -623,25 +623,6 @@ final class MGCacheDataCoordinator {
         return loadRecordedMap()[layout.uuid.uppercased()]
     }
 
-    func originalSlotValue(forKey key: String, layout: MGCacheDataLayout, savedOriginalDict: NSDictionary?) -> Bool? {
-        let hwModel = currentOriginalMachineName()
-        if key == MGCacheDataLayout.audioIntellKey && (hwModel.hasPrefix("iPhone") || hwModel.hasPrefix("iPad")) {
-            return false
-        }
-        if key == MGCacheDataLayout.personalTranslatorKey && hwModel.hasPrefix("iPhone") {
-            return isAppleIntellHD()
-        }
-        if let saved = savedOriginalDict,
-           case .success(let savedData) = layout.validatePlist(saved),
-           let slotIdx = layout.slotIndex(forKey: key),
-           layout.validateSingleBooleanSlot(slotIdx, in: savedData) {
-            return savedData[slotIdx * 8] == 1
-        }
-        if key == MGCacheDataLayout.personalTranslatorKey {
-            return isAppleIntellHD()
-        }
-        return loadRecordedMap()[layout.uuid.uppercased()]?.extraSlots?[key]
-    }
 
     func clearRecordedBaselines() {
         lock.lock()

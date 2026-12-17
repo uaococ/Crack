@@ -24,31 +24,7 @@ struct FacetGlassContainer<Content: View>: View {
 }
 
 extension View {
-    @ViewBuilder
-    func facetGlassMorphID<ID: Hashable & Sendable>(
-        _ id: ID,
-        in namespace: Namespace.ID
-    ) -> some View {
-        if #available(iOS 26.0, *) {
-            self
-                .glassEffectID(id, in: namespace)
-                .glassEffectTransition(.matchedGeometry)
-        } else {
-            self
-        }
-    }
 
-    @ViewBuilder
-    func facetGlassUnionID<ID: Hashable & Sendable>(
-        _ id: ID?,
-        in namespace: Namespace.ID
-    ) -> some View {
-        if #available(iOS 26.0, *) {
-            self.glassEffectUnion(id: id, namespace: namespace)
-        } else {
-            self
-        }
-    }
 
     @ViewBuilder
     func facetGlassSurface(

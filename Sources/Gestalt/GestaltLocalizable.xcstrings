@@ -1,23 +1,6 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
-    "%@ 你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 参数。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@\n\nYou can select \"Rebuild Clean Factory Cache\" below to let iOS regenerate 100%% genuine factory parameters directly from logic board hardware fuses on reboot."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100%% 参数。"
-          }
-        }
-      }
-    },
     "(csstore) 候选文件无法读取或解析失败: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -609,23 +592,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "[*] (mg-cache) 本机动态解析成功：UUID=%@, 槽位=%d (%d字节), green-tea=0x%X, not-green-tea=0x%X, wapi=%@"
-          }
-        }
-      }
-    },
-    "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (%@)！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[*] (mg-vault) App reinstall detected; losslessly recovered Factory Backup (%@) from system vault!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (%@)！"
           }
         }
       }
@@ -2007,23 +1973,6 @@
         }
       }
     },
-    "zh.%@ 汉化修复版": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "zh.%@ (Enhanced Build)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "zh.%@ 汉化修复版"
-          }
-        }
-      }
-    },
     "个人实时翻译 (Personal Translator)": {
       "extractionState": "manual",
       "localizations": {
@@ -2483,57 +2432,6 @@
         }
       }
     },
-    "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于未修改状态）。 建议立即将原始备份同步更新为 %@ 的文件，以免后续误用旧版备份覆盖。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The original backup is from an older iOS version (%@), while your device is now on %@ (current cache is unmodified stock).\n\nIt is recommended to update your Factory Backup to the stock %@ file immediately to avoid accidentally overwriting with an outdated backup later."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始备份文件来自旧版系统 (%@)，而当前系统已更新至 %@（当前缓存处于未修改状态）。 建议立即将原始备份同步更新为 %@ 的文件，以免后续误用旧版备份覆盖。"
-          }
-        }
-      }
-    },
-    "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！ 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The backup's CacheData length (%lld bytes) does not match the current system (%lld bytes); direct write has been blocked!\n\nTap \"Rebuild Clean Stock Cache\" and reboot to safely restore 100%% factory state."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始备份的 CacheData 长度 (%lld 字节) 与当前系统 (%lld 字节) 不一致，已阻止直接写入！ 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。"
-          }
-        }
-      }
-    },
-    "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The backup's CacheUUID (%@) does not match the current system (%@); the safety guardrail blocked direct overwriting.\n\nTap \"Rebuild Clean Stock Cache\" and reboot to safely restore 100%% factory state."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "原始备份的 CacheUUID (%@) 与当前系统 (%@) 不一致，安全护栏已阻止直接覆盖。 点击「重建系统纯净缓存」并重启即可安全恢复 100%% 状态。"
-          }
-        }
-      }
-    },
     "原始备份缺失或校验未通过！": {
       "extractionState": "manual",
       "localizations": {
@@ -2908,23 +2806,6 @@
         }
       }
     },
-    "已准备缓存重建！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ready to Rebuild Stock Cache!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已准备缓存重建！"
-          }
-        }
-      }
-    },
     "已安全拦截不匹配的 CacheUUID 还原": {
       "extractionState": "manual",
       "localizations": {
@@ -3006,40 +2887,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已拦截跨机型备份还原！"
-          }
-        }
-      }
-    },
-    "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Removed the current MobileGestalt cache and safely archived old backups. Please [MANUALLY REBOOT YOUR DEVICE] immediately—iOS will regenerate 100% Pristine Factory Parameters from hardware fuses on boot."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已移除当前 MobileGestalt 缓存并将旧备份安全归档。请立即【手动重启你的设备】，系统将在开机时从硬件熔丝重新生成 100% 纯净的参数。"
-          }
-        }
-      }
-    },
-    "已自动找回初始备份！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatically Recovered Initial Factory Backup!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已自动找回初始备份！"
           }
         }
       }
@@ -3809,23 +3656,6 @@
         }
       }
     },
-    "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No valid OriginalGestalt.plist found. Use \"Rebuild Clean Factory System Cache\" below to automatically regenerate factory settings on reboot."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。"
-          }
-        }
-      }
-    },
     "未知": {
       "extractionState": "manual",
       "localizations": {
@@ -3958,23 +3788,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "检测到内部安装模式 (InternalInstall / InternalBuild) 处于开启状态（说明安装本应用前设备曾被其他工具修改，与 Apple 智能互斥；现在你可直接关闭对应开关清除该残留）"
-          }
-        }
-      }
-    },
-    "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。 点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 参数！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Detected that your factory backup was created on an older iOS build (%@) while your device is now on %@; the binary slot layout has changed and overwriting directly carries risk.\n\nTap \"Rebuild Clean Factory System Cache\" below to safely delete the stale cache and let iOS %@ recalculate 100%% factory parameters automatically upon reboot!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "检测到原始备份来自旧版系统 (%@)，而当前系统已升级至 %@，二进制槽位布局已变化，直接覆盖存在风险。 点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 %@ 系统自动重算 100%% 参数！"
           }
         }
       }
@@ -4179,23 +3992,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "清空"
-          }
-        }
-      }
-    },
-    "清除并重建缓存": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear & Rebuild Cache"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "清除并重建缓存"
           }
         }
       }
@@ -5016,23 +4812,6 @@
         }
       }
     },
-    "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This backup belongs to a different device model (%@) and does not match this device's actual hardware (%@). Writing it directly will cause a bootloop soft-brick! Tap \"Rebuild Clean System Factory Cache\" to restore this device's factory configuration."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "该备份来自其他机型 (%@)，与本机真实硬件 (%@) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。"
-          }
-        }
-      }
-    },
     "该路径似乎仍无法被当前应用沙盒正常读写": {
       "extractionState": "manual",
       "localizations": {
@@ -5254,23 +5033,6 @@
         }
       }
     },
-    "重建系统纯净缓存": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rebuild Clean System Factory Cache"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重建系统纯净缓存"
-          }
-        }
-      }
-    },
     "重建缓存失败！": {
       "extractionState": "manual",
       "localizations": {
@@ -5284,40 +5046,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "重建缓存失败！"
-          }
-        }
-      }
-    },
-    "重新生成原始备份": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regenerate Factory Backup"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新生成原始备份"
-          }
-        }
-      }
-    },
-    "重新生成原始备份前，请确保当前已还原所有修改，否则当前处于开启状态的修改会被写入新的原始备份中！": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Before regenerating the Factory Backup, make sure all tweaks have been reverted - otherwise any currently active tweaks will be baked into the new Factory Backup!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新生成原始备份前，请确保当前已还原所有修改，否则当前处于开启状态的修改会被写入新的原始备份中！"
           }
         }
       }
@@ -5386,23 +5114,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "键值"
-          }
-        }
-      }
-    },
-    "非常抱歉，Gestalt 依赖的沙盒逃逸漏洞在当前系统版本中已被修复，请退出应用。": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sorry, the sandbox escape exploit required by Gestalt has been patched in your current iOS version. Please exit the app."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "非常抱歉，Gestalt 依赖的沙盒逃逸漏洞在当前系统版本中已被修复，请退出应用。"
           }
         }
       }

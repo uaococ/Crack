@@ -8,7 +8,6 @@
 //
 
 #import "CSStoreResolver.h"
-#include <dlfcn.h>
 #include <sys/fsgetpath.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
@@ -23,72 +22,6 @@ static const NSUInteger kCSMaxBundleRecords = 100000;
 static const NSUInteger kCSMaxDecodedStrings = 200000;
 static const NSUInteger kCSMaxDecodedStringBytes = 8u * 1024u * 1024u;
 static const CFTimeInterval kCSStoreSearchTimeLimit = 20.0;
-
-typedef void *(*cs_cq_create_fn)(void);
-typedef void (*cs_cq_set_u64_fn)(void *query, uint64_t value);
-typedef bool (*cs_cq_iterate_fn)(void *query, bool (^block)(void *object));
-typedef void (*cs_cq_free_fn)(void *query);
-typedef const char *(*cs_co_get_path_fn)(void *object);
-
-static NSString *cs_norm_var(NSString *raw) {
-    if (!raw.length) return nil;
-    NSString *s = [raw stringByStandardizingPath];
-    if ([s hasPrefix:@"/private/var/"]) {
-        return [s substringFromIndex:8];
-    }
-    return s;
-}
-
-NSDictionary<NSString *, NSArray<NSString *> *> *csstore_mcm_list_containers(void) {
-    void *mgr = dlopen("/usr/lib/system/libsystem_containermanager.dylib", RTLD_NOW | RTLD_LOCAL);
-    if (!mgr) return nil;
-
-    cs_cq_create_fn createFn = (cs_cq_create_fn)dlsym(mgr, "container_query_create");
-    cs_cq_set_u64_fn setClassFn = (cs_cq_set_u64_fn)dlsym(mgr, "container_query_set_class");
-    cs_cq_iterate_fn iterateFn = (cs_cq_iterate_fn)dlsym(mgr, "container_query_iterate_results_sync");
-    cs_cq_free_fn freeFn = (cs_cq_free_fn)dlsym(mgr, "container_query_free");
-    cs_co_get_path_fn getPathFn = (cs_co_get_path_fn)dlsym(mgr, "container_object_get_path");
-
-    if (!createFn || !setClassFn || !iterateFn || !freeFn || !getPathFn) {
-        dlclose(mgr);
-        return nil;
-    }
-
-    NSMutableDictionary<NSString *, NSMutableSet<NSString *> *> *byRoot = [NSMutableDictionary dictionary];
-    for (uint64_t cls = 1; cls <= 14; cls++) {
-        void *q = createFn();
-        if (!q) continue;
-        setClassFn(q, cls);
-        @try {
-            iterateFn(q, ^bool(void *obj) {
-                const char *cpath = obj ? getPathFn(obj) : NULL;
-                if (!cpath || !cpath[0]) return true;
-                NSString *raw = [NSString stringWithUTF8String:cpath];
-                NSString *norm = cs_norm_var(raw);
-                if (!norm.length) return true;
-                NSString *parent = [norm stringByDeletingLastPathComponent];
-                if (!parent.length) return true;
-                NSMutableSet<NSString *> *set = byRoot[parent];
-                if (!set) {
-                    set = [NSMutableSet set];
-                    byRoot[parent] = set;
-                }
-                [set addObject:norm];
-                return true;
-            });
-        } @catch (__unused NSException *ex) {
-        }
-        freeFn(q);
-    }
-    dlclose(mgr);
-
-    if (byRoot.count == 0) return nil;
-    NSMutableDictionary<NSString *, NSArray<NSString *> *> *out = [NSMutableDictionary dictionaryWithCapacity:byRoot.count];
-    for (NSString *root in byRoot) {
-        out[root] = [byRoot[root].allObjects sortedArrayUsingSelector:@selector(compare:)];
-    }
-    return out;
-}
 
 static BOOL cs_is_ls_store_name(const char *path) {
     if (!path) return NO;

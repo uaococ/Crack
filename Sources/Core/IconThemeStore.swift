@@ -115,10 +115,6 @@ final class IconThemeStore {
         return Hotd0g.fileExists(iconStateBackupURL.path)
     }
 
-    var backupDate: Date? {
-        migrateLegacyIfNeeded()
-        return Hotd0g.modificationDate(iconStateBackupURL.path)
-    }
 
     // MARK: - Records & Thumbnails
 
@@ -592,7 +588,6 @@ final class IconThemeModel: ObservableObject {
     @Published var offerRespring = false
 
     var hasLayoutBackup: Bool { IconThemeStore.shared.hasLayoutBackup }
-    var backupDate: Date? { IconThemeStore.shared.backupDate }
 
     init() {
         records = IconThemeStore.shared.loadRecords()

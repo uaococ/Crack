@@ -1,5 +1,4 @@
 // Facet localization
-"%d files" = "%d 個檔案";
 "A toolbox for your iPhone" = "iPhone 多功能工具";
 "About" = "關於";
 "Access" = "通道";
@@ -9,7 +8,6 @@
 "Apply" = "套用";
 "Applying changes…" = "正在套用…";
 "Backup" = "備份";
-"Backups" = "備份";
 "Before you start" = "開始之前";
 "Call Recording Tones" = "通話錄音提示音";
 "Cancel" = "取消";
@@ -35,7 +33,6 @@
 "Locking files…" = "正在鎖定…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "把檔案標記為不可變更，讓系統保留目前的提示音。鎖定期間無法靜音或還原。";
 "No .pkpass found in the Passes directory" = "Passes 目錄裡沒有 .pkpass";
-"No backups yet" = "還沒有備份";
 "No original tone backup is available." = "沒有原始提示音的備份。";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "不需要配對檔案、不用連電腦、不用越獄。帶 Siri 權限的自簽名憑證就夠。可用功能隨 iOS 版本、機型和簽名而變。";
 "None" = "無";
@@ -45,7 +42,6 @@
 "Original preferences restored. Restart the device to apply." = "已還原原始偏好。重新開機後生效。";
 "Output" = "輸出";
 "Preview" = "預覽";
-"Puts the original pre-write artwork files back." = "把寫入前的原始卡面檔案放回去。";
 "Read/write failed: " = "讀寫失敗：";
 "Ready" = "就緒";
 "Replace" = "更換";
@@ -56,13 +52,11 @@
 "Restore failed: " = "還原失敗：";
 "Restore original preferences" = "還原原始偏好";
 "Restore original tones" = "還原原始提示音";
-"Restore this card?" = "還原這張卡面？";
 "Restored %d files. Force-quit Wallet and reopen it to apply." = "已還原 %d 個檔案。強制結束「錢包」再打開生效。";
 "Restoring" = "還原";
 "Restoring tones…" = "正在還原提示音…";
 "Restoring…" = "正在還原…";
 "Retry" = "重試";
-"Run diagnostics" = "執行診斷";
 "Running diagnostics…" = "正在執行診斷…";
 "Scanning Wallet…" = "正在掃描錢包…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "靜音通話錄音提示音，一鍵還原。";
@@ -204,7 +198,6 @@
 "Name" = "名稱";
 "Subtitle" = "副標題";
 "Type" = "類型";
-"Backup History" = "備份紀錄";
 "Card" = "卡片";
 "Crop & Preview" = "裁切與預覽";
 "Drag to reposition and pinch to zoom." = "拖動圖片調整位置，雙指縮放調整範圍。";
@@ -320,7 +313,6 @@
 "AI grouping, sorting & layout snapshots" = "AI 智慧分類、名稱排序與版面快照";
 "Pages to Organize" = "選擇要整理的主畫面頁";
 "Page %d" = "第 %d 頁";
-"%d apps" = "%d 個 App";
 "Select All" = "全選";
 "No Home Screen pages found." = "未讀取到主畫面頁面。";
 "Dock icons, widgets, and unselected pages are never modified." = "底部 Dock 列、小工具與未勾選的頁面不會被更動。";
@@ -407,8 +399,6 @@
 "Fetch Models" = "取得模型";
 "Choose from %d models" = "從 %d 個模型中選擇";
 "Model" = "模型";
-"No badge backup found." = "找不到角標備份。";
-"Badges restored. Refresh SpringBoard to apply." = "應用程式角標已還原，重新整理 SpringBoard 生效。";
 "Auto Backup · AI Grouping" = "自動備份 · AI 分組前";
 "Auto Backup · Sort Z → A" = "自動備份 · 倒序排列前";
 "Auto Backup · Sort A → Z" = "自動備份 · 名稱排序前";
@@ -423,9 +413,6 @@
 "New Layout Preview" = "新主畫面版面預覽";
 "Current layout will be backed up in-place automatically before applying." = "確認套用前會自動在系統原目錄備份目前主畫面版面。";
 "Confirm & Apply" = "確認套用";
-"Remove All Custom Icons & Restore Layout" = "移除所有自訂圖示並還原版面";
-"Restore backed-up app badges" = "還原備份的應用程式角標";
-"All backups are saved in-place inside the target system directories, so they can still be restored after reinstalling Facet." = "所有備份均儲存在對應系統原目錄中，刪除並重新安裝 Facet 後依然可以直接還原。";
 
 /* Camera Features (verified non-internal customer-build keys) */
 "Camera Features" = "進階與 iOS 27 特性";
@@ -492,3 +479,4 @@
 
 "Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate." = "簽名憑證與 Bundle ID 不符，系統服務拒絕了 XPC 連線。簽名時請將 Bundle ID 修改為與憑證一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 萬用字元憑證重新簽名。";
 "Current OS Version" = "目前系統版本";
+"%d apps" = "%d 個 App";

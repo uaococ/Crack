@@ -1,5 +1,4 @@
 // Facet localization
-"%d files" = "%d 个文件";
 "A toolbox for your iPhone" = "iPhone 多功能工具";
 "About" = "关于";
 "Access" = "通道";
@@ -9,7 +8,6 @@
 "Apply" = "应用";
 "Applying changes…" = "正在应用…";
 "Backup" = "备份";
-"Backups" = "备份";
 "Before you start" = "开始之前";
 "Call Recording Tones" = "通话录音提示音";
 "Cancel" = "取消";
@@ -35,7 +33,6 @@
 "Locking files…" = "正在锁定…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "把文件标记为不可变，让系统保留当前提示音。锁定期间无法静音或还原。";
 "No .pkpass found in the Passes directory" = "Passes 目录里没有 .pkpass";
-"No backups yet" = "还没有备份";
 "No original tone backup is available." = "没有原始提示音的备份。";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "不需要配对文件、不用连电脑、不用越狱。带 Siri 权限的自签名证书就够。可用功能随 iOS 版本、机型和签名而变。";
 "None" = "无";
@@ -45,7 +42,6 @@
 "Original preferences restored. Restart the device to apply." = "已还原原始偏好。重启设备后生效。";
 "Output" = "输出";
 "Preview" = "预览";
-"Puts the original pre-write artwork files back." = "把写入前的原始卡面文件放回去。";
 "Read/write failed: " = "读写失败：";
 "Ready" = "就绪";
 "Replace" = "更换";
@@ -56,13 +52,11 @@
 "Restore failed: " = "还原失败：";
 "Restore original preferences" = "还原原始偏好";
 "Restore original tones" = "还原原始提示音";
-"Restore this card?" = "还原这张卡面？";
 "Restored %d files. Force-quit Wallet and reopen it to apply." = "已还原 %d 个文件。强退「钱包」再打开生效。";
 "Restoring" = "还原";
 "Restoring tones…" = "正在还原提示音…";
 "Restoring…" = "正在还原…";
 "Retry" = "重试";
-"Run diagnostics" = "运行诊断";
 "Running diagnostics…" = "正在运行诊断…";
 "Scanning Wallet…" = "正在扫描钱包…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "静音通话录音提示音，一键还原。";
@@ -204,7 +198,6 @@
 "Name" = "名称";
 "Subtitle" = "副标题";
 "Type" = "类型";
-"Backup History" = "备份记录";
 "Card" = "卡片";
 "Crop & Preview" = "裁剪与预览";
 "Drag to reposition and pinch to zoom." = "拖动图片调整位置，双指缩放调整范围。";
@@ -320,7 +313,6 @@
 "AI grouping, sorting & layout snapshots" = "AI 智能分类、名称排序与布局快照";
 "Pages to Organize" = "选择要整理的桌面页";
 "Page %d" = "第 %d 页";
-"%d apps" = "%d 个应用";
 "Select All" = "全选";
 "No Home Screen pages found." = "未读取到主屏幕页面。";
 "Dock icons, widgets, and unselected pages are never modified." = "底部 Dock 栏、桌面小组件以及未勾选的页面不会被改动。";
@@ -407,8 +399,6 @@
 "Fetch Models" = "获取模型";
 "Choose from %d models" = "从 %d 个模型中选择";
 "Model" = "模型";
-"No badge backup found." = "未找到角标备份。";
-"Badges restored. Refresh SpringBoard to apply." = "应用角标已恢复，刷新 SpringBoard 生效。";
 "Auto Backup · AI Grouping" = "自动备份 · AI 分组前";
 "Auto Backup · Sort Z → A" = "自动备份 · 倒序排列前";
 "Auto Backup · Sort A → Z" = "自动备份 · 名称排序前";
@@ -423,9 +413,6 @@
 "New Layout Preview" = "新桌面布局预览";
 "Current layout will be backed up in-place automatically before applying." = "确认应用前会自动在系统原目录备份当前桌面布局。";
 "Confirm & Apply" = "确认应用";
-"Remove All Custom Icons & Restore Layout" = "移除所有自定义图标并还原布局";
-"Restore backed-up app badges" = "还原备份的应用角标";
-"All backups are saved in-place inside the target system directories, so they can still be restored after reinstalling Facet." = "所有备份均保存在对应系统原目录中，删除并重新安装 Facet 后依然可以直接还原。";
 
 /* Camera Features (verified non-internal customer-build keys) */
 "Camera Features" = "进阶与 iOS 27 特性";
@@ -492,3 +479,4 @@
 
 "Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate." = "签名证书与 Bundle ID 不匹配，系统服务拒绝了 XPC 连接。签名时请将 Bundle ID 修改为与证书一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 通配符证书重新签名。";
 "Current OS Version" = "当前系统版本";
+"%d apps" = "%d 个应用";

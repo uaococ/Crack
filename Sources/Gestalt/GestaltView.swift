@@ -26,7 +26,8 @@ struct GestaltView: View {
     
     @State private var mgBaselineDict: NSDictionary = [:]
     @State private var hasLoadedInitialData = false
-    @State private var hasPromptedBuildMismatch = false
+    @State private var backupStatus: MGOriginalBackupStatus?
+    @State private var showBackupStatus = false
     @State private var hasWriteAccess = false
     @State private var isShowingRegionMenu = false
 
@@ -187,54 +188,34 @@ struct GestaltView: View {
                         Alertinator.shared.alert(title: GL("确认注销设备？"), body: GL("确认后将注销当前设备！"), actionLabel: GL("确认注销"), action: { mgr.shouldRespring = true })
                     }
                     .foregroundStyle(.black)
-                    Button("清除并重建缓存") {
-                        Alertinator.shared.alert(title: GL("确定要彻底重建 MobileGestalt 缓存吗？"), body: MGMsg.mgReset, actionLabel: GL("确认重建"), action: {
-                            switch mgExecuteCleanCacheRebuild() {
-                            case .success:
-                                Alertinator.shared.alert(title: GL("已准备缓存重建！"), body: MGMsg.mgResetComp, showCancel: false, actionLabel: GL("退出并手动重启"), action: { exitinator() })
-                            case .failure(let err):
-                                Alertinator.shared.alert(title: GL("重建缓存失败！"), body: err.localizedDescription)
-                            }
-                        })
-                    }
-                    .foregroundStyle(.black)
-                    .disabled(!hasWriteAccess && !weOnADebugBuild)
-                    Button("重新生成原始备份") {
-                        Alertinator.shared.alert(title: GL("警告！"), body: MGMsg.mgResetSavWarn, actionLabel: GL("确认覆盖"), action: {
-                            try? fm.removeItem(at: MGURL.savedGestaltURL)
-                            try? fm.removeItem(at: MGURL.savedGestaltSHA256URL)
-                            try? fm.removeItem(at: MGURL.systemVaultGestaltURL)
-                            try? fm.removeItem(at: MGURL.systemVaultSHA256URL)
-                            MGCacheDataCoordinator.shared.clearRecordedBaselines()
-                            GestaltStore.shared.needsGestaltReload = true
-                        })
-                    }
-                    .foregroundStyle(.black)
-                    Button {
-                        promptGestaltFactoryRestore()
-                    } label: {
-                        HStack(spacing: 8) {
-                            Text("一键恢复原始配置")
-                            Spacer()
-                            Text("已双重安全备份")
+                    HStack(spacing: 8) {
+                        Button("一键恢复原始配置") {
+                            promptGestaltFactoryRestore()
+                        }
+                        .foregroundStyle(.black)
+                        .disabled(!hasWriteAccess && !weOnADebugBuild)
+                        Spacer()
+                        Button {
+                            showBackupStatus = true
+                        } label: {
+                            Text(backupStatus?.isValid == true ? "已安全备份" : "备份校验未通过")
                                 .font(.caption2.weight(.semibold))
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
                                 .background(
                                     Capsule()
-                                        .fill(Color.blue.opacity(0.18))
+                                        .fill((backupStatus?.isValid == true ? Color.blue : Color.orange).opacity(0.18))
                                 )
-                                .foregroundStyle(Color.blue)
+                                .foregroundStyle(backupStatus?.isValid == true ? Color.blue : Color.orange)
                         }
+                        .buttonStyle(.plain)
                     }
-                    .foregroundStyle(.black)
-                    .disabled(!hasWriteAccess && !weOnADebugBuild)
                 }
             }
             .listSectionSpacing(16)
             .font(.body)
             .environment(\.defaultMinListRowHeight, 40)
-            .navigationTitle("Gestalt")
+            .navigationTitle("MobileGestalt")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 if hasPendingChanges {
@@ -245,6 +226,19 @@ struct GestaltView: View {
                         .disabled(!hasWriteAccess && !weOnADebugBuild)
                     }
                 }
+            }
+            .sheet(isPresented: $showBackupStatus) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(backupStatus?.isValid == true ? "已安全备份" : "备份校验未通过")
+                        .font(.headline)
+                        .foregroundStyle(backupStatus?.isValid == true ? Color.blue : Color.orange)
+                    Text(backupStatus?.detail ?? "尚未校验原始备份。")
+                        .font(.body)
+                    Spacer()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(24)
+                .presentationDetents([.medium])
             }
             .onAppear {
                 if ogMachineName.isEmpty {
@@ -278,73 +272,6 @@ struct GestaltView: View {
             }
     }
 
-    @ViewBuilder
-    private func isCurrentGestaltUnmodifiedComparedToOriginal(currentDict: NSDictionary, ogDict: NSDictionary) -> Bool {
-        let curExtra = currentDict["CacheExtra"] as? NSDictionary ?? [:]
-        let ogExtra = ogDict["CacheExtra"] as? NSDictionary ?? [:]
-        let curProd = curExtra[MGKey.prodType] as? String ?? ""
-        let ogProd = ogExtra[MGKey.prodType] as? String ?? currentOriginalMachineName()
-        if !curProd.isEmpty && curProd != ogProd && curProd != currentOriginalMachineName() {
-            return false
-        }
-        let knownTweakKeys: [String] = [
-            MGKey.regionCode,
-            MGKey.regionInfo,
-            MGKey.regionSysconfig,
-            MGKey.regModelNumber,
-            MGKey.liquidGlassLowPower,
-            MGKey.island,
-            MGKey.AOTime,
-            MGKey.AOD,
-            MGKey.AODVibrancy,
-            MGKey.chargeLim,
-            MGKey.bootChime,
-            MGKey.intInstall,
-            MGKey.intBuild,
-            MGKey.srd,
-            MGKey.crashDet,
-            MGKey.pwm,
-            MGKey.appPencil,
-            MGKey.camButton,
-            MGKey.grapPefr,
-            MGKey.actButton,
-            MGKey.tapToWake,
-            MGKey.stageMgr,
-            MGKey.modelNameOuter1,
-            MGKey.modelNameOuter2
-        ] + MGKey.appIntellAllKeys + MGKey.advAppIntellKeys + MGKey.mediaHealthAllKeys + MGKey.experimentalCacheSlotKeys + MGKey.ipadosCacheEx
-        for key in knownTweakKeys {
-            if !mgPlistValuesEqual(curExtra[key], ogExtra[key]) {
-                return false
-            }
-        }
-        if let curArt = curExtra[MGKey.artwork] as? NSDictionary,
-           let ogArt = ogExtra[MGKey.artwork] as? NSDictionary {
-            if !mgPlistValuesEqual(curArt["ArtworkDeviceSubType"], ogArt["ArtworkDeviceSubType"]) ||
-               !mgPlistValuesEqual(curArt["ArtworkDeviceProductDescription"], ogArt["ArtworkDeviceProductDescription"]) {
-                return false
-            }
-        }
-        if case .success((let layout, let curData)) = MGCacheDataCoordinator.shared.resolveValidated(for: currentDict),
-           let origFlags = MGCacheDataCoordinator.shared.originalFlags(for: layout, savedOriginalDict: ogDict) {
-            let curGT = curData[layout.greenTeaOffset] == 1
-            let curNGT = curData[layout.notGreenTeaOffset] == 1
-            if curGT != origFlags.greenTea || curNGT != origFlags.notGreenTea {
-                return false
-            }
-            if let wOff = layout.wapiOffset, let origWapi = origFlags.wapi {
-                if (curData[wOff] == 1) != origWapi {
-                    return false
-                }
-            }
-            for (fKey, fSlot) in layout.featureSlotIndices where layout.validateSingleBooleanSlot(fSlot, in: curData) {
-                if let origVal = origFlags.extraSlots?[fKey], (curData[fSlot * 8] == 1) != origVal {
-                    return false
-                }
-            }
-        }
-        return true
-    }
     
     private func mgLoadData() -> NSMutableDictionary {
         do {
@@ -353,36 +280,39 @@ struct GestaltView: View {
             guard preCheck.0 else {
                 throw preCheck.1
             }
-            let vaultOutcome = try mgEnsureOriginalBackupWithVault(liveData: mgData)
-            if vaultOutcome.recoveredFromVault {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                    Alertinator.shared.alert(
-                        title: GL("已自动找回初始备份！"),
-                        body: GL("检测到应用曾卸载重装，已从系统安全金库无损恢复你最初未修改的 MobileGestalt 备份（SHA-256 校验通过）。")
-                    )
-                }
-            } else if let dirtyWarn = vaultOutcome.suspectedDirtyWarning {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                    Alertinator.shared.alert(
-                        title: GL("首次备份异常状态提示"),
-                        body: GL("\(dirtyWarn)\n\n当前系统状态已被保存为初始备份。若希望获取 100% 纯净基线，可在本页下方选择「清除并重建缓存」并重启。")
-                    )
-                }
-            }
-            
-            guard let ogDict = NSDictionary(contentsOf: MGURL.savedGestaltURL),
-                  let ogCacheExtra = ogDict["CacheExtra"] as? NSDictionary,
-                  let ogArtwork = ogCacheExtra[MGKey.artwork] as? NSDictionary else {
-                throw GL("无法从 MobileGestalt 读取原始硬件配置")
-            }
-            
-            mgOgSubtype = ogArtwork["ArtworkDeviceSubType"] as? Int ?? 0
-            mgOgDeviceName = ogArtwork["ArtworkDeviceProductDescription"] as? String ?? ""
-            
             guard let parsedBaseline = try PropertyListSerialization.propertyList(from: mgData, options: [], format: nil) as? NSDictionary,
                   let currentDict = try PropertyListSerialization.propertyList(from: mgData, options: [.mutableContainersAndLeaves], format: nil) as? NSMutableDictionary else {
                 throw GL("无法解析 MobileGestalt 字典数据")
             }
+            let backupOutcome = try mgEnsureOriginalBackup(liveData: mgData)
+            backupStatus = backupOutcome.status
+            if let dirtyWarn = backupOutcome.dirtyWarning {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                    Alertinator.shared.alert(
+                        title: GL("首次备份异常状态提示"),
+                        body: GL("\(dirtyWarn)\n\n当前状态可能不是原厂状态。确认后才会把当前状态保存为原始备份。"),
+                        actionLabel: GL("确认保存"),
+                        action: {
+                            do {
+                                try mgWriteOriginalBackup(mgData)
+                                backupStatus = mgOriginalBackupStatus(liveDict: parsedBaseline)
+                            } catch {
+                                backupStatus = MGOriginalBackupStatus(isValid: false, detail: error.localizedDescription)
+                            }
+                        }
+                    )
+                }
+            }
+
+            let ogDict = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL) ?? parsedBaseline
+            guard let ogCacheExtra = ogDict["CacheExtra"] as? NSDictionary,
+                  let ogArtwork = ogCacheExtra[MGKey.artwork] as? NSDictionary else {
+                throw GL("无法从 MobileGestalt 读取原始硬件配置")
+            }
+
+            mgOgSubtype = ogArtwork["ArtworkDeviceSubType"] as? Int ?? 0
+            mgOgDeviceName = ogArtwork["ArtworkDeviceProductDescription"] as? String ?? ""
+
             mgBaselineDict = parsedBaseline
             MGCacheDataCoordinator.shared.recordBaselineIfNeeded(liveDict: currentDict, savedOriginalDict: ogDict)
             switch MGCacheDataCoordinator.shared.resolveValidated(for: currentDict) {
@@ -401,25 +331,6 @@ struct GestaltView: View {
                 mgEnableDeviceName = (!mgDeviceName.isEmpty && mgDeviceName != mgOgDeviceName)
                 mgProductType = cacheExtra[MGKey.prodType] as? String ?? currentOriginalMachineName()
                 
-                // Detect OS upgrade build mismatch between OriginalGestalt.plist and live MobileGestalt
-                let ogBuild = ogDict["CacheVersion"] as? String ?? ""
-                let curBuild = currentDict["CacheVersion"] as? String ?? ""
-                if !hasPromptedBuildMismatch && !ogBuild.isEmpty && !curBuild.isEmpty && ogBuild != curBuild {
-                    hasPromptedBuildMismatch = true
-                    if isCurrentGestaltUnmodifiedComparedToOriginal(currentDict: currentDict, ogDict: ogDict) {
-                        Alertinator.shared.alert(
-                            title: GL("检测到系统版本已更新"),
-                            body: GL("原始备份文件来自旧版系统 (\(ogBuild))，而当前系统已更新至 \(curBuild)（当前缓存处于未修改状态）。\n\n建议立即将原始备份同步更新为 \(curBuild) 的文件，以免后续误用旧版备份覆盖。"),
-                            actionLabel: GL("更新原始备份"),
-                            action: {
-                                try? mgSaveOriginalBackupWithDigest(mgData)
-                                store.mgCurrentDict = mgLoadData()
-                            }
-                        )
-                    } else {
-                        print("(mg) notice: savedGestalt CacheVersion (\(ogBuild)) differs from current (\(curBuild))")
-                    }
-                }
             }
             
             return currentDict
@@ -581,26 +492,8 @@ struct GestaltView: View {
                         actionLabel: GL("立即注销"),
                         action: { mgr.shouldRespring = true }
                     )
-                case .blockedNeedsCleanRebuild(let title, let reason):
-                    Alertinator.shared.alert(
-                        title: title,
-                        body: reason,
-                        actionLabel: GL("重建系统纯净缓存"),
-                        action: {
-                            switch mgExecuteCleanCacheRebuild() {
-                            case .success:
-                                Alertinator.shared.alert(
-                                    title: GL("已准备缓存重建！"),
-                                    body: MGMsg.mgResetComp,
-                                    showCancel: false,
-                                    actionLabel: GL("退出并手动重启"),
-                                    action: { exitinator() }
-                                )
-                            case .failure(let err):
-                                Alertinator.shared.alert(title: GL("重建缓存失败！"), body: err.localizedDescription)
-                            }
-                        }
-                    )
+                case .blocked(let title, let reason):
+                    Alertinator.shared.alert(title: title, body: reason)
                 case .failed(let reason):
                     Alertinator.shared.alert(title: GL("还原 MobileGestalt 失败！"), body: reason)
                 }

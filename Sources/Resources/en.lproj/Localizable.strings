@@ -1,5 +1,4 @@
 // Facet localization
-"%d files" = "%d files";
 "A toolbox for your iPhone" = "A toolbox for your iPhone";
 "About" = "About";
 "Access" = "Access";
@@ -9,7 +8,6 @@
 "Apply" = "Apply";
 "Applying changes…" = "Applying changes…";
 "Backup" = "Backup";
-"Backups" = "Backups";
 "Before you start" = "Before you start";
 "Call Recording Tones" = "Call Recording Tones";
 "Cancel" = "Cancel";
@@ -35,7 +33,6 @@
 "Locking files…" = "Locking files…";
 "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked.";
 "No .pkpass found in the Passes directory" = "No .pkpass found in the Passes directory";
-"No backups yet" = "No backups yet";
 "No original tone backup is available." = "No original tone backup is available.";
 "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing.";
 "None" = "None";
@@ -45,7 +42,6 @@
 "Original preferences restored. Restart the device to apply." = "Original preferences restored. Restart the device to apply.";
 "Output" = "Output";
 "Preview" = "Preview";
-"Puts the original pre-write artwork files back." = "Puts the original pre-write artwork files back.";
 "Read/write failed: " = "Read/write failed: ";
 "Ready" = "Ready";
 "Replace" = "Replace";
@@ -56,13 +52,11 @@
 "Restore failed: " = "Restore failed: ";
 "Restore original preferences" = "Restore original preferences";
 "Restore original tones" = "Restore original tones";
-"Restore this card?" = "Restore this card?";
 "Restored %d files. Force-quit Wallet and reopen it to apply." = "Restored %d files. Force-quit Wallet and reopen it to apply.";
 "Restoring" = "Restoring";
 "Restoring tones…" = "Restoring tones…";
 "Restoring…" = "Restoring…";
 "Retry" = "Retry";
-"Run diagnostics" = "Run diagnostics";
 "Running diagnostics…" = "Running diagnostics…";
 "Scanning Wallet…" = "Scanning Wallet…";
 "Silence the call-recording disclosure tones, with a one-tap restore." = "Silence the call-recording disclosure tones, with a one-tap restore.";
@@ -204,7 +198,6 @@
 "Name" = "Name";
 "Subtitle" = "Subtitle";
 "Type" = "Type";
-"Backup History" = "Backup History";
 "Card" = "Card";
 "Crop & Preview" = "Crop & Preview";
 "Drag to reposition and pinch to zoom." = "Drag to reposition and pinch to zoom.";
@@ -320,7 +313,6 @@
 "AI grouping, sorting & layout snapshots" = "AI grouping, sorting & layout snapshots";
 "Pages to Organize" = "Pages to Organize";
 "Page %d" = "Page %d";
-"%d apps" = "%d apps";
 "Select All" = "Select All";
 "No Home Screen pages found." = "No Home Screen pages found.";
 "Dock icons, widgets, and unselected pages are never modified." = "Dock icons, widgets, and unselected pages are never modified.";
@@ -407,8 +399,6 @@
 "Fetch Models" = "Fetch Models";
 "Choose from %d models" = "Choose from %d models";
 "Model" = "Model";
-"No badge backup found." = "No badge backup found.";
-"Badges restored. Refresh SpringBoard to apply." = "Badges restored. Refresh SpringBoard to apply.";
 "Auto Backup · AI Grouping" = "Auto Backup · AI Grouping";
 "Auto Backup · Sort Z → A" = "Auto Backup · Sort Z → A";
 "Auto Backup · Sort A → Z" = "Auto Backup · Sort A → Z";
@@ -423,9 +413,6 @@
 "New Layout Preview" = "New Layout Preview";
 "Current layout will be backed up in-place automatically before applying." = "Current layout will be backed up in-place automatically before applying.";
 "Confirm & Apply" = "Confirm & Apply";
-"Remove All Custom Icons & Restore Layout" = "Remove All Custom Icons & Restore Layout";
-"Restore backed-up app badges" = "Restore backed-up app badges";
-"All backups are saved in-place inside the target system directories, so they can still be restored after reinstalling Facet." = "All backups are saved in-place inside the target system directories, so they can still be restored after reinstalling Facet.";
 
 /* Camera Features (verified non-internal customer-build keys) */
 "Camera Features" = "Camera Features";
@@ -490,3 +477,4 @@
 "Safari automatic dark mode for web pages" = "Safari automatic dark mode for web pages";
 "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+).";
 "Current OS Version" = "Current OS Version";
+"%d apps" = "%d apps";

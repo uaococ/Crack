@@ -30,8 +30,6 @@ final class CSStoreEngine {
     private var currentSnapshot: CSStoreSnapshot?
     private var lastStatSig: String = ""
     private var didMissInCurrentSession = false
-    private var didQueryMCM = false
-    private var cachedMCMByRoot: [String: [String]] = [:]
 
     private init() {}
 
@@ -409,57 +407,7 @@ final class CSStoreEngine {
 
     // MARK: - Public Queries
 
-    private func loadMCMIfNeeded() -> [String: [String]] {
-        stateLock.lock()
-        if didQueryMCM {
-            let copy = cachedMCMByRoot
-            stateLock.unlock()
-            return copy
-        }
-        stateLock.unlock()
 
-        let raw = csstore_mcm_list_containers() ?? [:]
-        stateLock.lock()
-        didQueryMCM = true
-        cachedMCMByRoot = raw
-        stateLock.unlock()
-        return raw
-    }
-
-    func containerPaths(forRoot rootPath: String) -> [String]? {
-        guard isFastScanEnabled else { return nil }
-        let normRoot = Self.normalizeVarPath(rootPath)
-
-        // 1. Instant containermanager query (<5ms on builds where containermanagerd permits listing)
-        let mcm = loadMCMIfNeeded()
-        if let mcmPaths = mcm[normRoot], mcmPaths.count > 1 {
-            return mcmPaths
-        }
-
-        // 2. LaunchServices CSStore2 ("bdsl") binary store
-        let supportedRoots: Set<String> = [
-            "/var/mobile/Containers/Data/Application",
-            "/var/mobile/Containers/Data/PluginKitPlugin",
-            "/var/mobile/Containers/Shared/AppGroup",
-            "/var/mobile/Containers/Data/InternalDaemon"
-        ]
-        guard supportedRoots.contains(normRoot),
-              let snap = loadSnapshot(allowInodeDiscovery: true) else {
-            return nil
-        }
-        switch normRoot {
-        case "/var/mobile/Containers/Data/Application":
-            return snap.appContainers.keys.sorted()
-        case "/var/mobile/Containers/Data/PluginKitPlugin":
-            return snap.pluginContainers.isEmpty ? nil : snap.pluginContainers.keys.sorted()
-        case "/var/mobile/Containers/Shared/AppGroup":
-            return snap.appGroups.count >= 5 ? snap.appGroups : nil
-        case "/var/mobile/Containers/Data/InternalDaemon":
-            return snap.daemonContainers.count >= 2 ? snap.daemonContainers : nil
-        default:
-            return nil
-        }
-    }
 
     func bundleID(forContainerPath path: String, allowDiscovery: Bool = false) -> String? {
         let norm = Self.normalizeVarPath(path)
@@ -474,17 +422,6 @@ final class CSStoreEngine {
         return nil
     }
 
-    /// Returns `(snapshotLoaded, matchedContainerPath)`. When `snapshotLoaded == true` and
-    /// `matchedContainerPath == nil`, the app is definitively not installed in LaunchServices,
-    /// avoiding any slow fallback xattr scan.
-    func lookupAppContainer(forBundleID bundleID: String) -> (Bool, String?) {
-        guard let snap = loadSnapshot(allowInodeDiscovery: true),
-              snap.hasBundleIDMap else {
-            return (false, nil)
-        }
-        let hit = snap.appContainers.first(where: { $0.value.caseInsensitiveCompare(bundleID) == .orderedSame })?.key
-        return (true, hit)
-    }
 
 
 

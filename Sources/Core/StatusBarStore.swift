@@ -214,12 +214,6 @@ final class StatusBarStore {
         return Hotd0g.fileExists(bakPath) || Hotd0g.fileExists(livePath)
     }
 
-    var backupDate: Date? {
-        migrateLegacyIfNeeded()
-        let bakPath = usesArchive ? inPlaceArchiveBackupPath : inPlaceBackupPath
-        let livePath = usesArchive ? archiveFile : file
-        return Hotd0g.modificationDate(bakPath) ?? Hotd0g.modificationDate(livePath)
-    }
 
     /// Snapshots the current override file (in-place in SpringBoard/.facet-statusbar) before writes.
     private func backupOriginalIfNeeded(_ log: (String) -> Void) throws {
@@ -380,8 +374,6 @@ final class StatusBarModel: ObservableObject {
 
     var accessMethod: String { StatusBarStore.shared.accessMethod }
     var usesArchive: Bool { StatusBarStore.shared.usesArchive }
-    var hasBackup: Bool { StatusBarStore.shared.hasBackup }
-    var backupDate: Date? { StatusBarStore.shared.backupDate }
 
     // Saved preferences can outlive the archive or come from a previous encoder.
     var canApply: Bool {

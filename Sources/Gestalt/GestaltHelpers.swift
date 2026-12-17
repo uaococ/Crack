@@ -241,33 +241,29 @@ func mgComputeSHA256Hex(_ data: Data) -> String {
 
 enum MGFactoryRestoreOutcome {
     case restoredSuccessfully(details: String)
-    case blockedNeedsCleanRebuild(title: String, reason: String)
+    case blocked(title: String, reason: String)
     case failed(reason: String)
 }
 
-func mgSyncSystemVaultBackup(_ data: Data, hexDigest: String) {
+struct MGOriginalBackupStatus {
+    let isValid: Bool
+    let detail: String
+}
+
+struct MGOriginalBackupOutcome {
+    let status: MGOriginalBackupStatus
+    let dirtyWarning: String?
+}
+
+func mgWriteOriginalBackup(_ data: Data) throws {
     let vaultDir = MGURL.systemVaultGestaltURL.deletingLastPathComponent()
     if !FileManager.default.isWritableFile(atPath: vaultDir.path) {
         _ = wq.grantAccess(path: vaultDir.path)
     }
-    guard FileManager.default.isWritableFile(atPath: vaultDir.path) else { return }
-    do {
-        try data.write(to: MGURL.systemVaultGestaltURL, options: .atomic)
-        mgExcludeFromCloudBackup(MGURL.systemVaultGestaltURL)
-        try Data(hexDigest.utf8).write(to: MGURL.systemVaultSHA256URL, options: .atomic)
-        mgExcludeFromCloudBackup(MGURL.systemVaultSHA256URL)
-    } catch {
-        print("(mg-vault) sync system vault failed: \(error.localizedDescription)")
-    }
-}
-
-func mgSaveOriginalBackupWithDigest(_ data: Data) throws {
-    let hex = mgComputeSHA256Hex(data)
-    try data.write(to: MGURL.savedGestaltURL, options: .atomic)
-    mgExcludeFromCloudBackup(MGURL.savedGestaltURL)
-    try Data(hex.utf8).write(to: MGURL.savedGestaltSHA256URL, options: .atomic)
-    mgExcludeFromCloudBackup(MGURL.savedGestaltSHA256URL)
-    mgSyncSystemVaultBackup(data, hexDigest: hex)
+    try data.write(to: MGURL.systemVaultGestaltURL, options: .atomic)
+    mgExcludeFromCloudBackup(MGURL.systemVaultGestaltURL)
+    try Data(mgComputeSHA256Hex(data).utf8).write(to: MGURL.systemVaultSHA256URL, options: .atomic)
+    mgExcludeFromCloudBackup(MGURL.systemVaultSHA256URL)
 }
 
 func mgVerifyBackupFileIntegrity(plistURL: URL, sha256URL: URL, requireDigestFile: Bool = false) -> (Bool, String) {
@@ -295,15 +291,59 @@ func mgVerifyBackupFileIntegrity(plistURL: URL, sha256URL: URL, requireDigestFil
 }
 
 func mgVerifyOriginalBackupIntegrity() -> (Bool, String) {
-    return mgVerifyBackupFileIntegrity(plistURL: MGURL.savedGestaltURL, sha256URL: MGURL.savedGestaltSHA256URL)
-}
-
-func mgHasSyncedSystemVault() -> Bool {
     return mgVerifyBackupFileIntegrity(
         plistURL: MGURL.systemVaultGestaltURL,
         sha256URL: MGURL.systemVaultSHA256URL,
         requireDigestFile: true
-    ).0
+    )
+}
+
+/// 系统容器原始备份的真实状态：文件完整性 + 机型/系统构建号/CacheUUID/数据长度与当前设备比对。
+func mgOriginalBackupStatus(liveDict: NSDictionary) -> MGOriginalBackupStatus {
+    let vaultDir = MGURL.systemVaultGestaltURL.deletingLastPathComponent()
+    if !FileManager.default.isReadableFile(atPath: vaultDir.path) {
+        _ = wq.grantAccess(path: vaultDir.path)
+    }
+    let integrity = mgVerifyOriginalBackupIntegrity()
+    guard integrity.0 else {
+        return MGOriginalBackupStatus(isValid: false, detail: integrity.1)
+    }
+    guard let vaultData = try? Data(contentsOf: MGURL.systemVaultGestaltURL),
+          let vaultDict = try? PropertyListSerialization.propertyList(from: vaultData, options: [], format: nil) as? NSDictionary else {
+        return MGOriginalBackupStatus(isValid: false, detail: GL("无法读取系统容器中的原始备份。"))
+    }
+    let vaultExtra = vaultDict["CacheExtra"] as? NSDictionary
+    let vaultProd = vaultExtra?[MGKey.prodType] as? String ?? ""
+    let kernelHW = machineName()
+    let vaultBuild = vaultDict["CacheVersion"] as? String ?? ""
+    let liveBuild = liveDict["CacheVersion"] as? String ?? ""
+    let vaultUUID = vaultDict["CacheUUID"] as? String ?? ""
+    let liveUUID = liveDict["CacheUUID"] as? String ?? ""
+    let vaultLen = (vaultDict["CacheData"] as? Data)?.count ?? 0
+    let liveLen = (liveDict["CacheData"] as? Data)?.count ?? 0
+
+    var mismatches: [String] = []
+    if vaultProd.isEmpty || kernelHW.isEmpty || vaultProd != kernelHW {
+        mismatches.append(GL("机型对不上（备份 \(vaultProd)，本机 \(kernelHW)）"))
+    }
+    if vaultBuild.isEmpty || vaultBuild != liveBuild {
+        mismatches.append(GL("系统构建号对不上（备份 \(vaultBuild)，当前 \(liveBuild)）"))
+    }
+    if vaultUUID.isEmpty || vaultUUID.caseInsensitiveCompare(liveUUID) != .orderedSame {
+        mismatches.append(GL("CacheUUID 对不上"))
+    }
+    if vaultLen == 0 || vaultLen != liveLen {
+        mismatches.append(GL("CacheData 长度对不上（备份 \(vaultLen) 字节，当前 \(liveLen) 字节）"))
+    }
+    guard mismatches.isEmpty else {
+        return MGOriginalBackupStatus(isValid: false, detail: mismatches.joined(separator: "\n"))
+    }
+    let modified = (try? FileManager.default.attributesOfItem(atPath: MGURL.systemVaultGestaltURL.path))?[.modificationDate] as? Date
+    let dateText = modified.map { DateFormatter.localizedString(from: $0, dateStyle: .medium, timeStyle: .short) } ?? "-"
+    return MGOriginalBackupStatus(
+        isValid: true,
+        detail: GL("备份时间：\(dateText)\n系统构建号：\(vaultBuild)\nSHA-256 校验通过，机型、CacheUUID 与数据长度均与当前设备一致。")
+    )
 }
 
 func mgDetectSuspectedThirdPartyModification(in dict: NSDictionary) -> String? {
@@ -319,86 +359,53 @@ func mgDetectSuspectedThirdPartyModification(in dict: NSDictionary) -> String? {
         return GL("检测到内部安装模式 (InternalInstall / InternalBuild) 处于开启状态（说明安装本应用前设备曾被其他工具修改，与 Apple 智能互斥；现在你可直接关闭对应开关清除该残留）")
     }
     let regCode = extra[MGKey.regionCode] as? String ?? ""
-    if regCode == "LL",
-       case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: dict, checkWapiSlot: true),
-       let wOff = layout.wapiOffset,
-       data[wOff] == 1 {
-        return GL("检测到销售地区已处于美版 (LL)，但底层仍带有国行硬件独有的 WAPI 标记（说明安装本应用前设备已改过地区）")
+    if regCode == "LL" {
+        var reasons: [String] = []
+        if case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: dict) {
+            if let wOff = layout.wapiOffset, data[wOff] == 1 {
+                reasons.append(GL("WAPI 标记仍开启"))
+            }
+            if data[layout.greenTeaOffset] == 1 {
+                reasons.append(GL("国行设备标记 green-tea 仍开启"))
+            }
+            if data[layout.notGreenTeaOffset] == 0 {
+                reasons.append(GL("非国行标记 not-green-tea 未开启"))
+            }
+        }
+        let regModel = extra[MGKey.regModelNumber] as? String ?? ""
+        if !regModel.isEmpty,
+           let chinaModel = chinaRegulatoryModelNumber(productType: kernelMachine),
+           regModel == chinaModel {
+            reasons.append(GL("监管型号仍为国行型号 \(regModel)"))
+        }
+        if !reasons.isEmpty {
+            return GL("检测到销售地区已处于美版 (LL)，但") + reasons.joined(separator: GL("、")) +
+                GL("（说明安装本应用前设备已改过地区）")
+        }
     }
     return nil
 }
 
-/// Ensures `OriginalGestalt.plist` exists cleanly:
-/// - Recovers true factory backup from SystemGroup vault across sideload app uninstall/reinstall;
-/// - Mirrors valid local backup into SystemGroup vault if missing;
-/// - Warns if first-ever install encounters an already-modified system plist.
-func mgEnsureOriginalBackupWithVault(liveData: Data) throws -> (recoveredFromVault: Bool, suspectedDirtyWarning: String?) {
+/// 原始备份只存系统容器一份：
+/// - 已有备份：只校验，不覆盖、不弹窗；
+/// - 没有备份：先查改动痕迹，无痕迹自动生成，有痕迹等用户确认后才存。
+func mgEnsureOriginalBackup(liveData: Data) throws -> MGOriginalBackupOutcome {
     let liveDict = (try? PropertyListSerialization.propertyList(from: liveData, options: [], format: nil) as? NSDictionary) ?? [:]
-    let liveBuild = liveDict["CacheVersion"] as? String ?? ""
-    let liveUUID = liveDict["CacheUUID"] as? String ?? ""
-    let kernelHW = machineName()
-
-    let fm = FileManager.default
-    if fm.fileExists(atPath: MGURL.savedGestaltURL.path) {
-        if !fm.fileExists(atPath: MGURL.savedGestaltSHA256URL.path),
-           let existingOgData = try? Data(contentsOf: MGURL.savedGestaltURL),
-           mgValidatePlistData(existingOgData).0 {
-            let hex = mgComputeSHA256Hex(existingOgData)
-            try? Data(hex.utf8).write(to: MGURL.savedGestaltSHA256URL, options: .atomic)
-            mgExcludeFromCloudBackup(MGURL.savedGestaltSHA256URL)
-        }
-        mgExcludeFromCloudBackup(MGURL.savedGestaltURL)
-
-        // Sync to SystemGroup vault if vault is missing or outdated while local backup matches live OS build
-        if mgVerifyOriginalBackupIntegrity().0,
-           let localData = try? Data(contentsOf: MGURL.savedGestaltURL),
-           let localDict = NSDictionary(contentsOf: MGURL.savedGestaltURL) {
-            let localBuild = localDict["CacheVersion"] as? String ?? ""
-            let vaultValid = mgHasSyncedSystemVault()
-            let vaultBuild = (NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)?["CacheVersion"] as? String) ?? ""
-            if !vaultValid || (!localBuild.isEmpty && localBuild == liveBuild && vaultBuild != liveBuild) {
-                mgSyncSystemVaultBackup(localData, hexDigest: mgComputeSHA256Hex(localData))
-            }
-        }
-        return (false, nil)
-    }
-
-    // Documents/OriginalGestalt.plist is missing (first install OR sideload uninstall+reinstall):
-    // Try recovering from SystemGroup vault first!
     let vaultDir = MGURL.systemVaultGestaltURL.deletingLastPathComponent()
-    if !fm.isReadableFile(atPath: vaultDir.path) {
+    if !FileManager.default.isReadableFile(atPath: vaultDir.path) {
         _ = wq.grantAccess(path: vaultDir.path)
     }
-    if mgHasSyncedSystemVault(),
-       let vaultData = try? Data(contentsOf: MGURL.systemVaultGestaltURL),
-       let vaultDict = try? PropertyListSerialization.propertyList(from: vaultData, options: [], format: nil) as? NSDictionary {
-        let vaultBuild = vaultDict["CacheVersion"] as? String ?? ""
-        let vaultUUID = vaultDict["CacheUUID"] as? String ?? ""
-        let vaultExtra = vaultDict["CacheExtra"] as? NSDictionary
-        let vaultProd = vaultExtra?[MGKey.prodType] as? String ?? ""
-        let vaultLen = (vaultDict["CacheData"] as? Data)?.count ?? 0
-        let liveLen = (liveDict["CacheData"] as? Data)?.count ?? 0
-
-        let hwMatches = vaultProd.isEmpty || kernelHW.isEmpty || vaultProd == kernelHW
-        let buildMatches = !vaultBuild.isEmpty && vaultBuild == liveBuild
-        let uuidMatches = !vaultUUID.isEmpty && vaultUUID.caseInsensitiveCompare(liveUUID) == .orderedSame
-        let lenMatches = vaultLen > 0 && vaultLen == liveLen
-
-        if hwMatches && buildMatches && uuidMatches && lenMatches {
-            let hex = mgComputeSHA256Hex(vaultData)
-            try vaultData.write(to: MGURL.savedGestaltURL, options: .atomic)
-            mgExcludeFromCloudBackup(MGURL.savedGestaltURL)
-            try Data(hex.utf8).write(to: MGURL.savedGestaltSHA256URL, options: .atomic)
-            mgExcludeFromCloudBackup(MGURL.savedGestaltSHA256URL)
-            print(GL("[*] (mg-vault) 检测到应用重装，已从系统安全金库无损找回备份 (\(vaultBuild))！"))
-            return (true, nil)
-        }
+    if FileManager.default.fileExists(atPath: MGURL.systemVaultGestaltURL.path) {
+        return MGOriginalBackupOutcome(status: mgOriginalBackupStatus(liveDict: liveDict), dirtyWarning: nil)
     }
-
-    // True first-ever backup on this OS build: inspect whether system plist was already modified by another tool
-    let dirtyReason = mgDetectSuspectedThirdPartyModification(in: liveDict)
-    try mgSaveOriginalBackupWithDigest(liveData)
-    return (false, dirtyReason)
+    if let dirtyReason = mgDetectSuspectedThirdPartyModification(in: liveDict) {
+        return MGOriginalBackupOutcome(
+            status: MGOriginalBackupStatus(isValid: false, detail: GL("尚未生成原始备份：检测到当前状态可能已被修改，确认后才会保存。")),
+            dirtyWarning: dirtyReason
+        )
+    }
+    try mgWriteOriginalBackup(liveData)
+    return MGOriginalBackupOutcome(status: mgOriginalBackupStatus(liveDict: liveDict), dirtyWarning: nil)
 }
 
 func mgResetLocalTweakPreferences() {
@@ -415,35 +422,6 @@ func mgResetLocalTweakPreferences() {
     MGCacheDataCoordinator.shared.clearRecordedBaselines()
 }
 
-func mgExecuteCleanCacheRebuild() -> Result<Void, Error> {
-    let fm = FileManager.default
-    let cacheDir = MGURL.fsGestaltURL.deletingLastPathComponent()
-    if !fm.isWritableFile(atPath: cacheDir.path) {
-        _ = wq.grantAccess(path: cacheDir.path)
-    }
-    do {
-        if fm.fileExists(atPath: MGURL.savedGestaltURL.path) {
-            let archiveURL = URL.documentsDirectory.appendingPathComponent("ArchivedOriginalGestalt_\(Int(Date().timeIntervalSince1970)).plist")
-            try? fm.copyItem(at: MGURL.savedGestaltURL, to: archiveURL)
-            mgExcludeFromCloudBackup(archiveURL)
-            try? fm.removeItem(at: MGURL.savedGestaltURL)
-        }
-        try? fm.removeItem(at: MGURL.savedGestaltSHA256URL)
-        try? fm.removeItem(at: MGURL.systemVaultGestaltURL)
-        try? fm.removeItem(at: MGURL.systemVaultSHA256URL)
-
-        mgResetLocalTweakPreferences()
-
-        if fm.fileExists(atPath: MGURL.fsGestaltURL.path) {
-            try fm.removeItem(at: MGURL.fsGestaltURL)
-        }
-        GestaltStore.shared.mgCurrentDict = NSMutableDictionary()
-        return .success(())
-    } catch {
-        return .failure(error)
-    }
-}
-
 func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
     let fm = FileManager.default
     let cacheDir = MGURL.fsGestaltURL.deletingLastPathComponent()
@@ -454,29 +432,18 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
         }
     }
 
-    // If local Documents backup is missing, try recovering from SystemGroup vault first
-    if !fm.fileExists(atPath: MGURL.savedGestaltURL.path),
-       mgHasSyncedSystemVault(),
-       let vaultData = try? Data(contentsOf: MGURL.systemVaultGestaltURL) {
-        let hex = mgComputeSHA256Hex(vaultData)
-        try? vaultData.write(to: MGURL.savedGestaltURL, options: .atomic)
-        mgExcludeFromCloudBackup(MGURL.savedGestaltURL)
-        try? Data(hex.utf8).write(to: MGURL.savedGestaltSHA256URL, options: .atomic)
-        mgExcludeFromCloudBackup(MGURL.savedGestaltSHA256URL)
-    }
-
     let integrityCheck = mgVerifyOriginalBackupIntegrity()
     guard integrityCheck.0 else {
-        return .blockedNeedsCleanRebuild(
+        return .blocked(
             title: GL("原始备份缺失或校验未通过！"),
-            reason: GL("\(integrityCheck.1)\n\n你可以选择下方的「重建系统纯净缓存」，让 iOS 在重启时直接从主板硬件熔丝重新生成 100% 参数。")
+            reason: integrityCheck.1
         )
     }
 
-    guard let mgDictToApply = NSMutableDictionary(contentsOf: MGURL.savedGestaltURL) else {
-        return .blockedNeedsCleanRebuild(
+    guard let mgDictToApply = NSMutableDictionary(contentsOf: MGURL.systemVaultGestaltURL) else {
+        return .blocked(
             title: GL("无法读取原始备份！"),
-            reason: GL("未找到有效的 OriginalGestalt.plist。可使用下方「重建系统纯净缓存」在重启时自动重建配置。")
+            reason: GL("未找到有效的系统容器原始备份。")
         )
     }
 
@@ -484,27 +451,27 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
         let ogBuild = mgDictToApply["CacheVersion"] as? String ?? ""
         let liveBuild = liveDict["CacheVersion"] as? String ?? ""
         if !ogBuild.isEmpty && !liveBuild.isEmpty && ogBuild != liveBuild {
-            return .blockedNeedsCleanRebuild(
+            return .blocked(
                 title: GL("已安全拦截跨 iOS 版本备份覆盖"),
-                reason: GL("检测到原始备份来自旧版系统 (\(ogBuild))，而当前系统已升级至 \(liveBuild)，二进制槽位布局已变化，直接覆盖存在风险。\n\n点击下方「重建系统纯净缓存」即可安全删除旧缓存，并在重启后由 \(liveBuild) 系统自动重算 100% 参数！")
+                reason: GL("检测到原始备份来自旧版系统 (\(ogBuild))，而当前系统已升级至 \(liveBuild)，二进制槽位布局已变化，直接覆盖存在风险，已阻止恢复。")
             )
         }
 
         let ogUUID = mgDictToApply["CacheUUID"] as? String ?? ""
         let liveUUID = liveDict["CacheUUID"] as? String ?? ""
         if !ogUUID.isEmpty && !liveUUID.isEmpty && ogUUID.caseInsensitiveCompare(liveUUID) != .orderedSame {
-            return .blockedNeedsCleanRebuild(
+            return .blocked(
                 title: GL("已安全拦截不匹配的 CacheUUID 还原"),
-                reason: GL("原始备份的 CacheUUID (\(ogUUID)) 与当前系统 (\(liveUUID)) 不一致，安全护栏已阻止直接覆盖。\n\n点击「重建系统纯净缓存」并重启即可安全恢复 100% 状态。")
+                reason: GL("原始备份的 CacheUUID (\(ogUUID)) 与当前系统 (\(liveUUID)) 不一致，安全护栏已阻止直接覆盖。")
             )
         }
 
         let ogCacheLen = (mgDictToApply["CacheData"] as? Data)?.count ?? 0
         let liveCacheLen = (liveDict["CacheData"] as? Data)?.count ?? 0
         if ogCacheLen > 0 && liveCacheLen > 0 && ogCacheLen != liveCacheLen {
-            return .blockedNeedsCleanRebuild(
+            return .blocked(
                 title: GL("已安全拦截长度不一致的二进制缓存还原"),
-                reason: GL("原始备份的 CacheData 长度 (\(ogCacheLen) 字节) 与当前系统 (\(liveCacheLen) 字节) 不一致，已阻止直接写入！\n\n点击「重建系统纯净缓存」并重启即可安全恢复 100% 状态。")
+                reason: GL("原始备份的 CacheData 长度 (\(ogCacheLen) 字节) 与当前系统 (\(liveCacheLen) 字节) 不一致，已阻止直接写入！")
             )
         }
 
@@ -512,9 +479,9 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
         let ogProd = ogExtra?[MGKey.prodType] as? String ?? ""
         let actualHW = machineName()
         if !ogProd.isEmpty && !actualHW.isEmpty && ogProd != actualHW {
-            return .blockedNeedsCleanRebuild(
+            return .blocked(
                 title: GL("已拦截跨机型备份还原！"),
-                reason: GL("该备份来自其他机型 (\(ogProd))，与本机真实硬件 (\(actualHW)) 不符，直接写入会导致白苹果软砖！请点击「重建系统纯净缓存」恢复本机配置。")
+                reason: GL("该备份来自其他机型 (\(ogProd))，与本机真实硬件 (\(actualHW)) 不符，直接写入会导致白苹果软砖，已阻止恢复！")
             )
         }
     }
@@ -639,7 +606,7 @@ func currentOriginalMachineName() -> String {
 
 /// Returns the true factory hardware ProductType (immune to in-memory or active ProductType spoofing)
 func originalHardwareProductType() -> String {
-    if let ogDict = NSDictionary(contentsOf: MGURL.savedGestaltURL),
+    if let ogDict = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL),
        let ogExtra = ogDict["CacheExtra"] as? NSDictionary,
        let ogProd = ogExtra[MGKey.prodType] as? String,
        !ogProd.isEmpty {
@@ -946,7 +913,7 @@ func regionalRegulatoryModelNumber(region: MGTargetRegion, productType: String, 
 }
 
 /// Maps Mainland China hardware ProductType back to factory Mainland China (CH/A) RegulatoryModelNumber
-/// when OriginalGestalt.plist was previously polluted with a US regulatory model by an external tool.
+/// when the system-container original backup was previously polluted with a US regulatory model by an external tool.
 func chinaRegulatoryModelNumber(productType: String) -> String? {
     let chinaMap: [String: String] = [
         // iPhone 12 / SE Series

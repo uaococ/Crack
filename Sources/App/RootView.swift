@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  RootView.swift
-//  Crack root: WQ / hotd0g / Backups / About tabs.
+//  Crack root: WQ / hotd0g / About tabs.
 //
 
 import SwiftUI
@@ -18,12 +18,9 @@ struct RootView: View {
             NavigationStack { ToolsView() }
                 .tabItem { Label("hotd0g", systemImage: "square.grid.2x2") }
                 .tag(1)
-            NavigationStack { BackupsView() }
-                .tabItem { Label(L("Backups"), systemImage: "clock.arrow.circlepath") }
-                .tag(2)
             NavigationStack { AboutView() }
                 .tabItem { Label(L("About"), systemImage: "info.circle") }
-                .tag(3)
+                .tag(2)
         }
         .tint(.blue)
         .task { await model.bootstrap() }
