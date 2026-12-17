@@ -17,7 +17,7 @@ enum IconThemeError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidInput(let s): return s
-        case .io(let s): return L("Read/write failed: ") + s
+        case .io(let s): return "读写失败：" + s
         }
     }
 }
@@ -202,10 +202,10 @@ final class IconThemeStore {
         let cleanID = bundleID.trimmingCharacters(in: .whitespacesAndNewlines)
         let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanID.isEmpty, cleanID.contains(".") else {
-            throw IconThemeError.invalidInput(L("Enter a valid Bundle ID (for example com.tencent.xin)."))
+            throw IconThemeError.invalidInput("请输入有效的 Bundle ID（例如 com.tencent.xin）。")
         }
         guard !cleanTitle.isEmpty else {
-            throw IconThemeError.invalidInput(L("Enter a display name for the icon."))
+            throw IconThemeError.invalidInput("请输入图标显示名称。")
         }
 
         try Hotd0g.grant(libraryRoot)
@@ -604,7 +604,7 @@ final class IconThemeModel: ObservableObject {
     func apply(bundleID: String, title: String, iconPNG: Data, hideOriginal: Bool) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Applying custom icon…")
+        busyTitle = "正在应用自定义图标…"
         log = []
         let collector = LineCollector(tag: "icons")
         let result: Result<ThemedIconRecord, Error> = await Task.detached(priority: .userInitiated) {
@@ -625,17 +625,17 @@ final class IconThemeModel: ObservableObject {
         switch result {
         case .success:
             offerRespring = true
-            alertMessage = L("Custom icon applied. Refresh SpringBoard to see it on your Home Screen.")
+            alertMessage = "自定义图标已写入，刷新 SpringBoard 后在桌面生效。"
         case .failure(let error):
             offerRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
     }
 
     func restore(_ record: ThemedIconRecord) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Restoring…")
+        busyTitle = "正在还原…"
         log = []
         let collector = LineCollector(tag: "icons")
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
@@ -653,17 +653,17 @@ final class IconThemeModel: ObservableObject {
         switch result {
         case .success:
             offerRespring = true
-            alertMessage = L("Original app icon restored. Refresh SpringBoard to apply.")
+            alertMessage = "已还原原应用图标，刷新 SpringBoard 生效。"
         case .failure(let error):
             offerRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
     }
 
     func restoreAll() async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Restoring…")
+        busyTitle = "正在还原…"
         log = []
         let collector = LineCollector(tag: "icons")
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
@@ -681,10 +681,10 @@ final class IconThemeModel: ObservableObject {
         switch result {
         case .success:
             offerRespring = true
-            alertMessage = L("All custom icons removed and original layout restored. Refresh SpringBoard to apply.")
+            alertMessage = "已清除全部自定义图标并恢复原始桌面布局，刷新 SpringBoard 生效。"
         case .failure(let error):
             offerRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
     }
 }

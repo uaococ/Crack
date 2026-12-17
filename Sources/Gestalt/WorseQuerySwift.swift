@@ -21,10 +21,10 @@ class WorseQuery {
            let value = SecTaskCopyValueForEntitlement(task, "com.apple.security.application-groups" as CFString, nil),
            let groups = value as? [String], !groups.isEmpty {
             signedGroups = groups
-            print(GL("(wq) SecTask 读取到 \(groups.count) 个已签名 App Group"))
+            print("(wq) SecTask 读取到 \(groups.count) 个已签名 App Group")
         } else if let fallbackGroups = Self.readMachOAppGroups(), !fallbackGroups.isEmpty {
             signedGroups = fallbackGroups
-            print(GL("(wq) Mach-O 签名段解析到 \(fallbackGroups.count) 个 App Group"))
+            print("(wq) Mach-O 签名段解析到 \(fallbackGroups.count) 个 App Group")
         }
 
         var candidates: [String] = []
@@ -45,7 +45,7 @@ class WorseQuery {
         }
 
         if let first = candidates.first {
-            print(GL("(wq) 未找到可直接打开的 App Group 容器，回退使用首个签名项：\(first)"))
+            print("(wq) 未找到可直接打开的 App Group 容器，回退使用首个签名项：\(first)")
             return first
         }
         return defaultGroup
@@ -208,7 +208,7 @@ class WorseQuery {
 
     func grantAccess(path: String, requireWrite: Bool = true) -> (Bool, Int64, String) {
         if path.isEmpty {
-            return (false, 0, GL("目标路径为空"))
+            return (false, 0, "目标路径为空")
         }
         let canonical = (path as NSString).standardizingPath
 
@@ -231,21 +231,19 @@ class WorseQuery {
         
         var errorString: String?
         switch res {
-        case -1: errorString = GL("无法访问 App Group")
-        case -2: errorString = GL("解析系统函数失败")
-        case -3: errorString = GL("创建查询句柄失败")
-        case -4: errorString = GL("创建符号链接失败")
+        case -1: errorString = "无法访问 App Group"
+        case -2: errorString = "解析系统函数失败"
+        case -3: errorString = "创建查询句柄失败"
+        case -4: errorString = "创建符号链接失败"
         case -5, -6:
             if isWorseQueryPatchedOS() {
-                errorString = LocalizationManager.isEnglish
-                    ? "Apple patched worse_query in this OS build (supported up to iOS 27.3 beta 1)."
-                    : "Apple 已在当前系统版本中修复 worse_query（最高支持至 iOS 27.3 beta 1）。"
+                errorString = "Apple 已在当前系统版本中修复 worse_query（最高支持至 iOS 27.3 beta 1）。"
             } else if res == -5 {
-                errorString = GL("沙盒查询被拒绝")
+                errorString = "沙盒查询被拒绝"
             } else {
-                errorString = GL("内核拒绝下发沙盒扩展令牌（目标不在 containermanagerd 可授权的容器路径内）")
+                errorString = "内核拒绝下发沙盒扩展令牌（目标不在 containermanagerd 可授权的容器路径内）"
             }
-        case -255: errorString = GL("目标路径不存在")
+        case -255: errorString = "目标路径不存在"
         default: errorString = nil
         }
         
@@ -253,9 +251,9 @@ class WorseQuery {
         let isActuallyWritable = fm.isWritableFile(atPath: canonical)
         if errorString == nil {
             if !isActuallyReadable {
-                errorString = GL("该路径似乎仍无法被当前应用沙盒正常读取")
+                errorString = "该路径似乎仍无法被当前应用沙盒正常读取"
             } else if requireWrite && !isActuallyWritable {
-                errorString = GL("该路径似乎仍无法被当前应用沙盒正常读写")
+                errorString = "该路径似乎仍无法被当前应用沙盒正常读写"
             }
         }
         
@@ -271,9 +269,7 @@ class WorseQuery {
         }
 
         if errorString != nil && res != -255 && !isWorseQueryPatchedOS() && isRunningInLiveContainer() {
-            let lcHint = LocalizationManager.isEnglish
-                ? "\nCurrently running inside LiveContainer: please check host App Group configuration in LiveContainer's app settings, or install as a standalone sideloaded app."
-                : "\n当前运行在 LiveContainer 内，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。"
+            let lcHint = "\n当前运行在 LiveContainer 内，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。"
             errorString = (errorString ?? "") + lcHint
         }
 

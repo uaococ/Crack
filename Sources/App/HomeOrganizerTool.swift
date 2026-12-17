@@ -59,7 +59,7 @@ struct HomeOrganizerTool: View {
                 }
             }
         }
-        .navigationTitle(L("AI Home Organizer"))
+        .navigationTitle("AI 整理桌面")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
@@ -68,7 +68,7 @@ struct HomeOrganizerTool: View {
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
-                .accessibilityLabel(L("AI Settings"))
+                .accessibilityLabel("AI 接口与提示词设置")
 
                 Button {
                     model.refreshSnapshots()
@@ -76,28 +76,28 @@ struct HomeOrganizerTool: View {
                 } label: {
                     Image(systemName: "clock.arrow.circlepath")
                 }
-                .accessibilityLabel(L("Snapshots & Backup"))
+                .accessibilityLabel("布局快照与还原")
 
                 Menu {
-                    Section(L("Quick Local Actions")) {
+                    Section("免 API 本地快捷整理") {
                         Button {
                             Task { await model.prepareQuickActionPreview(.sort, descending: false) }
                         } label: {
-                            Label(L("Sort Apps by Name (A → Z)"), systemImage: "arrow.up")
+                            Label("按名称排序（A → Z / 拼音）", systemImage: "arrow.up")
                         }
                         .disabled(model.busy || model.selectedPages.isEmpty)
 
                         Button {
                             Task { await model.prepareQuickActionPreview(.sort, descending: true) }
                         } label: {
-                            Label(L("Sort Apps by Name (Z → A)"), systemImage: "arrow.down")
+                            Label("按名称倒序（Z → A）", systemImage: "arrow.down")
                         }
                         .disabled(model.busy || model.selectedPages.isEmpty)
 
                         Button(role: .destructive) {
                             Task { await model.prepareQuickActionPreview(.dissolve) }
                         } label: {
-                            Label(L("Dissolve All Folders on Selected Pages"), systemImage: "folder.badge.minus")
+                            Label("解散选中页的所有文件夹", systemImage: "folder.badge.minus")
                         }
                         .disabled(model.busy || model.selectedPages.isEmpty)
                     }
@@ -106,7 +106,7 @@ struct HomeOrganizerTool: View {
                         Button {
                             Task { await model.load(force: true) }
                         } label: {
-                            Label(L("Reload Home Screen"), systemImage: "arrow.clockwise")
+                            Label("重新读取桌面布局", systemImage: "arrow.clockwise")
                         }
                         .disabled(model.busy)
 
@@ -114,7 +114,7 @@ struct HomeOrganizerTool: View {
                             Button(role: .destructive) {
                                 model.messages.removeAll()
                             } label: {
-                                Label(L("Clear Conversation"), systemImage: "trash")
+                                Label("清空对话", systemImage: "trash")
                             }
                         }
                     }
@@ -161,17 +161,17 @@ struct HomeOrganizerTool: View {
                 set: { if !$0 { model.alertMessage = nil; model.suggestRespring = false } }
             )) {
                 if model.suggestRespring {
-                    Button(L("Refresh SpringBoard")) {
+                    Button("刷新 SpringBoard") {
                         model.alertMessage = nil
                         model.suggestRespring = false
                         app.respring()
                     }
-                    Button(L("Later"), role: .cancel) {
+                    Button("稍后", role: .cancel) {
                         model.alertMessage = nil
                         model.suggestRespring = false
                     }
                 } else {
-                    Button(L("OK")) { model.alertMessage = nil }
+                    Button("好") { model.alertMessage = nil }
                 }
             } message: {
                 Text(model.alertMessage ?? "")
@@ -185,17 +185,17 @@ struct HomeOrganizerTool: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
                 HStack(spacing: 6) {
-                    Text(L("Pages to Organize"))
+                    Text("选择要整理的桌面页")
                         .font(.subheadline.weight(.semibold))
                     if !model.pages.isEmpty {
-                        Text("· \(String(format: L("%d apps"), selectedAppCount))")
+                        Text("· \(String(format: "%d 个应用", selectedAppCount))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
                 Spacer()
                 if !model.pages.isEmpty {
-                    Button(model.selectedPages.count == model.pages.count ? L("Clear") : L("Select All")) {
+                    Button(model.selectedPages.count == model.pages.count ? "清除" : "全选") {
                         withAnimation(.snappy(duration: 0.18)) {
                             if model.selectedPages.count == model.pages.count {
                                 model.selectedPages.removeAll()
@@ -211,7 +211,7 @@ struct HomeOrganizerTool: View {
             }
 
             if model.pages.isEmpty {
-                Text(L("No Home Screen pages found."))
+                Text("未读取到主屏幕页面。")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -248,9 +248,9 @@ struct HomeOrganizerTool: View {
 
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Include apps inside existing folders"))
+                    Text("同时拆开并整理已有文件夹")
                         .font(.footnote)
-                    Text(L("Dock icons, widgets, and unselected pages are never modified."))
+                    Text("底部 Dock 栏、桌面小组件以及未勾选的页面不会被改动。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -297,9 +297,9 @@ struct HomeOrganizerTool: View {
                 .facetGlassSurface(cornerRadius: 13)
 
             VStack(spacing: 4) {
-                Text(L("Connect an AI Model"))
+                Text("接入 AI 模型")
                     .font(.subheadline.weight(.semibold))
-                Text(L("Supports DeepSeek, OpenAI, OpenRouter, Gemini, or any OpenAI-compatible endpoint."))
+                Text("支持 DeepSeek、OpenAI、OpenRouter、Gemini 等任意 OpenAI 兼容接口。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -308,7 +308,7 @@ struct HomeOrganizerTool: View {
             Button {
                 showAPISettings = true
             } label: {
-                Text(L("Configure API"))
+                Text("配置接口")
                     .font(.footnote.weight(.semibold))
                     .padding(.horizontal, 6)
             }
@@ -330,7 +330,7 @@ struct HomeOrganizerTool: View {
                 Image(systemName: "sparkles")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text(L("Suggestions"))
+                Text("快捷指令")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -355,9 +355,9 @@ struct HomeOrganizerTool: View {
             FacetGlassContainer(spacing: 8) {
                 VStack(spacing: 8) {
                     ForEach([
-                        L("Group apps by category"),
-                        L("Keep at most 6 folders"),
-                        L("Group social & tools only"),
+                        "按用途智能分类",
+                        "精简成最多 6 个文件夹",
+                        "只归类社交和工具类",
                     ], id: \.self) { preset in
                         Button {
                             Task { await model.sendPrompt(preset) }
@@ -464,7 +464,7 @@ struct HomeOrganizerTool: View {
                 .buttonStyle(.plain)
                 .disabled(model.isGenerating)
             }
-            Text(L("Tap an option, or type your own."))
+            Text("点一个选项，或自己输入。")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -480,7 +480,7 @@ struct HomeOrganizerTool: View {
                         Image(systemName: "rectangle.3.group")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
-                        Text(L("New Layout Preview"))
+                        Text("新桌面布局预览")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                     }
@@ -517,7 +517,7 @@ struct HomeOrganizerTool: View {
                     }
                 }
                 if plan.folders.count > 8 {
-                    Text(String(format: L("+%d more folders"), plan.folders.count - 8))
+                    Text(String(format: "还有 %d 个文件夹", plan.folders.count - 8))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -531,7 +531,7 @@ struct HomeOrganizerTool: View {
                 Button {
                     model.previewingPlan = plan
                 } label: {
-                    Label(L("Preview & Apply"), systemImage: "eye")
+                    Label("预览并应用", systemImage: "eye")
                         .font(.caption.weight(.semibold))
                 }
                 .facetGlassButton(prominent: true)
@@ -556,7 +556,7 @@ struct HomeOrganizerTool: View {
                     ProgressView()
                         .controlSize(.small)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(L("AI is planning your layout…"))
+                        Text("AI 正在生成整理方案…")
                             .font(.footnote.weight(.medium))
                         if !model.streamingText.isEmpty {
                             Text(String(model.streamingText.suffix(100)))
@@ -591,7 +591,7 @@ struct HomeOrganizerTool: View {
                     attachmentStrip
                 }
 
-                TextField(L("Describe how to organize your Home Screen…"), text: $promptDraft, axis: .vertical)
+                TextField("告诉 AI 你想怎么整理桌面…", text: $promptDraft, axis: .vertical)
                     .font(.subheadline)
                     .lineLimit(composerExpanded ? (3...8) : (1...1))
                     .focused($inputFocused)
@@ -673,7 +673,7 @@ struct HomeOrganizerTool: View {
 
     private var modelLabel: String {
         let m = model.apiConfig.model.trimmingCharacters(in: .whitespacesAndNewlines)
-        return m.isEmpty ? L("Model") : m
+        return m.isEmpty ? "模型" : m
     }
 
     @ViewBuilder
@@ -689,7 +689,7 @@ struct HomeOrganizerTool: View {
                     .facetGlassCircle(interactive: true, tint: .accentColor)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(L("Stop generating"))
+            .accessibilityLabel("停止生成")
             .transition(.scale.combined(with: .opacity))
         } else {
             Button(action: send) {
@@ -778,9 +778,9 @@ private struct ThinkingView: View {
 
     private var headerText: String {
         if isLive {
-            return seconds > 0 ? String(format: L("Thinking %ds"), seconds) : L("Thinking…")
+            return seconds > 0 ? String(format: "思考 %d 秒", seconds) : "思考中…"
         }
-        return seconds > 0 ? String(format: L("Thought for %ds"), seconds) : L("Thinking Process")
+        return seconds > 0 ? String(format: "思考了 %d 秒", seconds) : "思考过程"
     }
 
     var body: some View {
@@ -906,12 +906,12 @@ struct MiniHomePageCard: View, Equatable {
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(isSelected ? .primary : .tertiary)
                 }
-                Text(String(format: L("Page %d"), page.index + 1))
+                Text(String(format: "第 %d 页", page.index + 1))
                     .font(.caption2.weight(isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? .primary : .secondary)
             }
 
-            Text(showsIconCount ? String(format: L("%d icons"), page.iconCount) : "\(page.totalApps)")
+            Text(showsIconCount ? String(format: "%d 图标", page.iconCount) : "\(page.totalApps)")
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .padding(.top, -4)
@@ -1056,14 +1056,14 @@ private struct ModelPickerSheet: View {
                         if model.isFetchingModels {
                             HStack(spacing: 10) {
                                 ProgressView()
-                                Text(L("Fetching models…"))
+                                Text("正在获取模型…")
                                     .foregroundStyle(.secondary)
                             }
                         } else {
                             Button {
                                 Task { await model.fetchModels() }
                             } label: {
-                                Label(L("Fetch models"), systemImage: "arrow.down.circle")
+                                Label("获取模型", systemImage: "arrow.down.circle")
                             }
                         }
                         if let err = model.modelFetchError {
@@ -1093,12 +1093,12 @@ private struct ModelPickerSheet: View {
                             .buttonStyle(.plain)
                         }
                     } footer: {
-                        Text(String(format: L("%d models"), model.availableModels.count))
+                        Text(String(format: "%d 个模型", model.availableModels.count))
                     }
                 }
             }
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .automatic))
-            .navigationTitle(L("Choose Model"))
+            .navigationTitle("选择模型")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -1110,7 +1110,7 @@ private struct ModelPickerSheet: View {
                     .disabled(model.isFetchingModels)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L("Settings"), action: openSettings)
+                    Button("设置", action: openSettings)
                 }
             }
         }
@@ -1140,7 +1140,7 @@ private struct OrganizerAPISettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(L("Provider Preset")) {
+                Section("服务商预设") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         FacetGlassContainer(spacing: 8) {
                             HStack(spacing: 8) {
@@ -1171,7 +1171,7 @@ private struct OrganizerAPISettingsSheet: View {
                     }
                 }
 
-                Section(L("OpenAI-Compatible API")) {
+                Section("OpenAI 兼容接口配置") {
                     TextField("Base URL", text: $model.apiConfig.baseURL)
                         .font(.subheadline.monospaced())
                         .textInputAutocapitalization(.never)
@@ -1205,7 +1205,7 @@ private struct OrganizerAPISettingsSheet: View {
 
                 Section {
                     HStack {
-                        TextField(L("Model ID"), text: $model.apiConfig.model)
+                        TextField("模型名称", text: $model.apiConfig.model)
                             .font(.subheadline.monospaced())
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
@@ -1217,7 +1217,7 @@ private struct OrganizerAPISettingsSheet: View {
                                 ProgressView()
                                     .controlSize(.small)
                             } else {
-                                Label(L("Fetch Models"), systemImage: "arrow.triangle.2.circlepath")
+                                Label("获取模型", systemImage: "arrow.triangle.2.circlepath")
                                     .font(.caption.weight(.medium))
                             }
                         }
@@ -1259,7 +1259,7 @@ private struct OrganizerAPISettingsSheet: View {
                                 )
                             } label: {
                                 HStack {
-                                    Text(String(format: L("Choose from %d models"), model.availableModels.count))
+                                    Text(String(format: "从 %d 个模型中选择", model.availableModels.count))
                                     Spacer()
                                     Text(model.apiConfig.model)
                                         .font(.caption.monospaced())
@@ -1270,28 +1270,28 @@ private struct OrganizerAPISettingsSheet: View {
                         }
                     }
                 } header: {
-                    Text(L("Model"))
+                    Text("模型")
                 }
 
                 Section {
-                    DisclosureGroup(L("Organizing Style Prompt"), isExpanded: $showStylePrompt) {
+                    DisclosureGroup("整理风格提示词", isExpanded: $showStylePrompt) {
                         TextEditor(text: $model.apiConfig.stylePrompt)
                             .frame(minHeight: 150)
                             .font(.footnote)
-                        Button(L("Reset Default Style Prompt")) {
+                        Button("恢复默认风格提示词") {
                             model.apiConfig.stylePrompt = HomeOrganizerStore.defaultStylePrompt
                         }
                         .font(.footnote)
                     }
                 } footer: {
-                    Text(L("Customize how AI names and groups folders. Safety rules and JSON format are always enforced automatically."))
+                    Text("可自由调整 AI 分类与命名偏好；防丢应用校验与输出协议由程序固定保障。")
                 }
             }
-            .navigationTitle(L("AI Settings"))
+            .navigationTitle("AI 接口与提示词设置")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L("Done")) {
+                    Button("完成") {
                         model.saveAPIConfig()
                         dismiss()
                     }
@@ -1334,7 +1334,7 @@ private struct OrganizerModelPickerView: View {
             }
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
-        .navigationTitle(L("Model"))
+        .navigationTitle("模型")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -1363,15 +1363,15 @@ private struct OrganizerSnapshotsSheet: View {
                         snapshotName = ""
                         showSaveSnapshot = true
                     } label: {
-                        Label(L("Save Current Layout Snapshot"), systemImage: "plus.circle")
+                        Label("保存当前桌面布局快照", systemImage: "plus.circle")
                     }
                     .disabled(model.busy)
                 } footer: {
-                    Text(L("Every layout change is automatically backed up in-place inside SpringBoard's directory, surviving app deletion and reinstall."))
+                    Text("每次改动前都会在 SpringBoard 原目录自动生成备份，卸载重装软件后仍可直接还原。")
                 }
 
                 if !model.snapshots.isEmpty {
-                    Section(L("Snapshots & Operation Backups")) {
+                    Section("操作备份与手动快照") {
                         ForEach(model.snapshots) { snap in
                             SnapshotRestoreRow(
                                 snap: snap,
@@ -1393,7 +1393,7 @@ private struct OrganizerSnapshotsSheet: View {
                             confirmRestoreOriginal = true
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
-                                Label(L("Restore Original Layout"), systemImage: "arrow.uturn.backward")
+                                Label("还原初始桌面布局", systemImage: "arrow.uturn.backward")
                                 if let dt = model.originalBackupDate {
                                     Text(Self.dateFormatter.string(from: dt))
                                         .font(.caption2.monospacedDigit())
@@ -1402,31 +1402,31 @@ private struct OrganizerSnapshotsSheet: View {
                             }
                         }
                         .disabled(model.busy)
-                        .confirmationDialog(L("Restore original Home Screen layout?"), isPresented: $confirmRestoreOriginal, titleVisibility: .visible) {
-                            Button(L("Restore"), role: .destructive) {
+                        .confirmationDialog("还原到整理前的初始桌面布局？", isPresented: $confirmRestoreOriginal, titleVisibility: .visible) {
+                            Button("还原", role: .destructive) {
                                 dismiss()
                                 Task { await model.restoreOriginal() }
                             }
-                            Button(L("Cancel"), role: .cancel) {}
+                            Button("取消", role: .cancel) {}
                         }
                     }
                 }
             }
-            .navigationTitle(L("Snapshots & Backup"))
+            .navigationTitle("布局快照与还原")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L("Done")) { dismiss() }
+                    Button("完成") { dismiss() }
                 }
             }
-            .alert(L("Save Layout Snapshot"), isPresented: $showSaveSnapshot) {
-                TextField(L("Snapshot name"), text: $snapshotName)
-                Button(L("Save")) {
+            .alert("保存布局快照", isPresented: $showSaveSnapshot) {
+                TextField("快照名称（如：工作模式）", text: $snapshotName)
+                Button("保存") {
                     let n = snapshotName
                     snapshotName = ""
                     Task { await model.saveSnapshot(name: n) }
                 }
-                Button(L("Cancel"), role: .cancel) { snapshotName = "" }
+                Button("取消", role: .cancel) { snapshotName = "" }
             }
         }
     }
@@ -1445,12 +1445,12 @@ struct SnapshotRestoreRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(snap.name)
                     .font(.subheadline.weight(.medium))
-                Text("\(dateText) · " + String(format: L("%d pages · %d apps"), snap.pageCount, snap.appCount))
+                Text("\(dateText) · " + String(format: "%d 页 · %d 个应用", snap.pageCount, snap.appCount))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Button(L("Restore")) {
+            Button("还原") {
                 confirm = true
             }
             .font(.footnote.weight(.medium))
@@ -1458,13 +1458,13 @@ struct SnapshotRestoreRow: View {
             .controlSize(.small)
             .disabled(busy)
             .confirmationDialog(snap.name, isPresented: $confirm, titleVisibility: .visible) {
-                Button(L("Restore"), action: onRestore)
-                Button(L("Cancel"), role: .cancel) {}
+                Button("还原", action: onRestore)
+                Button("取消", role: .cancel) {}
             }
         }
         .swipeActions {
             Button(role: .destructive, action: onDelete) {
-                Label(L("Delete"), systemImage: "trash")
+                Label("删除", systemImage: "trash")
             }
         }
     }
@@ -1500,9 +1500,9 @@ private struct OrganizerPlanPreviewSheet: View {
                             }
                         }
                     } header: {
-                        Text(L("New Layout Preview"))
+                        Text("新桌面布局预览")
                     } footer: {
-                        Text(L("Current layout will be backed up in-place automatically before applying."))
+                        Text("确认应用前会自动在系统原目录备份当前桌面布局。")
                     }
                 }
 
@@ -1525,7 +1525,7 @@ private struct OrganizerPlanPreviewSheet: View {
                 if !plan.remainingLoose.isEmpty {
                     let title = plan.action == .sort
                         ? plan.summaryText
-                        : String(format: L("Unchanged / Loose (%d)"), plan.remainingLoose.count)
+                        : String(format: "保持散放（%d 个）", plan.remainingLoose.count)
                     Section(title) {
                         ForEach(plan.remainingLoose) { app in
                             HStack {
@@ -1539,14 +1539,14 @@ private struct OrganizerPlanPreviewSheet: View {
                     }
                 }
             }
-            .navigationTitle(L("Plan Preview"))
+            .navigationTitle("方案预览")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(L("Cancel")) { dismiss() }
+                    Button("取消") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(L("Confirm & Apply"), action: onConfirmApply)
+                    Button("确认应用", action: onConfirmApply)
                         .fontWeight(.semibold)
                 }
             }

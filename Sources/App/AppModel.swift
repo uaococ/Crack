@@ -55,7 +55,7 @@ final class AppModel: ObservableObject {
         FacetLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
         if Hotd0g.bundleMismatch() {
             FacetLog.shared.append("[app] the signature application-identifier belongs to another app; siriactionsd will refuse XPC (4097)")
-            alertMessage = L("Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate.")
+            alertMessage = "签名证书与 Bundle ID 不匹配，系统服务拒绝了 XPC 连接。签名时请将 Bundle ID 修改为与证书一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 通配符证书重新签名。"
         }
         await rescan(showSpinner: cards.isEmpty)
         await runSelfTestIfNeeded()
@@ -227,7 +227,7 @@ final class AppModel: ObservableObject {
     }
 
     func rescan(showSpinner: Bool = true) async {
-        if showSpinner { busy = true; busyTitle = L("Scanning Wallet…") }
+        if showSpinner { busy = true; busyTitle = "正在扫描钱包…" }
         defer { busy = false }
         let store = CardStore.shared
         let result: Result<[WalletCard], Error> = await Task.detached(priority: .userInitiated) {
@@ -248,7 +248,7 @@ final class AppModel: ObservableObject {
     func apply(pngData: Data, to card: WalletCard) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Writing") + " \(card.displayName)…"
+        busyTitle = "写入" + " \(card.displayName)…"
         log = []
         let collector = LineCollector(tag: "wallet")
         let store = CardStore.shared
@@ -264,9 +264,9 @@ final class AppModel: ObservableObject {
         log = collector.snapshot
         switch result {
         case .success(let applied):
-            alertMessage = String(format: L("Wrote %d files (sha256 %@…). Force-quit Wallet and reopen it to refresh the artwork."), applied.written, String(applied.artworkHash.prefix(12)))
+            alertMessage = String(format: "已写入 %d 个文件（sha256 %@…）。强退「钱包」再打开刷新卡面。", applied.written, String(applied.artworkHash.prefix(12)))
         case .failure(let error):
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
         await rescan(showSpinner: false)
     }
@@ -274,7 +274,7 @@ final class AppModel: ObservableObject {
     func restore(_ entry: BackupEntry) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Restoring") + " \(entry.cardName)…"
+        busyTitle = "还原" + " \(entry.cardName)…"
         log = []
         let collector = LineCollector(tag: "backups")
         let store = CardStore.shared
@@ -289,9 +289,9 @@ final class AppModel: ObservableObject {
         log = collector.snapshot
         switch result {
         case .success(let count):
-            alertMessage = String(format: L("Restored %d files. Force-quit Wallet and reopen it to apply."), count)
+            alertMessage = String(format: "已还原 %d 个文件。强退「钱包」再打开生效。", count)
         case .failure(let error):
-            alertMessage = L("Restore failed: ") + error.localizedDescription
+            alertMessage = "还原失败：" + error.localizedDescription
         }
         await rescan(showSpinner: false)
     }
@@ -300,7 +300,7 @@ final class AppModel: ObservableObject {
     func runDiagnostics() async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Running diagnostics…")
+        busyTitle = "正在运行诊断…"
         let text = await Task.detached(priority: .userInitiated) {
             CardStore.shared.diagnostics()
         }.value

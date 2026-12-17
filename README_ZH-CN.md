@@ -5,9 +5,9 @@
 <h1 align="center">Facet</h1>
 
 <p align="center">
-  <a href="https://github.com/huami1314/Facet/releases/latest"><img src="https://img.shields.io/badge/version-0.1.10-blue" alt="Version"></a>
-  <a href="#下载"><img src="https://img.shields.io/badge/iOS-16.0%E2%80%9327.3%20RC-black?logo=apple" alt="Platform"></a>
-  <a href="https://github.com/huami1314/Facet"><img src="https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift" alt="SwiftUI"></a>
+  <a href="https://github.com/uaococ/Facet/releases/latest"><img src="https://img.shields.io/badge/version-0.2.5-20261217.11-blue" alt="Version"></a>
+  <a href="#下载"><img src="https://img.shields.io/badge/iOS-26.0%E2%80%9327.3%20RC-black?logo=apple" alt="Platform"></a>
+  <a href="https://github.com/uaococ/Facet"><img src="https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift" alt="SwiftUI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue" alt="License"></a>
 </p>
 
@@ -15,7 +15,7 @@
   <a href="README.md">English</a> · <a href="README_ZH-CN.md">简体中文</a>
 </p>
 
-适用于 iPhone 的系统自定义工具：钱包卡面、自定义应用图标、应用红点角标、状态栏覆盖、原生相机开关、系统调整、通话录音静音、快捷指令与控制中心小组件。支持 **iOS 16.0–27.3 RC**。由 [huamidev](https://github.com/huami1314) 开发。
+适用于 iPhone 的系统自定义工具：钱包卡面、自定义应用图标、应用红点角标、状态栏覆盖、原生相机开关、系统调整、通话录音静音、快捷指令与控制中心小组件。支持 **iOS 26.0–27.3 RC**。由 [huamidev](https://github.com/huami1314) 开发。
 
 ## 功能
 
@@ -34,7 +34,7 @@
 
 ## 系统兼容说明
 
-- **支持范围**：**iOS 16.0 – 27.3 RC**。
+- **支持范围**：**iOS 26.0 – 27.3 RC**。
 - **状态栏自动分流**：**iOS 16–26** 自动使用经典 `statusBarOverrides` 结构体；**iOS 27+** 自动使用 `StatusBarOverrides.archive`。
 - **控制中心小组件**：需要 **iOS 18.0+**。
 
@@ -49,7 +49,7 @@
 
 ## 下载
 
-请在 [Releases](https://github.com/huami1314/Facet/releases/latest) 下载 IPA，无需 App Group 或配对文件。
+请在 [Releases](https://github.com/uaococ/Facet/releases/latest) 下载 IPA，无需 App Group 或配对文件。
 
 自签名时请确保 App 的 Bundle ID 与描述文件的 App ID 一致（或使用通配描述文件），也可以直接使用 SideStore、AltStore 或 LiveContainer 安装。
 

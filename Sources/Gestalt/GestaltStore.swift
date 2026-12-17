@@ -17,7 +17,7 @@ enum MGURL {
 }
 
 enum MGMsg {
-    static var revertComp: String { GL("已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。") }
+    static var revertComp: String { "已通过 SHA-256 与物理落盘校验恢复本机备份，并已同步清空本地自定义开关残留。建议【手动重启一次手机】以确保所有底层参数彻底复原。" }
 }
 
 enum MGKey {
@@ -427,8 +427,8 @@ final class GestaltStore: ObservableObject {
             set: { enabled in
                 switch MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict) {
                 case .failure(let err):
-                    print(GL("[!] (mg-cache) 拒绝修改 green-tea：\(err.localizedDescription)"))
-                    Alertinator.shared.alert(title: GL("动态解析失败，已拒绝修改！"), body: err.localizedDescription)
+                    print("[!] (mg-cache) 拒绝修改 green-tea：\(err.localizedDescription)")
+                    Alertinator.shared.alert(title: "动态解析失败，已拒绝修改！", body: err.localizedDescription)
                 case .success((let layout, var data)):
                     let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
                     if enabled {
@@ -449,8 +449,8 @@ final class GestaltStore: ObservableObject {
                     testDict["CacheData"] = data
                     switch layout.validatePlist(testDict) {
                     case .failure(let err):
-                        print(GL("[!] (mg-cache) 修改后自检未通过，拒绝修改：\(err.localizedDescription)"))
-                        Alertinator.shared.alert(title: GL("缓存数据校验未通过，已拒绝修改！"), body: err.localizedDescription)
+                        print("[!] (mg-cache) 修改后自检未通过，拒绝修改：\(err.localizedDescription)")
+                        Alertinator.shared.alert(title: "缓存数据校验未通过，已拒绝修改！", body: err.localizedDescription)
                     case .success:
                         self.objectWillChange.send()
                         self.mgCurrentDict["CacheData"] = data
@@ -472,11 +472,11 @@ final class GestaltStore: ObservableObject {
             set: { enabled in
                 switch MGCacheDataCoordinator.shared.resolveValidated(for: self.mgCurrentDict, checkWapiSlot: true) {
                 case .failure(let err):
-                    print(GL("[!] (mg-cache) 拒绝修改 wapi：\(err.localizedDescription)"))
-                    Alertinator.shared.alert(title: GL("动态解析失败，已拒绝修改！"), body: err.localizedDescription)
+                    print("[!] (mg-cache) 拒绝修改 wapi：\(err.localizedDescription)")
+                    Alertinator.shared.alert(title: "动态解析失败，已拒绝修改！", body: err.localizedDescription)
                 case .success((let layout, var data)):
                     guard let wOff = layout.wapiOffset else {
-                        Alertinator.shared.alert(title: GL("动态解析失败，已拒绝修改！"), body: GL("当前系统库未能唯一解析 wapi 槽位偏移。"))
+                        Alertinator.shared.alert(title: "动态解析失败，已拒绝修改！", body: "当前系统库未能唯一解析 wapi 槽位偏移。")
                         return
                     }
                     let savedOrig = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL)
@@ -496,8 +496,8 @@ final class GestaltStore: ObservableObject {
                     testDict["CacheData"] = data
                     switch layout.validatePlist(testDict, checkWapiSlot: true) {
                     case .failure(let err):
-                        print(GL("[!] (mg-cache) 修改后自检未通过，拒绝修改：\(err.localizedDescription)"))
-                        Alertinator.shared.alert(title: GL("缓存数据校验未通过，已拒绝修改！"), body: err.localizedDescription)
+                        print("[!] (mg-cache) 修改后自检未通过，拒绝修改：\(err.localizedDescription)")
+                        Alertinator.shared.alert(title: "缓存数据校验未通过，已拒绝修改！", body: err.localizedDescription)
                     case .success:
                         self.objectWillChange.send()
                         self.mgCurrentDict["CacheData"] = data

@@ -26,11 +26,11 @@ enum Hotd0gError: LocalizedError {
                 || lower.contains("invalidated")
                 || lower.contains("4097")
                 || lower.contains("could not create") {
-                return L("Signing / Bundle ID mismatch: the system helper rejected the XPC connection. Set the app's Bundle ID to match your certificate's App ID when signing, or install via SideStore / AltStore / LiveContainer / a wildcard certificate.")
+                return "签名证书与 Bundle ID 不匹配，系统服务拒绝了 XPC 连接。签名时请将 Bundle ID 修改为与证书一致的 App ID，或使用 SideStore / AltStore / LiveContainer / 通配符证书重新签名。"
             }
-            return L("Could not reach the helper service: ") + s
-        case .access(let s): return L("Could not obtain access: ") + s
-        case .io(let s): return L("Read/write failed: ") + s
+            return "无法连接辅助服务：" + s
+        case .access(let s): return "拿不到访问权限：" + s
+        case .io(let s): return "读写失败：" + s
         }
     }
 }
@@ -228,11 +228,11 @@ enum Hotd0g {
                 }
             }
             guard let token = hd_issue_token(resolved), !token.isEmpty else {
-                errors.append(root + ": " + L("Could not issue token."))
+                errors.append(root + ": " + "无法签发 Token。")
                 continue
             }
             if hd_consume_token(token) < 0 {
-                errors.append(root + ": " + L("Issued token could not be consumed."))
+                errors.append(root + ": " + "签发的 Token 无法被消费。")
                 continue
             }
             tokens.append(token)

@@ -75,23 +75,23 @@ struct LogView: View {
 
     var body: some View {
         ScrollView {
-            Text(log.lines.isEmpty ? L("No activity yet.") : log.text)
+            Text(log.lines.isEmpty ? "暂无活动。" : log.text)
                 .font(.system(.caption, design: .monospaced))
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .environment(\.layoutDirection, .leftToRight)
         }
-        .navigationTitle(L("Session Log"))
+        .navigationTitle("会话日志")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { shareLog() } label: { Image(systemName: "square.and.arrow.up") }
                     .disabled(log.lines.isEmpty)
-                    .accessibilityLabel(L("Share Log"))
+                    .accessibilityLabel("分享日志")
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Clear")) { log.clear() }
+                Button("清除") { log.clear() }
                     .disabled(log.lines.isEmpty)
             }
         }

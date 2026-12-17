@@ -30,19 +30,19 @@ struct BadgeTool: View {
                     Button(role: .destructive) {
                         confirmClearAll = true
                     } label: {
-                        Label(L("Clear All App Badges"), systemImage: "bell.slash")
+                        Label("一键清除全部红点角标", systemImage: "bell.slash")
                     }
                     .disabled(model.busy)
-                    .confirmationDialog(L("Clear all app badges?"), isPresented: $confirmClearAll, titleVisibility: .visible) {
-                        Button(L("Clear All"), role: .destructive) {
+                    .confirmationDialog("清除所有应用的红点角标？", isPresented: $confirmClearAll, titleVisibility: .visible) {
+                        Button("全部清除", role: .destructive) {
                             Task { await model.clearAll() }
                         }
-                        Button(L("Cancel"), role: .cancel) {}
+                        Button("取消", role: .cancel) {}
                     }
                 }
             }
 
-            Section(L("Apps")) {
+            Section("应用列表") {
                 ForEach(filtered) { item in
                     Button {
                         editingApp = item
@@ -62,7 +62,7 @@ struct BadgeTool: View {
                                     .padding(.vertical, 3)
                                     .background(Color.red, in: Capsule())
                             } else {
-                                Text(L("None"))
+                                Text("无")
                                     .font(.caption)
                                     .foregroundStyle(.tertiary)
                             }
@@ -71,8 +71,8 @@ struct BadgeTool: View {
                 }
             }
         }
-        .searchable(text: $query, prompt: L("Search apps or Bundle ID"))
-        .navigationTitle(L("App Badges"))
+        .searchable(text: $query, prompt: "搜索应用名或 Bundle ID")
+        .navigationTitle("应用红点角标")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -87,25 +87,25 @@ struct BadgeTool: View {
         .task { await model.load() }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
         .animation(.easeInOut(duration: 0.18), value: model.busy)
-        .alert(editingApp?.displayName ?? L("App Badges"), isPresented: Binding(
+        .alert(editingApp?.displayName ?? "应用红点角标", isPresented: Binding(
             get: { editingApp != nil },
             set: { if !$0 { editingApp = nil } }
         )) {
-            TextField(L("Number or text (empty to clear)"), text: $badgeDraft)
-            Button(L("Apply")) {
+            TextField("输入数字或文字（留空清除）", text: $badgeDraft)
+            Button("应用") {
                 if let target = editingApp {
                     let val = badgeDraft
                     editingApp = nil
                     Task { await model.setBadge(val, for: target.bundleID) }
                 }
             }
-            Button(L("Clear"), role: .destructive) {
+            Button("清除", role: .destructive) {
                 if let target = editingApp {
                     editingApp = nil
                     Task { await model.setBadge("", for: target.bundleID) }
                 }
             }
-            Button(L("Cancel"), role: .cancel) { editingApp = nil }
+            Button("取消", role: .cancel) { editingApp = nil }
         } message: {
             Text(editingApp?.bundleID ?? "")
         }
@@ -114,17 +114,17 @@ struct BadgeTool: View {
             set: { if !$0 { model.alertMessage = nil; model.suggestRespring = false } }
         )) {
             if model.suggestRespring {
-                Button(L("Refresh SpringBoard")) {
+                Button("刷新 SpringBoard") {
                     model.alertMessage = nil
                     model.suggestRespring = false
                     app.respring()
                 }
-                Button(L("Later"), role: .cancel) {
+                Button("稍后", role: .cancel) {
                     model.alertMessage = nil
                     model.suggestRespring = false
                 }
             } else {
-                Button(L("OK")) { model.alertMessage = nil }
+                Button("好") { model.alertMessage = nil }
             }
         } message: {
             Text(model.alertMessage ?? "")

@@ -152,7 +152,7 @@ func buildNumber() -> String {
     if res == 0, let buildNum = String(validatingUTF8: versString) {
         return buildNum
     }
-    return GL("未知")
+    return "未知"
 }
 
 func isRunningInLiveContainer() -> Bool {

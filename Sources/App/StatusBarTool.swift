@@ -12,18 +12,18 @@ struct StatusBarTool: View {
     var body: some View {
         List {
             Section {
-                Toggle(L("Carrier name"), isOn: $model.config.carrierOn)
+                Toggle("运营商名称", isOn: $model.config.carrierOn)
                 if model.config.carrierOn {
-                    TextField(L("Carrier text"), text: $model.config.carrier)
+                    TextField("运营商文字", text: $model.config.carrier)
                         .textInputAutocapitalization(.never)
                 }
-                Toggle(L("Second SIM name"), isOn: $model.config.secondaryCarrierOn)
+                Toggle("副卡名称", isOn: $model.config.secondaryCarrierOn)
                 if model.config.secondaryCarrierOn {
-                    TextField(L("Carrier text"), text: $model.config.secondaryCarrier)
+                    TextField("运营商文字", text: $model.config.secondaryCarrier)
                         .textInputAutocapitalization(.never)
                 }
                 if model.usesArchive {
-                    Picker(L("Network type"), selection: $model.config.cellularType) {
+                    Picker("网络制式", selection: $model.config.cellularType) {
                         Text("5G").tag(10)
                         Text("5GA").tag(15)
                         Text("5G+").tag(11)
@@ -38,62 +38,62 @@ struct StatusBarTool: View {
                         Text("EDGE").tag(3)
                         Text("GPRS").tag(2)
                         Text("1x").tag(1)
-                        Text(L("Satellite")).tag(14)
-                        Text(L("None")).tag(0)
+                        Text("卫星").tag(14)
+                        Text("无").tag(0)
                     }
                 }
             } header: {
-                Text(L("Carrier"))
+                Text("运营商")
             } footer: {
-                Text(L("Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device."))
+                Text("覆盖状态栏里显示的运营商名称。副卡只在双卡设备上显示。")
             }
 
             Section {
-                Toggle(L("Clock text"), isOn: $model.config.timeOn)
+                Toggle("时钟文字", isOn: $model.config.timeOn)
                 if model.config.timeOn {
-                    TextField(L("Clock text"), text: $model.config.time)
+                    TextField("时钟文字", text: $model.config.time)
                 }
             }
 
             Section {
-                Toggle(L("Battery percentage"), isOn: $model.config.batteryOn)
+                Toggle("电量百分比", isOn: $model.config.batteryOn)
                 if model.config.batteryOn {
                     Stepper(value: $model.config.battery, in: 0...100) {
-                        LabeledContent(L("Shown value"), value: "\(model.config.battery)%")
+                        LabeledContent("显示值", value: "\(model.config.battery)%")
                     }
                 }
             }
 
             Section {
-                Toggle(L("Cellular bars"), isOn: $model.config.gsmOn)
+                Toggle("蜂窝信号格数", isOn: $model.config.gsmOn)
                 if model.config.gsmOn {
                     Stepper(value: $model.config.gsmBars, in: 0...4) {
-                        LabeledContent(L("Bars"), value: "\(model.config.gsmBars)")
+                        LabeledContent("格数", value: "\(model.config.gsmBars)")
                     }
                 }
-                Toggle(L("Second SIM bars"), isOn: $model.config.secondaryGsmOn)
+                Toggle("副卡信号格数", isOn: $model.config.secondaryGsmOn)
                 if model.config.secondaryGsmOn {
                     Stepper(value: $model.config.secondaryGsmBars, in: 0...4) {
-                        LabeledContent(L("Bars"), value: "\(model.config.secondaryGsmBars)")
+                        LabeledContent("格数", value: "\(model.config.secondaryGsmBars)")
                     }
                 }
-                Toggle(L("Wi-Fi bars"), isOn: $model.config.wifiOn)
+                Toggle("Wi-Fi 格数", isOn: $model.config.wifiOn)
                 if model.config.wifiOn {
                     Stepper(value: $model.config.wifiBars, in: 0...3) {
-                        LabeledContent(L("Bars"), value: "\(model.config.wifiBars)")
+                        LabeledContent("格数", value: "\(model.config.wifiBars)")
                     }
                 }
             }
 
             if model.usesArchive {
-                Section(L("Hide Icons")) {
-                    Toggle(L("Hide VPN"), isOn: $model.config.hideVPN)
-                    Toggle(L("Hide Location"), isOn: $model.config.hideLocation)
-                    Toggle(L("Hide Rotation Lock"), isOn: $model.config.hideRotationLock)
-                    Toggle(L("Hide Alarm"), isOn: $model.config.hideAlarm)
-                    Toggle(L("Hide Silent Bell"), isOn: $model.config.hideRingerSilence)
-                    Toggle(L("Hide Focus"), isOn: $model.config.hideQuietMode)
-                    Toggle(L("Hide Bluetooth"), isOn: $model.config.hideBluetooth)
+                Section("隐藏图标") {
+                    Toggle("隐藏 VPN 图标", isOn: $model.config.hideVPN)
+                    Toggle("隐藏定位箭头", isOn: $model.config.hideLocation)
+                    Toggle("隐藏方向锁定", isOn: $model.config.hideRotationLock)
+                    Toggle("隐藏闹钟图标", isOn: $model.config.hideAlarm)
+                    Toggle("隐藏静音铃铛", isOn: $model.config.hideRingerSilence)
+                    Toggle("隐藏专注模式", isOn: $model.config.hideQuietMode)
+                    Toggle("隐藏蓝牙图标", isOn: $model.config.hideBluetooth)
                 }
             }
 
@@ -101,16 +101,16 @@ struct StatusBarTool: View {
                 Button(role: .destructive) {
                     Task { await model.restoreOriginal() }
                 } label: {
-                    Label(L("Restore original status bar"), systemImage: "arrow.uturn.backward")
+                    Label("还原原始状态栏", systemImage: "arrow.uturn.backward")
                 }
                 .disabled(model.busy)
             }
         }
-        .navigationTitle(L("Status Bar"))
+        .navigationTitle("状态栏")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await model.apply() } }
+                Button("应用") { Task { await model.apply() } }
                     .fontWeight(.semibold)
                     .disabled(model.busy || !model.canApply)
             }
@@ -122,10 +122,10 @@ struct StatusBarTool: View {
             set: { if !$0 { model.alertMessage = nil } }
         )) {
             if model.offerRespring {
-                Button(L("Refresh SpringBoard")) { model.alertMessage = nil; model.offerRespring = false; app.respring() }
-                Button(L("Later"), role: .cancel) { model.alertMessage = nil; model.offerRespring = false }
+                Button("刷新 SpringBoard") { model.alertMessage = nil; model.offerRespring = false; app.respring() }
+                Button("稍后", role: .cancel) { model.alertMessage = nil; model.offerRespring = false }
             } else {
-                Button(L("OK")) { model.alertMessage = nil }
+                Button("好") { model.alertMessage = nil }
             }
         } message: {
             Text(model.alertMessage ?? "")

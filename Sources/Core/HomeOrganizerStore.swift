@@ -349,7 +349,7 @@ final class HomeOrganizerStore {
         guard let raw = try Hotd0g.readOptional(iconStatePath),
               let obj = try? PropertyListSerialization.propertyList(from: raw, options: [], format: nil),
               let dict = obj as? [String: Any] else {
-            throw HomeOrganizerError.io(L("Could not read IconState.plist."))
+            throw HomeOrganizerError.io("无法读取主屏幕布局文件。")
         }
         return (dict, raw)
     }
@@ -507,7 +507,7 @@ final class HomeOrganizerStore {
     func buildQuickPlan(_ action: OrganizerActionKind, descending: Bool, selectedPages: [Int]) throws -> OrganizerPlan {
         let sortedPages = selectedPages.sorted()
         guard !sortedPages.isEmpty else {
-            throw HomeOrganizerError.io(L("Select at least one page."))
+            throw HomeOrganizerError.io("请至少选择一页桌面。")
         }
         let includeFolders = (action == .dissolve)
         var apps = try collectApps(on: sortedPages, includeFolders: includeFolders)
@@ -520,9 +520,9 @@ final class HomeOrganizerStore {
         let summary: String
         switch action {
         case .sort:
-            summary = descending ? L("Sort apps (Z → A)") : L("Sort apps (A → Z)")
+            summary = descending ? "按名称倒序（Z → A）" : "按名称排序（A → Z）"
         case .dissolve:
-            summary = L("Dissolve all folders on selected pages")
+            summary = "解散选中页的所有文件夹"
         default:
             summary = ""
         }
@@ -553,13 +553,13 @@ final class HomeOrganizerStore {
     private func autoBackupLabel(for plan: OrganizerPlan) -> String {
         switch plan.action {
         case .group:
-            return L("Auto Backup · AI Grouping")
+            return "自动备份 · AI 分组前"
         case .sort:
-            return plan.descending ? L("Auto Backup · Sort Z → A") : L("Auto Backup · Sort A → Z")
+            return plan.descending ? "自动备份 · 倒序排列前" : "自动备份 · 名称排序前"
         case .dissolve:
-            return L("Auto Backup · Dissolve Folders")
+            return "自动备份 · 解散文件夹前"
         case .none:
-            return L("Auto Backup")
+            return "自动备份"
         }
     }
 
@@ -624,13 +624,13 @@ final class HomeOrganizerStore {
         guard plan.action != .none else { return }
         let (origDict, raw) = try readIconStateDict()
         guard var iconLists = origDict["iconLists"] as? [[Any]] else {
-            throw HomeOrganizerError.io(L("IconState.plist has no pages."))
+            throw HomeOrganizerError.io("主屏幕布局为空。")
         }
 
         let beforeMultiset = allAppMultiset(in: origDict)
         let selectedSet = Set(plan.selectedPages).filter { $0 >= 0 && $0 < iconLists.count }
         guard !selectedSet.isEmpty else {
-            throw HomeOrganizerError.io(L("Select at least one page."))
+            throw HomeOrganizerError.io("请至少选择一页桌面。")
         }
         let sortedSelected = selectedSet.sorted()
 
@@ -722,20 +722,20 @@ final class HomeOrganizerStore {
         // Strict conservation check: exact same multiset of bundle IDs across entire Home Screen!
         let afterMultiset = allAppMultiset(in: nextDict)
         guard beforeMultiset == afterMultiset else {
-            throw HomeOrganizerError.conservation(L("Safety check failed: app count mismatch. Aborted without writing."))
+            throw HomeOrganizerError.conservation("安全校验未通过：应用数量不一致，已中止写入。")
         }
 
         // Widgets must survive the repack intact (the app multiset check ignores them).
         let origIconLists = (origDict["iconLists"] as? [[Any]]) ?? []
         guard widgetCount(in: origIconLists) == widgetCount(in: iconLists) else {
-            throw HomeOrganizerError.conservation(L("Safety check failed: widget count mismatch. Aborted without writing."))
+            throw HomeOrganizerError.conservation("安全检查失败：小组件数量不一致，已中止，未写入。")
         }
 
         // Structural sanity: never hand SpringBoard a malformed layout (bad types, broken folders,
         // empty pages, or zero pages) — that's the only thing here that could risk a boot loop.
         if let problem = structureProblem(in: iconLists) {
             log("structure check failed: \(problem)")
-            throw HomeOrganizerError.conservation(L("Safety check failed: invalid layout structure. Aborted without writing."))
+            throw HomeOrganizerError.conservation("安全检查失败：布局结构无效，已中止，未写入。")
         }
         // nextDict is a copy of origDict with only `iconLists` replaced, so Dock/buttonBar and every
         // other key carry over verbatim — the write never touches anything but the icon layout.
@@ -756,7 +756,7 @@ final class HomeOrganizerStore {
     func restoreOriginal(log: (String) -> Void) throws {
         migrateLegacyIfNeeded()
         guard let raw = try Hotd0g.readOptional(originalBackupPath) else {
-            throw HomeOrganizerError.io(L("No original layout backup found."))
+            throw HomeOrganizerError.io("未找到初始桌面备份。")
         }
         try ensureAccess()
         try Hotd0g.writeCreating(iconStatePath, raw)
@@ -790,7 +790,7 @@ final class HomeOrganizerStore {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let snap = LayoutSnapshot(
             id: UUID(),
-            name: trimmed.isEmpty ? L("Snapshot") : trimmed,
+            name: trimmed.isEmpty ? "桌面快照" : trimmed,
             createdAt: Date(),
             pageCount: pages,
             appCount: appCount,
@@ -812,7 +812,7 @@ final class HomeOrganizerStore {
         migrateLegacyIfNeeded()
         let filePath = "\(snapshotsDirPath)/\(snap.id.uuidString).plist"
         guard let raw = try Hotd0g.readOptional(filePath) else {
-            throw HomeOrganizerError.io(L("Snapshot file not found."))
+            throw HomeOrganizerError.io("未找到该快照文件。")
         }
         let (_, currentRaw) = try readIconStateDict()
         try backupOriginalIfNeeded(rawIconState: currentRaw, log: log)
@@ -840,14 +840,14 @@ final class HomeOrganizerStore {
         var base = config.baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
         let key = config.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !base.isEmpty, !key.isEmpty else {
-            throw HomeOrganizerError.api(L("Enter Base URL and API Key first."))
+            throw HomeOrganizerError.api("请先填写 Base URL 和 API Key。")
         }
         while base.hasSuffix("/") { base.removeLast() }
         if base.hasSuffix("/chat/completions") {
             base = String(base.dropLast("/chat/completions".count))
         }
         guard let url = URL(string: "\(base)/models") else {
-            throw HomeOrganizerError.api(L("Invalid API URL."))
+            throw HomeOrganizerError.api("API 地址格式无效。")
         }
         var req = URLRequest(url: url)
         req.httpMethod = "GET"
@@ -861,11 +861,11 @@ final class HomeOrganizerStore {
         }
         guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let arr = obj["data"] as? [[String: Any]] else {
-            throw HomeOrganizerError.api(L("Could not parse model list."))
+            throw HomeOrganizerError.api("无法解析服务端返回的模型列表。")
         }
         let ids = arr.compactMap { $0["id"] as? String }.filter { !$0.isEmpty }.sorted()
         guard !ids.isEmpty else {
-            throw HomeOrganizerError.api(L("No models returned by server."))
+            throw HomeOrganizerError.api("服务端未返回可用模型。")
         }
         return ids
     }
@@ -914,14 +914,14 @@ final class HomeOrganizerStore {
         onStreamUpdate: @escaping @Sendable (_ reasoning: String, _ content: String) -> Void
     ) async throws -> (reply: String, reasoning: String?, plan: OrganizerPlan?, options: [String]) {
         guard config.isConfigured else {
-            throw HomeOrganizerError.api(L("Configure API Base URL, API Key and Model first."))
+            throw HomeOrganizerError.api("请先点击右上角配置 API 地址、密钥和模型。")
         }
 
         var base = config.baseURL.trimmingCharacters(in: .whitespacesAndNewlines)
         while base.hasSuffix("/") { base.removeLast() }
         let endpoint = base.hasSuffix("/chat/completions") ? base : "\(base)/chat/completions"
         guard let url = URL(string: endpoint) else {
-            throw HomeOrganizerError.api(L("Invalid API URL."))
+            throw HomeOrganizerError.api("API 地址格式无效。")
         }
 
         let style = config.stylePrompt.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1064,17 +1064,17 @@ final class HomeOrganizerStore {
               let end = raw.lastIndex(of: "}"),
               start <= end else {
             let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-            return (text.isEmpty ? L("Plan ready.") : text, nil, [])
+            return (text.isEmpty ? "整理方案已生成。" : text, nil, [])
         }
         let jsonStr = String(raw[start...end])
         guard let data = jsonStr.data(using: .utf8),
               let dict = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             // Looked like JSON but didn't parse → fall back to the raw prose rather than hard-failing.
             let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-            return (text.isEmpty ? L("Plan ready.") : text, nil, [])
+            return (text.isEmpty ? "整理方案已生成。" : text, nil, [])
         }
 
-        let reply = (dict["reply"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? L("Plan ready.")
+        let reply = (dict["reply"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "整理方案已生成。"
         let actionStr = (dict["action"] as? String)?.lowercased() ?? "none"
         let action = OrganizerActionKind(rawValue: actionStr) ?? .none
         let descending = (dict["descending"] as? Bool) ?? false
@@ -1100,7 +1100,7 @@ final class HomeOrganizerStore {
                 selectedPages: selectedPages,
                 folders: [],
                 remainingLoose: sortedApps,
-                summaryText: descending ? L("Sort apps (Z → A)") : L("Sort apps (A → Z)")
+                summaryText: descending ? "按名称倒序（Z → A）" : "按名称排序（A → Z）"
             )
             return (reply, plan, options)
         }
@@ -1113,7 +1113,7 @@ final class HomeOrganizerStore {
                 selectedPages: selectedPages,
                 folders: [],
                 remainingLoose: apps,
-                summaryText: L("Dissolve all folders on selected pages")
+                summaryText: "解散选中页的所有文件夹"
             )
             return (reply, plan, options)
         }
@@ -1160,7 +1160,7 @@ final class HomeOrganizerStore {
             selectedPages: selectedPages,
             folders: sortedFolders,
             remainingLoose: remaining,
-            summaryText: String(format: L("%d folders · %d apps grouped"), sortedFolders.count, usedIndices.count)
+            summaryText: String(format: "新建 %d 个文件夹 · 归类 %d 个应用", sortedFolders.count, usedIndices.count)
         )
         return (reply, plan, options)
     }
@@ -1209,7 +1209,7 @@ final class HomeOrganizerModel: ObservableObject {
     func load(force: Bool = false) async {
         guard force || !loaded else { return }
         busy = true
-        busyTitle = L("Scanning Home Screen…")
+        busyTitle = "正在读取桌面布局…"
         let result: Result<([HomePageSummary], [LayoutSnapshot]), Error> = await Task.detached(priority: .userInitiated) {
             do {
                 let p = try HomeOrganizerStore.shared.scanPages()
@@ -1234,7 +1234,7 @@ final class HomeOrganizerModel: ObservableObject {
             }
             loaded = true
         case .failure(let err):
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 
@@ -1266,7 +1266,7 @@ final class HomeOrganizerModel: ObservableObject {
     func prepareQuickActionPreview(_ action: OrganizerActionKind, descending: Bool = false) async {
         let sorted = selectedPages.sorted()
         guard !sorted.isEmpty else {
-            alertMessage = L("Select at least one page.")
+            alertMessage = "请至少选择一页桌面。"
             return
         }
         let result: Result<OrganizerPlan, Error> = await Task.detached(priority: .userInitiated) {
@@ -1285,14 +1285,14 @@ final class HomeOrganizerModel: ObservableObject {
         case .success(let plan):
             previewingPlan = plan
         case .failure(let err):
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 
     func applyPlan(_ plan: OrganizerPlan) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Updating Home Screen…")
+        busyTitle = "正在写入桌面布局…"
         let collector = LineCollector(tag: "organizer")
         let result: Result<([HomePageSummary], [LayoutSnapshot]), Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -1317,10 +1317,10 @@ final class HomeOrganizerModel: ObservableObject {
             }
             loaded = true
             suggestRespring = true
-            alertMessage = L("Home Screen layout updated. Refresh SpringBoard to apply.")
+            alertMessage = "桌面布局已更新，刷新 SpringBoard 生效。"
         case .failure(let err):
             suggestRespring = false
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 
@@ -1329,11 +1329,11 @@ final class HomeOrganizerModel: ObservableObject {
         guard !trimmed.isEmpty, !isGenerating else { return }
         let sorted = selectedPages.sorted()
         guard !sorted.isEmpty else {
-            alertMessage = L("Select at least one page.")
+            alertMessage = "请至少选择一页桌面。"
             return
         }
         guard apiConfig.isConfigured else {
-            alertMessage = L("Configure API Base URL, API Key and Model first.")
+            alertMessage = "请先点击右上角配置 API 地址、密钥和模型。"
             return
         }
 
@@ -1364,7 +1364,7 @@ final class HomeOrganizerModel: ObservableObject {
             do {
                 let apps = try HomeOrganizerStore.shared.collectApps(on: sorted, includeFolders: includeFolders)
                 guard !apps.isEmpty else {
-                    throw HomeOrganizerError.io(L("No apps found on the selected pages."))
+                    throw HomeOrganizerError.io("选中页上没有可整理的应用。")
                 }
                 let res = try await HomeOrganizerStore.shared.requestAIOrganize(
                     config: cfg,
@@ -1418,7 +1418,7 @@ final class HomeOrganizerModel: ObservableObject {
                 if !partialReasoning.isEmpty {
                     messages.append(OrganizerChatMessage(
                         isUser: false,
-                        text: L("Generation stopped."),
+                        text: "已停止生成。",
                         reasoning: partialReasoning,
                         plan: nil,
                         thinkingSeconds: secs
@@ -1459,7 +1459,7 @@ final class HomeOrganizerModel: ObservableObject {
     func saveSnapshot(name: String) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Saving snapshot…")
+        busyTitle = "正在保存布局快照…"
         let collector = LineCollector(tag: "organizer")
         let result: Result<[LayoutSnapshot], Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -1475,14 +1475,14 @@ final class HomeOrganizerModel: ObservableObject {
         case .success(let snaps):
             snapshots = snaps
         case .failure(let err):
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 
     func restoreSnapshot(_ snap: LayoutSnapshot) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Restoring snapshot…")
+        busyTitle = "正在恢复布局快照…"
         let collector = LineCollector(tag: "organizer")
         let result: Result<([HomePageSummary], [LayoutSnapshot]), Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -1505,10 +1505,10 @@ final class HomeOrganizerModel: ObservableObject {
             }
             loaded = true
             suggestRespring = true
-            alertMessage = L("Layout snapshot restored. Refresh SpringBoard to apply.")
+            alertMessage = "布局快照已恢复，刷新 SpringBoard 生效。"
         case .failure(let err):
             suggestRespring = false
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 
@@ -1520,7 +1520,7 @@ final class HomeOrganizerModel: ObservableObject {
     func restoreOriginal() async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Restoring…")
+        busyTitle = "正在还原…"
         let collector = LineCollector(tag: "organizer")
         let result: Result<([HomePageSummary], [LayoutSnapshot]), Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -1543,10 +1543,10 @@ final class HomeOrganizerModel: ObservableObject {
             }
             loaded = true
             suggestRespring = true
-            alertMessage = L("Original Home Screen layout restored. Refresh SpringBoard to apply.")
+            alertMessage = "已还原初始桌面布局，刷新 SpringBoard 生效。"
         case .failure(let err):
             suggestRespring = false
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 }

@@ -20,11 +20,11 @@ private nonisolated func fullFsyncSafe(_ fd: Int32) -> Bool {
 /// flushes physical NAND via `F_FULLFSYNC`, verifies full readback, and rolls back `og` on any failure.
 nonisolated func writeFileAtomically(_ data: Data, to url: URL, allowEmpty: Bool = false) -> (Bool, String) {
     if !allowEmpty && data.isEmpty {
-        return (false, GL("安全拦截：禁止向目标文件原位写入 0 字节空数据！"))
+        return (false, "安全拦截：禁止向目标文件原位写入 0 字节空数据！")
     }
 
     guard let og = try? Data(contentsOf: url) else {
-        return (false, GL("无法读取原文件备份数据，已中止原位写入！"))
+        return (false, "无法读取原文件备份数据，已中止原位写入！")
     }
 
     let fd = url.path.withCString {
@@ -67,7 +67,7 @@ nonisolated func writeFileAtomically(_ data: Data, to url: URL, allowEmpty: Bool
             _ = ftruncate(fd, off_t(og.count))
             _ = fullFsyncSafe(fd)
         }
-        return (false, GL("原位写入或物理落盘校验失败，已执行原位回滚：\(error.localizedDescription)"))
+        return (false, "原位写入或物理落盘校验失败，已执行原位回滚：\(error.localizedDescription)")
     }
     return (true, "succeeded")
 }
@@ -82,12 +82,12 @@ private nonisolated enum fileWriteErr: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .open(let e): return GL("打开文件描述符失败 (errno=\(e))")
-        case .truncate(let e): return GL("裁剪文件尾部失败 (errno=\(e))")
-        case .write(let e): return GL("写入文件块失败 (errno=\(e))")
-        case .sync(let e): return GL("物理闪存同步 F_FULLFSYNC 失败 (errno=\(e))")
-        case .rollback(let e): return GL("回滚文件失败 (errno=\(e))")
-        case .verificationFailed: return GL("写后描述符字节比对不一致")
+        case .open(let e): return "打开文件描述符失败 (errno=\(e))"
+        case .truncate(let e): return "裁剪文件尾部失败 (errno=\(e))"
+        case .write(let e): return "写入文件块失败 (errno=\(e))"
+        case .sync(let e): return "物理闪存同步 F_FULLFSYNC 失败 (errno=\(e))"
+        case .rollback(let e): return "回滚文件失败 (errno=\(e))"
+        case .verificationFailed: return "写后描述符字节比对不一致"
         }
     }
 }

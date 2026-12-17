@@ -20,10 +20,10 @@ enum CardStoreError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .lease(let s): return L("Could not obtain a lease: ") + s
-        case .list(let s): return L("Could not list cards: ") + s
-        case .io(let s): return L("Read/write failed: ") + s
-        case .noCards: return L("No .pkpass found in the Passes directory")
+        case .lease(let s): return "拿不到租约：" + s
+        case .list(let s): return "列不出卡片：" + s
+        case .io(let s): return "读写失败：" + s
+        case .noCards: return "Passes 目录里没有 .pkpass"
         }
     }
 }

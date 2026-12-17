@@ -32,16 +32,16 @@ struct CallToneTool: View {
             // Single control that reflects and flips the state.
             Section {
                 Toggle(isOn: silenceBinding) {
-                    Text(L("Silence recording tones"))
+                    Text("静音录音提示音")
                 }
                 .disabled(model.busy || model.locked == true || isSilenced == nil)
             } footer: {
-                Text(L("Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change."))
+                Text("把三段通话录音提示音替换为静音，首次修改前会备份原始文件。")
             }
 
             // Backup state, spelled out.
-            Section(L("Backup")) {
-                LabeledContent(L("Original tones backed up")) {
+            Section("备份") {
+                LabeledContent("已备份原始提示音") {
                     if model.hasBackup {
                         Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                     } else {
@@ -51,7 +51,7 @@ struct CallToneTool: View {
                 Button {
                     Task { await model.restore() }
                 } label: {
-                    Label(L("Restore original tones"), systemImage: "arrow.uturn.backward")
+                    Label("还原原始提示音", systemImage: "arrow.uturn.backward")
                 }
                 .disabled(model.busy || !model.hasBackup || model.locked != false)
             }
@@ -63,17 +63,17 @@ struct CallToneTool: View {
                     set: { value in Task { await model.setLocked(value) } }
                 )) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(L("Lock tone files"))
-                        Text(L("Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked."))
+                        Text("锁定提示音文件")
+                        Text("把文件标记为不可变，让系统保留当前提示音。锁定期间无法静音或还原。")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 .disabled(model.busy)
             } header: {
-                Text(L("Experimental"))
+                Text("实验性")
             }
         }
-        .navigationTitle(L("Call Recording Tones"))
+        .navigationTitle("通话录音提示音")
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.refresh() }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
@@ -83,7 +83,7 @@ struct CallToneTool: View {
             get: { model.alertMessage != nil },
             set: { if !$0 { model.alertMessage = nil } }
         )) {
-            Button(L("OK")) { model.alertMessage = nil }
+            Button("好") { model.alertMessage = nil }
         } message: {
             Text(model.alertMessage ?? "")
         }
@@ -118,17 +118,17 @@ struct CallToneTool: View {
 
     private var statusTitle: String {
         switch isSilenced {
-        case .some(true): return L("Tones silenced")
-        case .some(false): return L("Original tones")
-        case .none: return L("Checking…")
+        case .some(true): return "已静音"
+        case .some(false): return "原始提示音"
+        case .none: return "检查中…"
         }
     }
 
     private var statusDetail: String {
         switch isSilenced {
-        case .some(true): return L("Recording beeps are off")
-        case .some(false): return L("Default disclosure beeps play")
-        case .none: return L("Reading current state…")
+        case .some(true): return "录音提示音已关闭"
+        case .some(false): return "会播放默认的提示音"
+        case .none: return "正在读取当前状态…"
         }
     }
 }

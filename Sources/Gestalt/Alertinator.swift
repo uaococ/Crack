@@ -17,9 +17,9 @@ public class Alertinator {
     
     public func alert(title: String, body: String, showCancel: Bool = true) {
         Task { @MainActor in
-            let alert = UIAlertController(title: title.loc, message: body.loc, preferredStyle: .alert)
+            let alert = UIAlertController(title: title, message: body, preferredStyle: .alert)
             if showCancel {
-                alert.addAction(.init(title: GL("确定"), style: .cancel) { _ in
+                alert.addAction(.init(title: "确定", style: .cancel) { _ in
                     self.scheduleNextDrain()
                 })
             }
@@ -30,14 +30,14 @@ public class Alertinator {
     
     public func alert(title: String, body: String, showCancel: Bool = true, actionLabel: String = "确定", action: @escaping () -> Void) {
         Task { @MainActor in
-            let alert = UIAlertController(title: title.loc, message: body.loc, preferredStyle: .alert)
-            let confirmAction = UIAlertAction(title: actionLabel.loc, style: .default) { _ in
+            let alert = UIAlertController(title: title, message: body, preferredStyle: .alert)
+            let confirmAction = UIAlertAction(title: actionLabel, style: .default) { _ in
                 action()
                 self.scheduleNextDrain()
             }
             alert.addAction(confirmAction)
             if showCancel {
-                let cancelAction = UIAlertAction(title: GL("取消"), style: .cancel) { _ in
+                let cancelAction = UIAlertAction(title: "取消", style: .cancel) { _ in
                     self.scheduleNextDrain()
                 }
                 alert.addAction(cancelAction)

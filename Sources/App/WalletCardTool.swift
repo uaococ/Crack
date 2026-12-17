@@ -16,9 +16,9 @@ struct WalletCardTool: View {
             if let error = model.errorText {
                 Section {
                     Text(error).font(.callout).foregroundStyle(.secondary)
-                    Button(L("Retry")) { Task { await model.rescan() } }
+                    Button("重试") { Task { await model.rescan() } }
                 } header: {
-                    Label(L("Not connected"), systemImage: "exclamationmark.triangle")
+                    Label("未连接", systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.orange)
                 }
             }
@@ -33,7 +33,7 @@ struct WalletCardTool: View {
                         }
                     }
                 } header: {
-                    Text(L("Cards"))
+                    Text("卡片")
                 }
             } else if model.errorText == nil {
                 Section {
@@ -41,7 +41,7 @@ struct WalletCardTool: View {
                 }
             }
         }
-        .navigationTitle(L("Wallet Card Face"))
+        .navigationTitle("钱包卡面")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -57,7 +57,7 @@ struct WalletCardTool: View {
             get: { model.alertMessage != nil },
             set: { if !$0 { model.alertMessage = nil } }
         )) {
-            Button(L("OK")) { model.alertMessage = nil }
+            Button("好") { model.alertMessage = nil }
         } message: {
             Text(model.alertMessage ?? "")
         }
@@ -120,7 +120,7 @@ struct CardDetailView: View {
                     Button {
                         showPicker = true
                     } label: {
-                        Label(L("Change Card Face"), systemImage: "photo.on.rectangle")
+                        Label("更换卡面", systemImage: "photo.on.rectangle")
                     }
                     .disabled(model.busy)
 
@@ -128,31 +128,31 @@ struct CardDetailView: View {
                         Button(role: .destructive) {
                             pendingRestore = original
                         } label: {
-                            Label(L("Restore Original Card Face"), systemImage: "arrow.uturn.backward")
+                            Label("还原原始卡面", systemImage: "arrow.uturn.backward")
                         }
                         .disabled(model.busy)
                     }
                 }
 
-                Section(L("Card Info")) {
-                    LabeledContent(L("Name"), value: card.displayName)
+                Section("卡片信息") {
+                    LabeledContent("名称", value: card.displayName)
                     if !card.subtitle.isEmpty {
-                        LabeledContent(L("Subtitle"), value: card.subtitle)
+                        LabeledContent("副标题", value: card.subtitle)
                     }
                     if !card.passType.isEmpty {
-                        LabeledContent(L("Type"), value: card.passType)
+                        LabeledContent("类型", value: card.passType)
                     }
                     }
 
                 if card.organization.contains("Apple") {
                     Section {
-                        Label(L("Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show."), systemImage: "exclamationmark.circle")
+                        Label("Apple Card 和 Apple Cash 用 Metal 实时渲染，没有静态卡面，换了也不会显示。", systemImage: "exclamationmark.circle")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
             }
         }
-        .navigationTitle(card?.displayName ?? L("Card"))
+        .navigationTitle(card?.displayName ?? "卡片")
         .navigationBarTitleDisplayMode(.inline)
         .photosPicker(isPresented: $showPicker, selection: $pickerItem, matching: .images)
         .onChange(of: pickerItem) { item in
@@ -172,17 +172,17 @@ struct CardDetailView: View {
                 }
             }
         }
-        .alert(L("Restore this backup?"), isPresented: Binding(
+        .alert("恢复这份备份？", isPresented: Binding(
             get: { pendingRestore != nil },
             set: { if !$0 { pendingRestore = nil } }
         )) {
-            Button(L("Restore"), role: .destructive) {
+            Button("还原", role: .destructive) {
                 if let entry = pendingRestore {
                     pendingRestore = nil
                     Task { await model.restore(entry) }
                 }
             }
-            Button(L("Cancel"), role: .cancel) { pendingRestore = nil }
+            Button("取消", role: .cancel) { pendingRestore = nil }
         } message: {
             if let entry = pendingRestore {
                 Text(entry.cardName)
@@ -195,7 +195,7 @@ struct CardDetailView: View {
                 get: { model.alertMessage != nil },
                 set: { if !$0 { model.alertMessage = nil } }
             )) {
-                Button(L("OK")) { model.alertMessage = nil }
+                Button("好") { model.alertMessage = nil }
             } message: {
                 Text(model.alertMessage ?? "")
             }
@@ -337,12 +337,12 @@ struct SkinPreviewSheet: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                 } footer: {
-                    Text(L("Drag to reposition and pinch to zoom."))
+                    Text("拖动图片调整位置，双指缩放调整范围。")
                 }
 
                 Section {
                     HStack {
-                        Text(L("Zoom"))
+                        Text("缩放")
                         Slider(value: Binding(
                             get: { zoom },
                             set: { next in
@@ -359,7 +359,7 @@ struct SkinPreviewSheet: View {
                     }
 
                     if zoom > 1.001 || offset != .zero {
-                        Button(L("Reset Crop")) {
+                        Button("重置裁剪") {
                             withAnimation(.easeOut(duration: 0.2)) {
                                 zoom = 1.0
                                 lastZoom = 1.0
@@ -369,25 +369,25 @@ struct SkinPreviewSheet: View {
                         }
                     }
 
-                    LabeledContent(L("Card"), value: card.displayName)
-                    LabeledContent(L("Output"), value: "1536×969 · PNG / PDF")
+                    LabeledContent("卡片", value: card.displayName)
+                    LabeledContent("输出", value: "1536×969 · PNG / PDF")
                 }
 
                 if card.organization.contains("Apple") {
                     Section {
-                        Label(L("Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show."), systemImage: "exclamationmark.circle")
+                        Label("Apple Card 和 Apple Cash 用 Metal 实时渲染，没有静态卡面，换了也不会显示。", systemImage: "exclamationmark.circle")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                 }
             }
-            .navigationTitle(L("Crop & Preview"))
+            .navigationTitle("裁剪与预览")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(L("Cancel")) { dismiss() }
+                    Button("取消") { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L("Write")) {
+                    Button("写入") {
                         guard let img = normalized, !rendering else { return }
                         rendering = true
                         let z = zoom, off = offset, vp = viewportSize

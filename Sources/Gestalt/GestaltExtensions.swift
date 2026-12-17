@@ -36,7 +36,7 @@ extension Array: @retroactive RawRepresentable where Element: Codable {
 extension String: @retroactive Error {}
 extension String: @retroactive LocalizedError {
     nonisolated public var errorDescription: String? {
-        self.loc
+        self
     }
 }
 

@@ -19,7 +19,7 @@ struct RootView: View {
                 .tabItem { Label("hotd0g", systemImage: "square.grid.2x2") }
                 .tag(1)
             NavigationStack { AboutView() }
-                .tabItem { Label(L("About"), systemImage: "info.circle") }
+                .tabItem { Label("关于", systemImage: "info.circle") }
                 .tag(2)
         }
         .tint(.blue)

@@ -17,8 +17,8 @@ enum StatusBarStoreError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .lease(let s): return L("Could not obtain access: ") + s
-        case .io(let s): return L("Read/write failed: ") + s
+        case .lease(let s): return "拿不到访问权限：" + s
+        case .io(let s): return "读写失败：" + s
         }
     }
 }
@@ -253,16 +253,16 @@ final class StatusBarStore {
 
         if usesArchive {
             guard config.hasAnyArchiveOverride else {
-                throw StatusBarStoreError.io(L("Enable at least one status bar override before applying."))
+                throw StatusBarStoreError.io("请先开启至少一项状态栏覆盖再点应用。")
             }
             guard let data = StatusBarArchive.data(from: config) else {
-                throw StatusBarStoreError.io(L("could not build StatusBarOverrides.archive"))
+                throw StatusBarStoreError.io("生成 StatusBarOverrides.archive 失败")
             }
             try Hotd0g.writeCreating(archiveFile, data)
             if let readback = try Hotd0g.readOptional(archiveFile), readback == data {
                 log("wrote + verified StatusBarOverrides.archive (\(data.count)B)")
             } else {
-                throw StatusBarStoreError.io(L("verification failed: StatusBarOverrides.archive"))
+                throw StatusBarStoreError.io("回读校验失败：StatusBarOverrides.archive")
             }
             return
         }
@@ -273,7 +273,7 @@ final class StatusBarStore {
         if let readback = try Hotd0g.readOptional(file), readback == data {
             log("wrote + verified statusBarOverrides (\(data.count)B)")
         } else {
-            throw StatusBarStoreError.io(L("verification failed: statusBarOverrides"))
+            throw StatusBarStoreError.io("校验失败：statusBarOverrides")
         }
     }
 
@@ -289,7 +289,7 @@ final class StatusBarStore {
         let activePath = usesArchive ? archiveFile : file
         if try Hotd0g.readOptional(activePath) != nil {
             let name = usesArchive ? "StatusBarOverrides.archive" : "statusBarOverrides"
-            throw StatusBarStoreError.io(L("verification failed: ") + name)
+            throw StatusBarStoreError.io("校验失败：" + name)
         }
         try? Hotd0g.remove(inPlaceBackupPath)
         try? Hotd0g.remove(inPlaceArchiveBackupPath)
@@ -299,7 +299,7 @@ final class StatusBarStore {
     func restoreIconArchive(log: (String) -> Void) throws {
         try Hotd0g.remove(archiveFile)
         guard try Hotd0g.readOptional(archiveFile) == nil else {
-            throw StatusBarStoreError.io(L("verification failed: StatusBarOverrides.archive"))
+            throw StatusBarStoreError.io("回读校验失败：StatusBarOverrides.archive")
         }
         try? Hotd0g.remove(inPlaceArchiveBackupPath)
         log("removed and verified StatusBarOverrides.archive (reboot required)")
@@ -392,7 +392,7 @@ final class StatusBarModel: ObservableObject {
         let desired = config
         let restoringIcons = usesArchive && desired.restoresLastHiddenIcon(from: applied)
         busy = true
-        busyTitle = restoringIcons ? L("Restoring…") : L("Applying changes…")
+        busyTitle = restoringIcons ? "正在还原…" : "正在应用…"
         log = []
         let collector = LineCollector()
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
@@ -417,24 +417,24 @@ final class StatusBarModel: ObservableObject {
             saveConfig(desired)
             if restoringIcons {
                 offerRespring = false
-                alertMessage = L("Original status bar restored. Restart your device without refreshing SpringBoard.")
+                alertMessage = "已还原原始状态栏。请直接重启设备，不要刷新 SpringBoard。"
                 return
             }
             offerRespring = true
             if StatusBarStore.shared.usesArchive {
-                alertMessage = L("Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing.")
+                alertMessage = "状态栏覆盖已写入，刷新 SpringBoard 生效。以后还原时请立刻重启手机，不要刷新 SpringBoard。"
             } else {
-                alertMessage = L("Status bar overrides written. Refresh SpringBoard to apply.")
+                alertMessage = "状态栏覆盖已写入。刷新 SpringBoard 生效。"
             }
         case .failure(let error):
             offerRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
     }
 
     func restoreOriginal() async {
         guard !busy else { return }
-        busy = true; busyTitle = L("Restoring…"); log = []
+        busy = true; busyTitle = "正在还原…"; log = []
         let collector = LineCollector()
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
             do { try StatusBarStore.shared.restore(log: { collector.add($0) }); return .success(()) }
@@ -449,20 +449,20 @@ final class StatusBarModel: ObservableObject {
             try? Hotd0g.remove(inPlaceConfigPath)
             if StatusBarStore.shared.usesArchive {
                 offerRespring = false
-                alertMessage = L("Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd.")
+                alertMessage = "已删除状态栏覆盖归档。请立刻重启手机，切勿刷新 SpringBoard——刷新会让 SpringBoard 把 systemstatusd 内存里的旧覆盖重新写回磁盘。"
             } else {
                 offerRespring = true
-                alertMessage = L("Status bar restored. Refresh SpringBoard to apply.")
+                alertMessage = "已还原状态栏。刷新 SpringBoard 生效。"
             }
         case .failure(let error):
             offerRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
     }
 
     func runDiagnostics() async {
         guard !busy else { return }
-        busy = true; busyTitle = L("Running diagnostics…")
+        busy = true; busyTitle = "正在运行诊断…"
         diagnostics = await Task.detached { StatusBarStore.shared.diagnostics() }.value
         busy = false
     }

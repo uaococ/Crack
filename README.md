@@ -5,9 +5,9 @@
 <h1 align="center">Facet</h1>
 
 <p align="center">
-  <a href="https://github.com/huami1314/Facet/releases/latest"><img src="https://img.shields.io/badge/version-0.1.10-blue" alt="Version"></a>
-  <a href="#download"><img src="https://img.shields.io/badge/iOS-16.0%E2%80%9327.3%20RC-black?logo=apple" alt="Platform"></a>
-  <a href="https://github.com/huami1314/Facet"><img src="https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift" alt="SwiftUI"></a>
+  <a href="https://github.com/uaococ/Facet/releases/latest"><img src="https://img.shields.io/badge/version-0.2.5-20261217.11-blue" alt="Version"></a>
+  <a href="#download"><img src="https://img.shields.io/badge/iOS-26.0%E2%80%9327.3%20RC-black?logo=apple" alt="Platform"></a>
+  <a href="https://github.com/uaococ/Facet"><img src="https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift" alt="SwiftUI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue" alt="License"></a>
 </p>
 
@@ -15,7 +15,7 @@
   <a href="README.md">English</a> · <a href="README_ZH-CN.md">简体中文</a>
 </p>
 
-An iOS customization utility for Wallet card artwork, custom app icons, app badges, status bar overrides, camera switches, system tweaks, call recording tones, Shortcuts, and Control Center widgets. Supports **iOS 16.0–27.3 RC**. Developed by [huamidev](https://github.com/huami1314).
+An iOS customization utility for Wallet card artwork, custom app icons, app badges, status bar overrides, camera switches, system tweaks, call recording tones, Shortcuts, and Control Center widgets. Supports **iOS 26.0–27.3 RC**. Developed by [huamidev](https://github.com/huami1314).
 
 ## Features
 
@@ -34,7 +34,7 @@ An iOS customization utility for Wallet card artwork, custom app icons, app badg
 
 ## Compatibility
 
-- **iOS 16.0 – 27.3 RC** (requires `hotd0g`-compatible build).
+- **iOS 26.0 – 27.3 RC** (requires `hotd0g`-compatible build).
 - **Status Bar**: automatically uses the classic `statusBarOverrides` struct on **iOS 16–26** and `StatusBarOverrides.archive` on **iOS 27+**.
 - **Control Center Widgets**: requires **iOS 18.0+**.
 
@@ -49,7 +49,7 @@ An iOS customization utility for Wallet card artwork, custom app icons, app badg
 
 ## Download
 
-Download the IPA from [Releases](https://github.com/huami1314/Facet/releases/latest). No App Group or pairing file required.
+Download the IPA from [Releases](https://github.com/uaococ/Facet/releases/latest). No App Group or pairing file required.
 
 When self-signing, make sure the app's Bundle ID matches your provisioning profile's App ID (or use a wildcard profile), or install via SideStore, AltStore, or LiveContainer.
 

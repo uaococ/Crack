@@ -9,15 +9,13 @@ var weOnADebugBuild = false
 
 struct GestaltTab: View {
     @StateObject private var mgr = GestaltManager.shared
-    @StateObject private var langMgr = LocalizationManager.shared
     @State private var didBootstrap = false
 
     var body: some View {
         NavigationStack {
             GestaltView()
         }
-        .id(langMgr.refreshID)
-        .environment(\.locale, langMgr.effectiveLocale)
+        .environment(\.locale, Locale(identifier: "zh-Hans"))
         .environmentObject(mgr)
         .onAppear {
             guard !didBootstrap else { return }

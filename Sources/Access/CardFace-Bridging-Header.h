@@ -1,9 +1,6 @@
 #import "StatusBar.h"
 #import "Hotd0gShim.h"
-#import "../Gestalt/bad_query.h"
 #import "../Gestalt/worse_query.h"
-#import "../Gestalt/pathleak.h"
-#import "../Gestalt/CSStoreResolver.h"
 #import "../Gestalt/MGImageReader.h"
 #import <Foundation/Foundation.h>
 #import <CoreFoundation/CoreFoundation.h>

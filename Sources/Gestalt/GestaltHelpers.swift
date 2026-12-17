@@ -22,17 +22,17 @@ struct MGDiffItem: Identifiable {
 
 func mgValidatePlistData(_ data: Data) -> (Bool, String) {
     guard data.count > 256 else {
-        return (false, GL("待写入的 MobileGestalt 数据过小（\(data.count) 字节），已拦截写入。"))
+        return (false, "待写入的 MobileGestalt 数据过小（\(data.count) 字节），已拦截写入。")
     }
     guard let obj = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil),
           let dict = obj as? NSDictionary else {
-        return (false, GL("待写入的数据不是合法的 Plist 字典，已拦截写入。"))
+        return (false, "待写入的数据不是合法的 Plist 字典，已拦截写入。")
     }
     guard let cacheExtra = dict["CacheExtra"] as? NSDictionary, cacheExtra.count > 0 else {
-        return (false, GL("待写入的 Plist 缺少有效的 CacheExtra 字典，已拦截写入。"))
+        return (false, "待写入的 Plist 缺少有效的 CacheExtra 字典，已拦截写入。")
     }
     guard let cacheData = dict["CacheData"] as? Data, !cacheData.isEmpty else {
-        return (false, GL("待写入的 Plist 缺少有效的 CacheData 二进制段，已拦截写入。"))
+        return (false, "待写入的 Plist 缺少有效的 CacheData 二进制段，已拦截写入。")
     }
     return (true, "ok")
 }
@@ -77,7 +77,7 @@ func mgPlistValuesEqual(_ lhs: Any?, _ rhs: Any?) -> Bool {
 }
 
 func mgFormatValue(_ val: Any?) -> String {
-    guard let val else { return GL("（不存在 / 已移除）") }
+    guard let val else { return "（不存在 / 已移除）" }
     if let num = val as? NSNumber {
         if CFGetTypeID(num) == CFBooleanGetTypeID() {
             return num.boolValue ? "true" : "false"
@@ -88,70 +88,70 @@ func mgFormatValue(_ val: Any?) -> String {
         return num.stringValue
     }
     if let str = val as? String { return str.isEmpty ? "\"\"" : str }
-    if let data = val as? Data { return GL("<Data: \(data.count) 字节>") }
+    if let data = val as? Data { return "<Data: \(data.count) 字节>" }
     if let arr = val as? NSArray {
         let items = arr.map { mgFormatValue($0) }.joined(separator: ", ")
         return "[\(items)]"
     }
-    if let dict = val as? NSDictionary { return GL("<Dict: \(dict.count) 项>") }
+    if let dict = val as? NSDictionary { return "<Dict: \(dict.count) 项>" }
     return String(describing: val)
 }
 
 func mgKeyDisplayName(_ key: String) -> String {
     let names: [String: String] = [
-        MGKey.regionCode: GL("地区代码 (RegionCode)"),
-        MGKey.regionInfo: GL("销售地区 (RegionInfo)"),
-        MGKey.regionSysconfig: GL("销售地区 (RegionInfoFromSysconfig)"),
-        MGKey.regModelNumber: GL("监管型号 (RegulatoryModelNumber)"),
-        MGKey.appIntell: GL("Apple智能"),
-        MGKey.audioIntell: GL("iOS 27 音频智能 (Audio Intelligence)"),
-        MGKey.personalTranslator: GL("个人实时翻译 (Personal Translator)"),
-        MGKey.spatialAudioRec: GL("空间音频录制 (spatial-audio-recording)"),
-        MGCacheDataLayout.greenTeaKey: GL("国行设备标记 (green-tea)"),
-        MGCacheDataLayout.notGreenTeaKey: GL("非国行标记 (not-green-tea)"),
-        MGCacheDataLayout.wapiKey: GL("无线局域网显示标记 (wapi)"),
-        MGKey.liquidGlassLowPower: GL("液态玻璃低功耗渲染"),
-        MGKey.island: GL("灵动岛特性"),
-        MGKey.AOD: GL("全天候显示 (AOD)"),
-        MGKey.AOTime: GL("全天候显示时间"),
-        MGKey.AODVibrancy: GL("AOD 鲜艳度"),
-        MGKey.chargeLim: GL("80% 充电上限"),
-        MGKey.bootChime: GL("开关机提示音"),
-        MGKey.intInstall: GL("Apple 内部安装模式"),
-        MGKey.intBuild: GL("内部版本标识"),
-        MGKey.srd: GL("安全研究设备 (SRD)"),
-        MGKey.prodType: GL("机型标识符 (ProductType)"),
-        MGKey.modelNameOuter1: GL("设备产品名称"),
-        MGKey.modelNameOuter2: GL("设备市场名称"),
-        MGKey.crashDet: GL("车祸检测"),
-        MGKey.pwm: GL("PWM 调光开关"),
-        MGKey.appPencil: GL("Apple Pencil 支持"),
-        MGKey.camButton: GL("相机控制按键"),
-        MGKey.grapPefr: GL("图形性能等级"),
-        MGKey.actButton: GL("操作按钮"),
-        MGKey.tapToWake: GL("轻点唤醒"),
-        MGKey.stageMgr: GL("台前调度"),
-        MGKey.shutterRelaxation: GL("[测试] 地区相机快门音豁免"),
-        MGKey.concurrentHPLPMics: GL("[测试] 高低功耗双麦并发拾音"),
-        MGKey.photosLocalLight: GL("[测试] 相册局部光效重绘"),
-        MGKey.spatialOverCapture: GL("[测试] 超取景框空间捕获"),
-        MGKey.stereoAudioRec: GL("[测试] 立体声视频拾音"),
-        MGKey.legacyBatteryInfo: GL("[测试] 旧机型电池循环与日期显示"),
-        MGKey.highLuminanceAOD: GL("[测试] 户外高亮全天候显示"),
-        MGKey.carPlay2: GL("[测试] CarPlay Ultra 新一代车载"),
-        MGKey.touchDelivery120Hz: GL("[测试] 120Hz 触控采样投递"),
-        MGKey.hearingAidEQ: GL("[测试] 临床助听器音频均衡"),
-        MGKey.breathingDisturbances: GL("[测试] 睡眠呼吸暂停风险检测"),
-        MGKey.usBloodOxygen: GL("[测试] 美版血氧软件限制开关"),
-        MGKey.workoutUltra: GL("[测试] 户外极限运动模式"),
-        MGKey.siriHub: GL("[测试] 端侧 Siri Hub 意图路由"),
-        "uKc7FPnEO++lVhHWHFlGbQ": GL("iPad 设备模式"),
-        "mG0AnH/Vy1veoqoLRAIgTA": GL("多任务浮动应用"),
-        "UCG5MkVahJxG1YULbbd5Bg": GL("多任务侧拉覆盖"),
-        "ZYqko/XM5zD3XBfN5RmaXA": GL("多任务固定分屏"),
-        "nVh/gwNpy7Jv1NOk00CMrw": GL("多任务画中画"),
-        "ArtworkDeviceSubType": GL("屏幕子类型 (Subtype)"),
-        "ArtworkDeviceProductDescription": GL("自定义机型名称")
+        MGKey.regionCode: "地区代码 (RegionCode)",
+        MGKey.regionInfo: "销售地区 (RegionInfo)",
+        MGKey.regionSysconfig: "销售地区 (RegionInfoFromSysconfig)",
+        MGKey.regModelNumber: "监管型号 (RegulatoryModelNumber)",
+        MGKey.appIntell: "Apple智能",
+        MGKey.audioIntell: "iOS 27 音频智能 (Audio Intelligence)",
+        MGKey.personalTranslator: "个人实时翻译 (Personal Translator)",
+        MGKey.spatialAudioRec: "空间音频录制 (spatial-audio-recording)",
+        MGCacheDataLayout.greenTeaKey: "国行设备标记 (green-tea)",
+        MGCacheDataLayout.notGreenTeaKey: "非国行标记 (not-green-tea)",
+        MGCacheDataLayout.wapiKey: "无线局域网显示标记 (wapi)",
+        MGKey.liquidGlassLowPower: "液态玻璃低功耗渲染",
+        MGKey.island: "灵动岛特性",
+        MGKey.AOD: "全天候显示 (AOD)",
+        MGKey.AOTime: "全天候显示时间",
+        MGKey.AODVibrancy: "AOD 鲜艳度",
+        MGKey.chargeLim: "80% 充电上限",
+        MGKey.bootChime: "开关机提示音",
+        MGKey.intInstall: "Apple 内部安装模式",
+        MGKey.intBuild: "内部版本标识",
+        MGKey.srd: "安全研究设备 (SRD)",
+        MGKey.prodType: "机型标识符 (ProductType)",
+        MGKey.modelNameOuter1: "设备产品名称",
+        MGKey.modelNameOuter2: "设备市场名称",
+        MGKey.crashDet: "车祸检测",
+        MGKey.pwm: "PWM 调光开关",
+        MGKey.appPencil: "Apple Pencil 支持",
+        MGKey.camButton: "相机控制按键",
+        MGKey.grapPefr: "图形性能等级",
+        MGKey.actButton: "操作按钮",
+        MGKey.tapToWake: "轻点唤醒",
+        MGKey.stageMgr: "台前调度",
+        MGKey.shutterRelaxation: "[测试] 地区相机快门音豁免",
+        MGKey.concurrentHPLPMics: "[测试] 高低功耗双麦并发拾音",
+        MGKey.photosLocalLight: "[测试] 相册局部光效重绘",
+        MGKey.spatialOverCapture: "[测试] 超取景框空间捕获",
+        MGKey.stereoAudioRec: "[测试] 立体声视频拾音",
+        MGKey.legacyBatteryInfo: "[测试] 旧机型电池循环与日期显示",
+        MGKey.highLuminanceAOD: "[测试] 户外高亮全天候显示",
+        MGKey.carPlay2: "[测试] CarPlay Ultra 新一代车载",
+        MGKey.touchDelivery120Hz: "[测试] 120Hz 触控采样投递",
+        MGKey.hearingAidEQ: "[测试] 临床助听器音频均衡",
+        MGKey.breathingDisturbances: "[测试] 睡眠呼吸暂停风险检测",
+        MGKey.usBloodOxygen: "[测试] 美版血氧软件限制开关",
+        MGKey.workoutUltra: "[测试] 户外极限运动模式",
+        MGKey.siriHub: "[测试] 端侧 Siri Hub 意图路由",
+        "uKc7FPnEO++lVhHWHFlGbQ": "iPad 设备模式",
+        "mG0AnH/Vy1veoqoLRAIgTA": "多任务浮动应用",
+        "UCG5MkVahJxG1YULbbd5Bg": "多任务侧拉覆盖",
+        "ZYqko/XM5zD3XBfN5RmaXA": "多任务固定分屏",
+        "nVh/gwNpy7Jv1NOk00CMrw": "多任务画中画",
+        "ArtworkDeviceSubType": "屏幕子类型 (Subtype)",
+        "ArtworkDeviceProductDescription": "自定义机型名称"
     ]
     return names[key] ?? key
 }
@@ -176,7 +176,7 @@ func mgComputeDiff(from beforeDict: NSDictionary, to afterDict: NSDictionary) ->
         } else {
             items.append(MGDiffItem(
                 id: "root.CacheData",
-                label: GL("底层二进制缓存 (CacheData)"),
+                label: "底层二进制缓存 (CacheData)",
                 keyPath: "CacheData",
                 beforeText: mgFormatValue(beforeCacheData),
                 afterText: mgFormatValue(afterCacheData)
@@ -263,11 +263,11 @@ func mgWriteOriginalBackup(_ data: Data) throws {
 
 func mgVerifyBackupFileIntegrity(plistURL: URL, sha256URL: URL, requireDigestFile: Bool = false) -> (Bool, String) {
     guard let data = try? Data(contentsOf: plistURL), !data.isEmpty else {
-        return (false, GL("找不到或无法读取备份文件 \(plistURL.lastPathComponent)！"))
+        return (false, "找不到或无法读取备份文件 \(plistURL.lastPathComponent)！")
     }
     let check = mgValidatePlistData(data)
     guard check.0 else {
-        return (false, GL("备份文件结构已损坏：\(check.1)"))
+        return (false, "备份文件结构已损坏：\(check.1)")
     }
     if FileManager.default.fileExists(atPath: sha256URL.path),
        let savedHexData = try? Data(contentsOf: sha256URL),
@@ -277,10 +277,10 @@ func mgVerifyBackupFileIntegrity(plistURL: URL, sha256URL: URL, requireDigestFil
         if actualHex.caseInsensitiveCompare(savedHex) != .orderedSame {
             let expectedPrefix = String(savedHex.prefix(12))
             let actualPrefix = String(actualHex.prefix(12))
-            return (false, GL("备份文件 SHA-256 完整性摘要校验未通过（预期 \(expectedPrefix)...，实际 \(actualPrefix)...），可能已被篡改或损坏！"))
+            return (false, "备份文件 SHA-256 完整性摘要校验未通过（预期 \(expectedPrefix)...，实际 \(actualPrefix)...），可能已被篡改或损坏！")
         }
     } else if requireDigestFile {
-        return (false, GL("缺少对应的 SHA-256 完整性校验文件！"))
+        return (false, "缺少对应的 SHA-256 完整性校验文件！")
     }
     return (true, "ok")
 }
@@ -300,34 +300,34 @@ func mgDetectSuspectedThirdPartyModification(in dict: NSDictionary) -> String? {
        !plistProd.isEmpty,
        !kernelMachine.isEmpty,
        plistProd != kernelMachine {
-        return GL("检测到机型标识符 (\(plistProd)) 与内核真实硬件型号 (\(kernelMachine)) 不符（可能曾开启机型伪装）")
+        return "检测到机型标识符 (\(plistProd)) 与内核真实硬件型号 (\(kernelMachine)) 不符（可能曾开启机型伪装）"
     }
     if (extra[MGKey.intInstall] as? NSNumber)?.intValue == 1 || (extra[MGKey.intBuild] as? NSNumber)?.intValue == 1 {
-        return GL("检测到内部安装模式 (InternalInstall / InternalBuild) 处于开启状态（说明安装本应用前设备曾被其他工具修改，与 Apple 智能互斥；现在你可直接关闭对应开关清除该残留）")
+        return "检测到内部安装模式 (InternalInstall / InternalBuild) 处于开启状态（说明安装本应用前设备曾被其他工具修改，与 Apple 智能互斥；本应用没有对应开关，无法在此清除该残留）"
     }
     let regCode = extra[MGKey.regionCode] as? String ?? ""
     if regCode == "LL" {
         var reasons: [String] = []
         if case .success((let layout, let data)) = MGCacheDataCoordinator.shared.resolveValidated(for: dict) {
             if let wOff = layout.wapiOffset, data[wOff] == 1 {
-                reasons.append(GL("WAPI 标记仍开启"))
+                reasons.append("WAPI 标记仍开启")
             }
             if data[layout.greenTeaOffset] == 1 {
-                reasons.append(GL("国行设备标记 green-tea 仍开启"))
+                reasons.append("国行设备标记 green-tea 仍开启")
             }
             if data[layout.notGreenTeaOffset] == 0 {
-                reasons.append(GL("非国行标记 not-green-tea 未开启"))
+                reasons.append("非国行标记 not-green-tea 未开启")
             }
         }
         let regModel = extra[MGKey.regModelNumber] as? String ?? ""
         if !regModel.isEmpty,
            let chinaModel = chinaRegulatoryModelNumber(productType: kernelMachine),
            regModel == chinaModel {
-            reasons.append(GL("监管型号仍为国行型号 \(regModel)"))
+            reasons.append("监管型号仍为国行型号 \(regModel)")
         }
         if !reasons.isEmpty {
-            return GL("检测到销售地区已处于美版 (LL)，但") + reasons.joined(separator: GL("、")) +
-                GL("（说明安装本应用前设备已改过地区）")
+            return "检测到销售地区已处于美版 (LL)，但" + reasons.joined(separator: "、") +
+                "（说明安装本应用前设备已改过地区）"
         }
     }
     return nil
@@ -372,22 +372,22 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
     if !fm.isWritableFile(atPath: cacheDir.path) {
         let res = wq.grantAccess(path: cacheDir.path)
         if !res.0 && !fm.isWritableFile(atPath: cacheDir.path) {
-            return .failed(reason: GL("获取 MobileGestalt 目录写入权限失败，请完全退出并重新打开本应用后再试。"))
+            return .failed(reason: "获取 MobileGestalt 目录写入权限失败，请完全退出并重新打开本应用后再试。")
         }
     }
 
     let integrityCheck = mgVerifyOriginalBackupIntegrity()
     guard integrityCheck.0 else {
         return .blocked(
-            title: GL("原始备份缺失或校验未通过！"),
+            title: "原始备份缺失或校验未通过！",
             reason: integrityCheck.1
         )
     }
 
     guard let mgDictToApply = NSMutableDictionary(contentsOf: MGURL.systemVaultGestaltURL) else {
         return .blocked(
-            title: GL("无法读取原始备份！"),
-            reason: GL("未找到有效的系统容器原始备份。")
+            title: "无法读取原始备份！",
+            reason: "未找到有效的系统容器原始备份。"
         )
     }
 
@@ -396,8 +396,8 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
         let liveBuild = liveDict["CacheVersion"] as? String ?? ""
         if !ogBuild.isEmpty && !liveBuild.isEmpty && ogBuild != liveBuild {
             return .blocked(
-                title: GL("已安全拦截跨 iOS 版本备份覆盖"),
-                reason: GL("检测到原始备份来自旧版系统 (\(ogBuild))，而当前系统已升级至 \(liveBuild)，二进制槽位布局已变化，直接覆盖存在风险，已阻止恢复。")
+                title: "已安全拦截跨 iOS 版本备份覆盖",
+                reason: "检测到原始备份来自旧版系统 (\(ogBuild))，而当前系统已升级至 \(liveBuild)，二进制槽位布局已变化，直接覆盖存在风险，已阻止恢复。"
             )
         }
 
@@ -405,8 +405,8 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
         let liveUUID = liveDict["CacheUUID"] as? String ?? ""
         if !ogUUID.isEmpty && !liveUUID.isEmpty && ogUUID.caseInsensitiveCompare(liveUUID) != .orderedSame {
             return .blocked(
-                title: GL("已安全拦截不匹配的 CacheUUID 还原"),
-                reason: GL("原始备份的 CacheUUID (\(ogUUID)) 与当前系统 (\(liveUUID)) 不一致，安全护栏已阻止直接覆盖。")
+                title: "已安全拦截不匹配的 CacheUUID 还原",
+                reason: "原始备份的 CacheUUID (\(ogUUID)) 与当前系统 (\(liveUUID)) 不一致，安全护栏已阻止直接覆盖。"
             )
         }
 
@@ -414,8 +414,8 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
         let liveCacheLen = (liveDict["CacheData"] as? Data)?.count ?? 0
         if ogCacheLen > 0 && liveCacheLen > 0 && ogCacheLen != liveCacheLen {
             return .blocked(
-                title: GL("已安全拦截长度不一致的二进制缓存还原"),
-                reason: GL("原始备份的 CacheData 长度 (\(ogCacheLen) 字节) 与当前系统 (\(liveCacheLen) 字节) 不一致，已阻止直接写入！")
+                title: "已安全拦截长度不一致的二进制缓存还原",
+                reason: "原始备份的 CacheData 长度 (\(ogCacheLen) 字节) 与当前系统 (\(liveCacheLen) 字节) 不一致，已阻止直接写入！"
             )
         }
 
@@ -424,8 +424,8 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
         let actualHW = machineName()
         if !ogProd.isEmpty && !actualHW.isEmpty && ogProd != actualHW {
             return .blocked(
-                title: GL("已拦截跨机型备份还原！"),
-                reason: GL("该备份来自其他机型 (\(ogProd))，与本机真实硬件 (\(actualHW)) 不符，直接写入会导致白苹果软砖，已阻止恢复！")
+                title: "已拦截跨机型备份还原！",
+                reason: "该备份来自其他机型 (\(ogProd))，与本机真实硬件 (\(actualHW)) 不符，直接写入会导致白苹果软砖，已阻止恢复！"
             )
         }
     }
@@ -453,25 +453,25 @@ func mgExecuteFactoryRestore() -> MGFactoryRestoreOutcome {
 
 func mgIsDangerousCacheExtraKey(_ key: String) -> String? {
     let blocked: [String: String] = [
-        "zHeENZu+wbg7PUprwNwBWg": GL("RegionInfo（iOS 27 非缓存键，注入将触发开机缓存重置）"),
-        "0L5PkT61qoH1b/B1USWqjQ": GL("RegionalBehaviorChinaBrick（非缓存硬件键，注入将触发开机重置）"),
-        "gD8SNRcHQeIxCAvsp+2vjA": GL("WSKU（无线电射频校准数据，篡改可致 Wi-Fi/蓝牙瘫痪）"),
-        "sFTm4FEVKVfdZ0ChdwQY1g": GL("WifiAntennaSKUVersion（天线校准参数，禁止篡改）"),
-        "91LyMcx4z1w3SGVeqteMnA": GL("BasebandRegionSKU（基带射频参数，篡改可致基带死锁）"),
-        "iyfxmLogGVIaH7aEgqwcIA": GL("green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）"),
-        "4snMZS8LJkSctKypt2m+xA": GL("not-green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）"),
-        "hiHut/WR+B9Lx/vd0WyeNg": GL("wapi（属于 CacheData 二进制槽位，禁止注入 CacheExtra）"),
-        "green-tea": GL("green-tea（明文冲突键，禁止注入 CacheExtra）"),
-        "not-green-tea": GL("not-green-tea（明文冲突键，禁止注入 CacheExtra）"),
-        "wapi": GL("wapi（明文冲突键，禁止注入 CacheExtra）"),
-        "aVL5GE3tx0LSCI/ErfrJGA": GL("混音 Audio Mix（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"),
-        "X6NGcYcvHmbqlR8hLXASJA": GL("空间音频录制（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"),
-        "/EVOCjM/Nmb2roP5ebtEFA": GL("FaceTime 空间音频（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"),
-        "gQDt76Te0SPw7N8oTLrBFw": GL("按下快门瞬间抓拍（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"),
-        "4fh9efw4o1yaFqkXNCXoeA": GL("高血压趋势评估（属于 CacheData 二进制槽位，请直接使用主界面对应开关）"),
-        "CacheData": GL("顶层系统保留字段"),
-        "CacheUUID": GL("顶层系统保留字段"),
-        "CacheVersion": GL("顶层系统保留字段")
+        "zHeENZu+wbg7PUprwNwBWg": "RegionInfo（iOS 27 非缓存键，注入将触发开机缓存重置）",
+        "0L5PkT61qoH1b/B1USWqjQ": "RegionalBehaviorChinaBrick（非缓存硬件键，注入将触发开机重置）",
+        "gD8SNRcHQeIxCAvsp+2vjA": "WSKU（无线电射频校准数据，篡改可致 Wi-Fi/蓝牙瘫痪）",
+        "sFTm4FEVKVfdZ0ChdwQY1g": "WifiAntennaSKUVersion（天线校准参数，禁止篡改）",
+        "91LyMcx4z1w3SGVeqteMnA": "BasebandRegionSKU（基带射频参数，篡改可致基带死锁）",
+        "iyfxmLogGVIaH7aEgqwcIA": "green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "4snMZS8LJkSctKypt2m+xA": "not-green-tea（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "hiHut/WR+B9Lx/vd0WyeNg": "wapi（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "green-tea": "green-tea（明文冲突键，禁止注入 CacheExtra）",
+        "not-green-tea": "not-green-tea（明文冲突键，禁止注入 CacheExtra）",
+        "wapi": "wapi（明文冲突键，禁止注入 CacheExtra）",
+        "aVL5GE3tx0LSCI/ErfrJGA": "混音 Audio Mix（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "X6NGcYcvHmbqlR8hLXASJA": "空间音频录制（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "/EVOCjM/Nmb2roP5ebtEFA": "FaceTime 空间音频（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "gQDt76Te0SPw7N8oTLrBFw": "按下快门瞬间抓拍（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "4fh9efw4o1yaFqkXNCXoeA": "高血压趋势评估（属于 CacheData 二进制槽位，禁止注入 CacheExtra）",
+        "CacheData": "顶层系统保留字段",
+        "CacheUUID": "顶层系统保留字段",
+        "CacheVersion": "顶层系统保留字段"
     ]
     return blocked[key]
 }
@@ -484,7 +484,7 @@ func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) ->
     }
 
     guard let originalBytes = try? Data(contentsOf: MGURL.fsGestaltURL), !originalBytes.isEmpty else {
-        let msg = GL("读取设备当前 MobileGestalt 原始文件失败（文件为空或无权限），已中止写入以保护系统！")
+        let msg = "读取设备当前 MobileGestalt 原始文件失败（文件为空或无权限），已中止写入以保护系统！"
         print("(mg) \(msg)")
         return (false, msg)
     }
@@ -513,7 +513,7 @@ func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) ->
     let res = writeFileAtomically(data, to: MGURL.fsGestaltURL)
     if !res.0 {
         print("(mg) write failed: \(res.1)")
-        return (false, GL("写入系统文件失败：\(res.1)"))
+        return (false, "写入系统文件失败：\(res.1)")
     }
 
     // Full readback & plist structural/type verification
@@ -525,7 +525,7 @@ func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) ->
               let expectedDict = try PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? NSDictionary,
               let actualDict = try PropertyListSerialization.propertyList(from: readbackBytes, options: [], format: nil) as? NSDictionary,
               mgPlistValuesEqual(expectedDict, actualDict) else {
-            throw NSError(domain: "Gestalt.MGVerify", code: -1, userInfo: [NSLocalizedDescriptionKey: GL("磁盘读回数据与预期键值/类型不一致")])
+            throw NSError(domain: "Gestalt.MGVerify", code: -1, userInfo: [NSLocalizedDescriptionKey: "磁盘读回数据与预期键值/类型不一致"])
         }
         print("(mg) readback verified (\(readbackBytes.count) bytes)")
         return (true, "succeeded")
@@ -534,9 +534,9 @@ func mgWriteDetailed(_ data: Data, allowVerifiedFactoryRestore: Bool = false) ->
         let rollbackOK = writeFileAtomically(originalBytes, to: MGURL.fsGestaltURL).0
         let verifiedRollback = ((try? Data(contentsOf: MGURL.fsGestaltURL)) == originalBytes)
         if rollbackOK && verifiedRollback {
-            return (false, GL("写后读回校验未通过（\(error.localizedDescription)），已自动原位安全回滚至修改前状态！"))
+            return (false, "写后读回校验未通过（\(error.localizedDescription)），已自动原位安全回滚至修改前状态！")
         } else {
-            return (false, GL("写后读回校验失败且自动回滚异常，请勿重启并前往高级设置检查缓存！"))
+            return (false, "写后读回校验失败且自动回滚异常，请勿重启并前往高级设置检查缓存！")
         }
     }
 }
@@ -714,13 +714,13 @@ enum MGTargetRegion: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .us: return GL("美国")
-        case .jp: return GL("日本")
-        case .tw: return GL("台湾")
-        case .hk: return GL("香港")
-        case .sg: return GL("新加坡")
-        case .uk: return GL("英国")
-        case .de: return GL("德国")
+        case .us: return "美国"
+        case .jp: return "日本"
+        case .tw: return "台湾"
+        case .hk: return "香港"
+        case .sg: return "新加坡"
+        case .uk: return "英国"
+        case .de: return "德国"
         }
     }
 

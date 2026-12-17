@@ -12,9 +12,9 @@ enum MGCustomValueType: String, Codable, CaseIterable {
     
     var label: String {
         switch self {
-        case .int: return GL("整数 (Int)")
-        case .string: return GL("字符串 (String)")
-        case .bool: return GL("布尔值 (Bool)")
+        case .int: return "整数 (Int)"
+        case .string: return "字符串 (String)"
+        case .bool: return "布尔值 (Bool)"
         }
     }
 }

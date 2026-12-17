@@ -22,7 +22,7 @@ struct SpringBoardTool: View {
                                 Text(L(tweak.detailKey))
                                     .font(.caption).foregroundStyle(.secondary)
                                 if tweak.internalOnly {
-                                    Text(L("iOS 27 gates this key to internal builds; customer builds may ignore it."))
+                                    Text("iOS 27 将该开关限制为内部版本，正式版系统可能会忽略。")
                                         .font(.caption2).foregroundStyle(.orange)
                                 }
                             }
@@ -36,7 +36,7 @@ struct SpringBoardTool: View {
                     Button(role: .destructive) {
                         Task { await model.restoreOriginal(domains: domains) }
                     } label: {
-                        Label(L("Restore original preferences"), systemImage: "arrow.uturn.backward")
+                        Label("还原原始偏好", systemImage: "arrow.uturn.backward")
                     }
                     .disabled(model.busy)
                 }
@@ -46,7 +46,7 @@ struct SpringBoardTool: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await model.apply(domains: domains) } }
+                Button("应用") { Task { await model.apply(domains: domains) } }
                     .fontWeight(.semibold)
                     .disabled(model.busy || !model.isDirty(for: domains))
             }
@@ -59,10 +59,10 @@ struct SpringBoardTool: View {
             set: { if !$0 { model.alertMessage = nil; model.suggestRespring = false } }
         )) {
             if model.suggestRespring {
-                Button(L("Refresh SpringBoard")) { model.alertMessage = nil; model.suggestRespring = false; app.respring() }
-                Button(L("Later"), role: .cancel) { model.alertMessage = nil; model.suggestRespring = false }
+                Button("刷新 SpringBoard") { model.alertMessage = nil; model.suggestRespring = false; app.respring() }
+                Button("稍后", role: .cancel) { model.alertMessage = nil; model.suggestRespring = false }
             } else {
-                Button(L("OK")) { model.alertMessage = nil }
+                Button("好") { model.alertMessage = nil }
             }
         } message: {
             Text(model.alertMessage ?? "")

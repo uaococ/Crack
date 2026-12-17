@@ -20,11 +20,11 @@ enum ToneStoreError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .lease(let s): return L("Could not obtain access: ") + s
-        case .io(let s): return L("Read/write failed: ") + s
-        case .missingBackup: return L("No original tone backup is available.")
-        case .missingAsset: return L("The bundled silent tones are missing.")
-        case .locked: return L("The tone files are locked. Unlock them first.")
+        case .lease(let s): return "拿不到访问权限：" + s
+        case .io(let s): return "读写失败：" + s
+        case .missingBackup: return "没有原始提示音的备份。"
+        case .missingAsset: return "随附的静音素材不见了。"
+        case .locked: return "提示音文件已锁定，请先解锁。"
         }
     }
 }
@@ -167,7 +167,7 @@ final class ToneStore {
         for spec in files {
             guard (try readToneFile(spec.systemPath)) != nil else {
                 if spec.optional { continue }
-                throw ToneStoreError.io(spec.name + " " + L("is missing"))
+                throw ToneStoreError.io(spec.name + " " + "不存在")
             }
             guard let silent = silentData(spec) else {
                 if spec.optional { continue }
@@ -175,13 +175,13 @@ final class ToneStore {
             }
             try Hotd0g.write(spec.systemPath, silent)
             if try readToneFile(spec.systemPath) != silent {
-                throw ToneStoreError.io(L("verification failed: ") + spec.name)
+                throw ToneStoreError.io("校验失败：" + spec.name)
             }
             silencedCount += 1
             log("silenced \(spec.name)")
         }
         if silencedCount == 0 {
-            throw ToneStoreError.io(L("No modifiable disclosure tone files were found."))
+            throw ToneStoreError.io("未找到可修改的通话提示音文件。")
         }
     }
 
@@ -208,13 +208,13 @@ final class ToneStore {
         for (spec, data) in originals {
             try Hotd0g.write(spec.systemPath, data)
             guard try Hotd0g.readOptional(spec.systemPath) == data else {
-                throw ToneStoreError.io(L("verification failed: ") + spec.name)
+                throw ToneStoreError.io("校验失败：" + spec.name)
             }
             log("restored \(spec.name)")
         }
         // Older versions may have saved only some originals. Keep those recoverable.
         if !missing.isEmpty {
-            throw ToneStoreError.io(missing.joined(separator: ", ") + " " + L("is missing"))
+            throw ToneStoreError.io(missing.joined(separator: ", ") + " " + "不存在")
         }
     }
 
@@ -273,26 +273,26 @@ final class ToneModel: ObservableObject {
         log = collector.snapshot
         switch result {
         case .success: alertMessage = success
-        case .failure(let error): alertMessage = L("Failed: ") + error.localizedDescription
+        case .failure(let error): alertMessage = "失败：" + error.localizedDescription
         }
         await refresh()
     }
 
     func silence() async {
-        await run(L("Silencing tones…"),
+        await run("正在静音…",
                   { log in try ToneStore.shared.silence(log: log) },
-                  success: L("The recording tones are now silent."))
+                  success: "录音提示音已静音。")
     }
 
     func restore() async {
-        await run(L("Restoring tones…"),
+        await run("正在还原提示音…",
                   { log in try ToneStore.shared.restore(log: log) },
-                  success: L("The original recording tones were restored."))
+                  success: "已还原原始录音提示音。")
     }
 
     func setLocked(_ value: Bool) async {
-        await run(value ? L("Locking files…") : L("Unlocking files…"),
+        await run(value ? "正在锁定…" : "正在解锁…",
                   { log in try ToneStore.shared.setLocked(value, log: log) },
-                  success: value ? L("Tone files locked.") : L("Tone files unlocked."))
+                  success: value ? "提示音文件已锁定。" : "提示音文件已解锁。")
     }
 }

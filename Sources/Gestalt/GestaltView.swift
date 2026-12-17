@@ -70,13 +70,9 @@ struct GestaltView: View {
                 if isWorseQueryPatchedOS() {
                     Section {
                         CompactAlert(
-                            title: LocalizationManager.isEnglish
-                                ? "worse_query Patched on This iOS Build"
-                                : "当前系统版本已封堵 worse_query 漏洞",
+                            title: "当前系统版本已封堵 worse_query 漏洞",
                             symbol: "exclamationmark.octagon.fill",
-                            text: LocalizationManager.isEnglish
-                                ? "Apple patched worse_query in iOS 27.3 beta 2+ (and 26.7.3+). System/MobileGestalt writes are unavailable on this OS build. Highest supported version is iOS 27.3 beta 1, and iOS 27.2.1 is recommended."
-                                : "Apple 已于 iOS 27.3 beta 2+（及 26.7.3+）封堵 worse_query 沙盒漏洞，当前系统无法写入 MobileGestalt 或跨容器修改文件。最高仅支持至 iOS 27.3 beta 1，强烈建议停留在 iOS 27.2.1。",
+                            text: "Apple 已于 iOS 27.3 beta 2+（及 26.7.3+）封堵 worse_query 沙盒漏洞，当前系统无法写入 MobileGestalt 或跨容器修改文件。最高仅支持至 iOS 27.3 beta 1，强烈建议停留在 iOS 27.2.1。",
                             color: .red
                         )
                         .listRowInsets(EdgeInsets())
@@ -87,13 +83,9 @@ struct GestaltView: View {
                 if isRunningInLiveContainer() {
                     Section {
                         CompactAlert(
-                            title: LocalizationManager.isEnglish
-                                ? "Running Inside LiveContainer"
-                                : "检测到当前运行在 LiveContainer 内",
+                            title: "检测到当前运行在 LiveContainer 内",
                             symbol: "shippingbox.circle.fill",
-                            text: LocalizationManager.isEnglish
-                                ? "Currently running inside LiveContainer: if container authorization fails, please check host App Group configuration in LiveContainer's app settings, or install as a standalone sideloaded app."
-                                : "当前运行在 LiveContainer 内，若遇到容器授权失败，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。",
+                            text: "当前运行在 LiveContainer 内，若遇到容器授权失败，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。",
                             color: .blue
                         )
                         .listRowInsets(EdgeInsets())
@@ -150,8 +142,8 @@ struct GestaltView: View {
                                 .presentationCompactAdaptation(.popover)
                         }
                     }
-                    PlainToggle(GL("更改地区代码"), isOn: store.mgRegionCodeBinding())
-                    PlainToggle(GL("更改销售地区"), isOn: store.mgSalesRegionAndRegModelBinding())
+                    PlainToggle("更改地区代码", isOn: store.mgRegionCodeBinding())
+                    PlainToggle("更改销售地区", isOn: store.mgSalesRegionAndRegModelBinding())
                     HStack {
                         Text("地区代码展示")
                             .font(.body)
@@ -175,16 +167,16 @@ struct GestaltView: View {
                     let greenTeaReady = store.canModifyGreenTeaCache()
                     let wapiReady = store.canModifyWapiCache()
 
-                    PlainToggle(GL("解除国行设备eSIM限制"), isOn: store.mgChinaRestrictionCacheBinding())
+                    PlainToggle("解除国行设备eSIM限制", isOn: store.mgChinaRestrictionCacheBinding())
                         .disabled(!greenTeaReady)
 
-                    PlainToggle(GL("无线局域网显示为Wi-Fi"), isOn: store.mgWapiWifiBinding())
+                    PlainToggle("无线局域网显示为Wi-Fi", isOn: store.mgWapiWifiBinding())
                         .disabled(!wapiReady)
                 }
 
                 Section {
                     Button("一键注销设备") {
-                        Alertinator.shared.alert(title: GL("确认一键注销设备？"), body: GL("确认后将注销当前设备！"), actionLabel: GL("确认注销"), action: { mgr.shouldRespring = true })
+                        Alertinator.shared.alert(title: "确认一键注销设备？", body: "确认后将注销当前设备！", actionLabel: "确认注销", action: { mgr.shouldRespring = true })
                     }
                     .foregroundStyle(.black)
                     HStack(spacing: 8) {
@@ -233,11 +225,11 @@ struct GestaltView: View {
                     if !hasWriteAccess {
                         if res.1 == -1 {
                             Alertinator.shared.alert(
-                                title: GL("缺少 App Group 签名权限（result: -1）"),
-                                body: GL("当前侧载签名工具剥离了 App Group 容器权限，导致只能读取而无法写入 MobileGestalt。\n\n请更换保留 App Groups 能力的工具重新签名安装（免费个人自签推荐 SideStore / AltStore / Impactor / iLoader；证书重签请确保描述文件勾选了 App Groups 权限，切勿使用默认剥离权限的 Sideloadly 免费签）。")
+                                title: "缺少 App Group 签名权限（result: -1）",
+                                body: "当前侧载签名工具剥离了 App Group 容器权限，导致只能读取而无法写入 MobileGestalt。\n\n请更换保留 App Groups 能力的工具重新签名安装（免费个人自签推荐 SideStore / AltStore / Impactor / iLoader；证书重签请确保描述文件勾选了 App Groups 权限，切勿使用默认剥离权限的 Sideloadly 免费签）。"
                             )
                         } else {
-                            Alertinator.shared.alert(title: GL("获取 MobileGestalt 写入权限失败！"), body: GL("错误码：\(res.1)（\(res.2)）。修改将无法保存生效，请尝试重启本应用后再试。"))
+                            Alertinator.shared.alert(title: "获取 MobileGestalt 写入权限失败！", body: "错误码：\(res.1)（\(res.2)）。修改将无法保存生效，请尝试重启本应用后再试。")
                         }
                     }
                 }
@@ -262,16 +254,16 @@ struct GestaltView: View {
             }
             guard let parsedBaseline = try PropertyListSerialization.propertyList(from: mgData, options: [], format: nil) as? NSDictionary,
                   let currentDict = try PropertyListSerialization.propertyList(from: mgData, options: [.mutableContainersAndLeaves], format: nil) as? NSMutableDictionary else {
-                throw GL("无法解析 MobileGestalt 字典数据")
+                throw "无法解析 MobileGestalt 字典数据"
             }
             let backupOutcome = try mgEnsureOriginalBackup(liveData: mgData)
             hasOriginalBackup = backupOutcome.hasBackup
             if let dirtyWarn = backupOutcome.dirtyWarning {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                     Alertinator.shared.alert(
-                        title: GL("首次备份异常状态提示"),
-                        body: GL("\(dirtyWarn)\n\n当前状态可能不是原厂状态。确认后才会把当前状态保存为原始备份。"),
-                        actionLabel: GL("确认保存"),
+                        title: "首次备份异常状态提示",
+                        body: "\(dirtyWarn)\n\n当前状态可能不是原厂状态。确认后才会把当前状态保存为原始备份。",
+                        actionLabel: "确认保存",
                         action: {
                             do {
                                 try mgWriteOriginalBackup(mgData)
@@ -287,7 +279,7 @@ struct GestaltView: View {
             let ogDict = NSDictionary(contentsOf: MGURL.systemVaultGestaltURL) ?? parsedBaseline
             guard let ogCacheExtra = ogDict["CacheExtra"] as? NSDictionary,
                   let ogArtwork = ogCacheExtra[MGKey.artwork] as? NSDictionary else {
-                throw GL("无法从 MobileGestalt 读取原始硬件配置")
+                throw "无法从 MobileGestalt 读取原始硬件配置"
             }
 
             mgOgSubtype = ogArtwork["ArtworkDeviceSubType"] as? Int ?? 0
@@ -298,10 +290,10 @@ struct GestaltView: View {
             switch MGCacheDataCoordinator.shared.resolveValidated(for: currentDict) {
             case .success((let layout, _)):
                 let wapiDesc = layout.wapiOffset.map { String(format: "0x%X", $0) } ?? "N/A"
-                print(String(format: "[*] (mg-cache) 本机动态解析成功：UUID=%@, 槽位=%d (%d字节), green-tea=0x%X, not-green-tea=0x%X, wapi=%@".loc,
+                print(String(format: "[*] (mg-cache) 本机动态解析成功：UUID=%@, 槽位=%d (%d字节), green-tea=0x%X, not-green-tea=0x%X, wapi=%@",
                              layout.uuid, layout.slotCount, layout.byteCount, layout.greenTeaOffset, layout.notGreenTeaOffset, wapiDesc))
             case .failure(let err):
-                print(GL("[!] (mg-cache) 本机动态解析未通过，已锁定二进制缓存修改：\(err.localizedDescription)"))
+                print("[!] (mg-cache) 本机动态解析未通过，已锁定二进制缓存修改：\(err.localizedDescription)")
             }
             
             if let cacheExtra = currentDict["CacheExtra"] as? NSDictionary,
@@ -317,7 +309,7 @@ struct GestaltView: View {
         } catch {
             print("(mg) failed to get mobilegestalt: \(error.localizedDescription)")
             Haptic.shared.play(.heavy)
-            Alertinator.shared.alert(title: GL("读取 MobileGestalt 失败！"), body: GL("当前无法正常加载配置文件，请检查日志。"), showCancel: false, actionLabel: GL("返回"), action: { dismiss() })
+            Alertinator.shared.alert(title: "读取 MobileGestalt 失败！", body: "当前无法正常加载配置文件，请检查日志。", showCancel: false, actionLabel: "返回", action: { dismiss() })
         }
         
         return [:]
@@ -327,10 +319,10 @@ struct GestaltView: View {
         let snapshotData = try PropertyListSerialization.data(fromPropertyList: store.mgCurrentDict, format: .binary, options: 0)
         guard let candidate = try PropertyListSerialization.propertyList(from: snapshotData, options: [.mutableContainersAndLeaves], format: nil) as? NSMutableDictionary,
               let cacheExtra = candidate["CacheExtra"] as? NSMutableDictionary else {
-            throw GL("无法构建待写入的 CacheExtra 字典！")
+            throw "无法构建待写入的 CacheExtra 字典！"
         }
         guard let artwork = cacheExtra[MGKey.artwork] as? NSMutableDictionary else {
-            throw GL("检测到 ArtworkTraits (\(MGKey.artwork)) 字段缺失或非有效字典结构，为防止丢失屏幕特征已拦截写入！")
+            throw "检测到 ArtworkTraits (\(MGKey.artwork)) 字段缺失或非有效字典结构，为防止丢失屏幕特征已拦截写入！"
         }
         
         let targetSubtype = mgOverrideGates ? mgSubtype : mgOgSubtype
@@ -340,7 +332,7 @@ struct GestaltView: View {
         let trimmedName = mgDeviceName.trimmingCharacters(in: .whitespacesAndNewlines)
         if mgEnableDeviceName {
             guard !trimmedName.isEmpty else {
-                throw GL("开启“自定义机型名称”时名称不能为空！")
+                throw "开启“自定义机型名称”时名称不能为空！"
             }
             artwork["ArtworkDeviceProductDescription"] = trimmedName
             cacheExtra[MGKey.modelNameOuter1] = trimmedName
@@ -365,7 +357,7 @@ struct GestaltView: View {
         for item in customKeys {
             if let blockedReason = mgIsDangerousCacheExtraKey(item.key) {
                 if item.isOn {
-                    throw GL("自定义键 \(item.key) 已被防白苹果护栏拦截：\(blockedReason)")
+                    throw "自定义键 \(item.key) 已被防白苹果护栏拦截：\(blockedReason)"
                 }
                 continue
             }
@@ -435,47 +427,47 @@ struct GestaltView: View {
             }
             let diffs = mgComputeDiff(from: mgBaselineDict, to: candidate)
             if diffs.isEmpty {
-                Alertinator.shared.alert(title: GL("没有待应用的更改"), body: GL("当前各项配置与系统缓存文件中的内容完全一致，无需重复写入。"), showCancel: true)
+                Alertinator.shared.alert(title: "没有待应用的更改", body: "当前各项配置与系统缓存文件中的内容完全一致，无需重复写入。", showCancel: true)
                 return
             }
-            var lines = [GL("本次更改内容：")]
+            var lines = ["本次更改内容："]
             for (index, item) in orderedDiffItems(diffs).enumerated() {
                 lines.append("\(index + 1). \(shortPreviewLabel(item.label))")
                 lines.append("    \(plainDiffValue(item.beforeText)) → \(plainDiffValue(item.afterText))")
             }
             lines.append("")
-            lines.append(GL("如果注销后没有生效，请手动重启！"))
+            lines.append("如果注销后没有生效，请手动重启！")
             Alertinator.shared.alert(
-                title: GL("确认注销设备后更改生效"),
+                title: "确认注销设备后更改生效",
                 body: lines.joined(separator: "\n"),
-                actionLabel: GL("确认注销"),
+                actionLabel: "确认注销",
                 action: { mgCommit(candidate) }
             )
         } catch {
-            Alertinator.shared.alert(title: GL("无法应用更改"), body: "\(error.localizedDescription)")
+            Alertinator.shared.alert(title: "无法应用更改", body: "\(error.localizedDescription)")
         }
     }
 
     private func promptGestaltFactoryRestore() {
         Alertinator.shared.alert(
-            title: GL("确认一键恢复原始配置？"),
+            title: "确认一键恢复原始配置？",
             body: "",
-            actionLabel: GL("确认恢复"),
+            actionLabel: "确认恢复",
             action: {
                 switch mgExecuteFactoryRestore() {
                 case .restoredSuccessfully(let details):
                     Haptic.shared.play(.soft)
                     GestaltStore.shared.needsGestaltReload = true
                     Alertinator.shared.alert(
-                        title: GL("已恢复并校验参数！"),
+                        title: "已恢复并校验参数！",
                         body: details,
-                        actionLabel: GL("立即注销"),
+                        actionLabel: "立即注销",
                         action: { mgr.shouldRespring = true }
                     )
                 case .blocked(let title, let reason):
                     Alertinator.shared.alert(title: title, body: reason)
                 case .failed(let reason):
-                    Alertinator.shared.alert(title: GL("还原 MobileGestalt 失败！"), body: reason)
+                    Alertinator.shared.alert(title: "还原 MobileGestalt 失败！", body: reason)
                 }
             }
         )
@@ -496,7 +488,7 @@ struct GestaltView: View {
             }
         } catch {
             print("(mg) failed to apply mobilegestalt: \(error.localizedDescription)")
-            Alertinator.shared.alert(title: GL("应用 MobileGestalt 失败！"), body: "\(error.localizedDescription)")
+            Alertinator.shared.alert(title: "应用 MobileGestalt 失败！", body: "\(error.localizedDescription)")
         }
     }
     

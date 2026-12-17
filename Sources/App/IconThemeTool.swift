@@ -20,13 +20,13 @@ struct IconThemeTool: View {
                 Button {
                     showEditor = true
                 } label: {
-                    Label(L("Add Custom Icon"), systemImage: "plus.app")
+                    Label("新增自定义图标", systemImage: "plus.app")
                 }
                 .disabled(model.busy)
             }
 
             if !model.records.isEmpty {
-                Section(L("Themed Icons")) {
+                Section("已自定义图标") {
                     ForEach(model.records) { rec in
                         HStack(spacing: 12) {
                             IconThumb(data: IconThemeStore.shared.thumbnailData(for: rec))
@@ -40,7 +40,7 @@ struct IconThemeTool: View {
                                     .lineLimit(1)
                             }
                             Spacer(minLength: 8)
-                            Button(L("Restore"), role: .destructive) {
+                            Button("还原", role: .destructive) {
                                 Task { await model.restore(rec) }
                             }
                             .buttonStyle(.bordered)
@@ -57,13 +57,13 @@ struct IconThemeTool: View {
                     Button(role: .destructive) {
                         confirmRestoreAll = true
                     } label: {
-                        Label(L("Restore All & Original Layout"), systemImage: "arrow.uturn.backward")
+                        Label("还原全部图标与原始布局", systemImage: "arrow.uturn.backward")
                     }
                     .disabled(model.busy)
                 }
             }
         }
-        .navigationTitle(L("Custom App Icons"))
+        .navigationTitle("自定义应用图标")
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.refreshApps() }
         .sheet(isPresented: $showEditor) {
@@ -78,29 +78,29 @@ struct IconThemeTool: View {
             set: { if !$0 { model.alertMessage = nil; model.offerRespring = false } }
         )) {
             if model.offerRespring {
-                Button(L("Refresh SpringBoard")) {
+                Button("刷新 SpringBoard") {
                     model.alertMessage = nil
                     model.offerRespring = false
                     app.respring()
                 }
-                Button(L("Later"), role: .cancel) {
+                Button("稍后", role: .cancel) {
                     model.alertMessage = nil
                     model.offerRespring = false
                 }
             } else {
-                Button(L("OK")) { model.alertMessage = nil }
+                Button("好") { model.alertMessage = nil }
             }
         } message: {
             Text(model.alertMessage ?? "")
         }
         .background(
-            Color.clear.alert(L("Restore all custom icons?"), isPresented: $confirmRestoreAll) {
-                Button(L("Restore"), role: .destructive) {
+            Color.clear.alert("还原全部自定义图标？", isPresented: $confirmRestoreAll) {
+                Button("还原", role: .destructive) {
                     Task { await model.restoreAll() }
                 }
-                Button(L("Cancel"), role: .cancel) {}
+                Button("取消", role: .cancel) {}
             } message: {
-                Text(L("This removes all Facet WebClips and restores your original Home Screen layout."))
+                Text("将移除所有 Facet 生成的 WebClip 并恢复原始桌面布局。")
             }
         )
     }
@@ -162,19 +162,19 @@ private struct IconThemeEditorSheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(L("Target App")) {
+                Section("目标应用") {
                     if !homeApps.isEmpty {
                         Button {
                             showAppPicker = true
                         } label: {
-                            Label(L("Choose from Home Screen"), systemImage: "square.grid.2x2")
+                            Label("从桌面应用中选择", systemImage: "square.grid.2x2")
                         }
                     }
-                    TextField(L("Bundle ID (e.g. com.tencent.xin)"), text: $bundleID)
+                    TextField("Bundle ID（如 com.tencent.xin）", text: $bundleID)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .font(.subheadline.monospaced())
-                    TextField(L("Display Name"), text: $title)
+                    TextField("图标显示名称", text: $title)
                 }
 
                 Section {
@@ -243,7 +243,7 @@ private struct IconThemeEditorSheet: View {
                         .padding(.vertical, 8)
 
                         HStack {
-                            Text(L("Zoom"))
+                            Text("缩放")
                             Slider(value: Binding(
                                 get: { zoom },
                                 set: { next in
@@ -260,7 +260,7 @@ private struct IconThemeEditorSheet: View {
                         }
 
                         if zoom > 1.001 || offset != .zero {
-                            Button(L("Reset Crop")) {
+                            Button("重置裁剪") {
                                 withAnimation(.easeOut(duration: 0.2)) {
                                     zoom = 1.0; lastZoom = 1.0
                                     offset = .zero; lastOffset = .zero
@@ -272,31 +272,31 @@ private struct IconThemeEditorSheet: View {
                     Button {
                         showPhotoPicker = true
                     } label: {
-                        Label(normalized == nil ? L("Choose Icon Image") : L("Change Icon Image"),
+                        Label(normalized == nil ? "选择图标图片" : "更换图标图片",
                               systemImage: "photo.on.rectangle")
                     }
                 } header: {
-                    Text(L("Icon Image"))
+                    Text("图标图片")
                 } footer: {
                     if normalized != nil {
-                        Text(L("Drag to reposition and pinch to zoom."))
+                        Text("拖动图片调整位置，双指缩放调整范围。")
                     }
                 }
 
                 Section {
-                    Toggle(L("Auto-hide original app & replace in place"), isOn: $hideOriginal)
+                    Toggle("自动隐藏原图标并原地替换", isOn: $hideOriginal)
                 } footer: {
-                    Text(L("Moves the original app icon into the App Library and places the custom icon in its exact Home Screen spot after a SpringBoard refresh."))
+                    Text("刷新 SpringBoard 后，原应用图标将自动移入 App 资源库，新图标直接出现在原位置。")
                 }
             }
-            .navigationTitle(L("New Custom Icon"))
+            .navigationTitle("新建自定义图标")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(L("Cancel")) { dismiss() }
+                    Button("取消") { dismiss() }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(L("Apply")) {
+                    Button("应用") {
                         guard let img = normalized, !rendering else { return }
                         rendering = true
                         let z = zoom, off = offset, vp = viewportSize
@@ -392,12 +392,12 @@ private struct HomeScreenAppPickerSheet: View {
                     }
                 }
             }
-            .searchable(text: $query, prompt: L("Search apps or Bundle ID"))
-            .navigationTitle(L("Home Screen Apps"))
+            .searchable(text: $query, prompt: "搜索应用名或 Bundle ID")
+            .navigationTitle("桌面应用")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(L("Cancel")) { dismiss() }
+                    Button("取消") { dismiss() }
                 }
             }
         }

@@ -46,7 +46,7 @@ final class BadgeStore {
             log("grant ok via /Library")
         }
         guard fm.fileExists(atPath: dbPath) else {
-            throw BadgeError.access(L("applicationState.db not found."))
+            throw BadgeError.access("未找到应用角标数据库。")
         }
     }
 
@@ -306,7 +306,7 @@ final class BadgeModel: ObservableObject {
     func load(force: Bool = false) async {
         guard force || !loaded else { return }
         busy = true
-        busyTitle = L("Loading app badges…")
+        busyTitle = "正在读取应用角标…"
         let collector = LineCollector(tag: "badges")
         let result: Result<[AppBadgeItem], Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -324,14 +324,14 @@ final class BadgeModel: ObservableObject {
             items = list
             loaded = true
         case .failure(let err):
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 
     func setBadge(_ value: String, for bundleID: String) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Updating badge…")
+        busyTitle = "正在修改角标…"
         let collector = LineCollector(tag: "badges")
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -351,17 +351,17 @@ final class BadgeModel: ObservableObject {
                 items[idx].badge = (trimmed == "0") ? "" : trimmed
             }
             suggestRespring = true
-            alertMessage = L("Badge updated. Refresh SpringBoard to apply (or force-restart if it doesn't update).")
+            alertMessage = "角标已修改，刷新 SpringBoard 生效（如未变化请强制重启）。"
         case .failure(let err):
             suggestRespring = false
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 
     func clearAll() async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Clearing all badges…")
+        busyTitle = "正在清除全部角标…"
         let collector = LineCollector(tag: "badges")
         let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -378,10 +378,10 @@ final class BadgeModel: ObservableObject {
         case .success:
             for i in items.indices { items[i].badge = "" }
             suggestRespring = true
-            alertMessage = L("All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear).")
+            alertMessage = "已清除全部角标，刷新 SpringBoard 生效（如未变化请强制重启）。"
         case .failure(let err):
             suggestRespring = false
-            alertMessage = L("Failed: ") + err.localizedDescription
+            alertMessage = "失败：" + err.localizedDescription
         }
     }
 }

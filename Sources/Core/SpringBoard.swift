@@ -347,7 +347,7 @@ final class SpringBoardModel: ObservableObject {
     func apply(domains: Set<PlistDomain> = Set(PlistDomain.allCases)) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Applying changes…")
+        busyTitle = "正在应用…"
         log = []
         let collector = LineCollector(tag: "springboard")
         let desired = state
@@ -397,20 +397,20 @@ final class SpringBoardModel: ObservableObject {
             }
             suggestRespring = !requiresReboot
             if requiresReboot {
-                alertMessage = L("Changes written directly to disk. Reboot your device immediately without respringing — cfprefsd ignores disk writes on respring and may overwrite them.")
+                alertMessage = "修改已写入。请立刻强制重启手机（音量+ → 音量- → 长按电源键），切勿普通关机或刷新 SpringBoard。"
             } else {
-                alertMessage = L("Changes written. Refresh SpringBoard to apply them.")
+                alertMessage = "修改已写入，刷新 SpringBoard 生效。"
             }
         case .failure(let error):
             suggestRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
     }
 
     func restoreOriginal(domains: Set<PlistDomain> = Set(PlistDomain.allCases)) async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Restoring…")
+        busyTitle = "正在还原…"
         log = []
         let collector = LineCollector(tag: "springboard")
         let store = PlistStore.shared
@@ -437,20 +437,20 @@ final class SpringBoardModel: ObservableObject {
             await load()
             suggestRespring = !requiresReboot
             if requiresReboot {
-                alertMessage = L("Original preferences restored on disk. Reboot your device immediately without respringing so cfprefsd loads the restored file.")
+                alertMessage = "原始偏好已恢复。请立刻强制重启手机（音量+ → 音量- → 长按电源键），切勿普通关机或刷新 SpringBoard。"
             } else {
-                alertMessage = L("Original preferences restored. Refresh SpringBoard to apply.")
+                alertMessage = "已还原原始偏好，刷新 SpringBoard 生效。"
             }
         case .failure(let error):
             suggestRespring = false
-            alertMessage = L("Failed: ") + error.localizedDescription
+            alertMessage = "失败：" + error.localizedDescription
         }
     }
 
     func runDiagnostics() async {
         guard !busy else { return }
         busy = true
-        busyTitle = L("Running diagnostics…")
+        busyTitle = "正在运行诊断…"
         let text = await Task.detached { PlistStore.shared.diagnostics() }.value
         diagnostics = text
         busy = false

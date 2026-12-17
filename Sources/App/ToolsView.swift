@@ -13,28 +13,28 @@ struct ToolsView: View {
     private var tools: [ToolEntry] {
         [
             ToolEntry(icon: "camera.aperture",
-                      title: L("Camera"),
+                      title: "相机",
                       destination: AnyView(SpringBoardTool(domains: [.camera], titleKey: "Camera"))),
             ToolEntry(icon: "cellularbars",
-                      title: L("Status Bar"),
+                      title: "状态栏",
                       destination: AnyView(StatusBarTool())),
             ToolEntry(icon: "slider.horizontal.3",
-                      title: L("System Tweaks"),
+                      title: "系统调整",
                       destination: AnyView(SpringBoardTool(domains: [.springboard, .globalPreferences, .coreAnimation, .pasteboard, .accessibility, .safari], titleKey: "System Tweaks"))),
             ToolEntry(icon: "creditcard",
-                      title: L("Wallet Card Face"),
+                      title: "钱包卡面",
                       destination: AnyView(WalletCardTool())),
             ToolEntry(icon: "sparkles",
-                      title: L("AI Home Organizer"),
+                      title: "AI 整理桌面",
                       destination: AnyView(HomeOrganizerTool())),
             ToolEntry(icon: "app.badge",
-                      title: L("App Badges"),
+                      title: "应用红点角标",
                       destination: AnyView(BadgeTool())),
             ToolEntry(icon: "square.grid.2x2",
-                      title: L("Custom App Icons"),
+                      title: "自定义应用图标",
                       destination: AnyView(IconThemeTool())),
             ToolEntry(icon: "waveform",
-                      title: L("Call Recording Tones"),
+                      title: "通话录音提示音",
                       destination: AnyView(CallToneTool())),
         ]
     }
@@ -42,7 +42,7 @@ struct ToolsView: View {
     private var utilityTools: [ToolEntry] {
         [
             ToolEntry(icon: "arrow.clockwise",
-                      title: L("Refresh SpringBoard"),
+                      title: "刷新 SpringBoard",
                       action: { model.respring() }),
         ]
     }
