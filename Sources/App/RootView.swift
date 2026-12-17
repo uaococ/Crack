@@ -23,6 +23,7 @@ struct RootView: View {
                 .tag(2)
         }
         .tint(.blue)
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .task { await model.bootstrap() }
         .overlay {
             if model.isRespringing {
