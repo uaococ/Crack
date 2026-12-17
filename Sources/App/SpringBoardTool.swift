@@ -9,17 +9,17 @@ struct SpringBoardTool: View {
     @EnvironmentObject private var model: SpringBoardModel
     @EnvironmentObject private var app: AppModel
     var domains: Set<PlistDomain> = [.springboard, .globalPreferences]
-    var titleKey: String = "System Tweaks"
+    var titleKey: String = "系统调整"
 
     var body: some View {
         List {
             ForEach(SBCatalog.availableGroups(for: domains), id: \.self) { group in
-                Section(L(group)) {
+                Section(group) {
                     ForEach(SBCatalog.tweaks(in: group, domains: domains)) { tweak in
                         Toggle(isOn: binding(for: tweak.key)) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(L(tweak.titleKey))
-                                Text(L(tweak.detailKey))
+                                Text(tweak.titleKey)
+                                Text(tweak.detailKey)
                                     .font(.caption).foregroundStyle(.secondary)
                                 if tweak.internalOnly {
                                     Text("iOS 27 将该开关限制为内部版本，正式版系统可能会忽略。")
@@ -42,7 +42,7 @@ struct SpringBoardTool: View {
                 }
             }
         }
-        .navigationTitle(L(titleKey))
+        .navigationTitle(titleKey)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
