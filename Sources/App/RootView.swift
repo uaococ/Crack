@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  RootView.swift
-//  Crack root: WQ / hotd0g / About tabs.
+//  Facet root: WQ / hotd0g / About tabs.
 //
 
 import SwiftUI
