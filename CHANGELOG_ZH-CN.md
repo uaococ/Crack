@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md) | 简体中文
 
+## [0.2.5-20261219.1] - 2026-12-19
+
+### 优化
+
+- **一键刷新SpringBoard**：hotd0g 页的刷新入口改名为「一键刷新SpringBoard」，图标与文字改为黑色，点击后先弹确认框再注销，与 WQ 的「一键注销设备」共用同一套确认与注销代码。
+- **App Group 权限**：IPA 主二进制内置 `group.com.wq.hotd0g` App Group entitlement，tipa 同步带上，构建时校验缺失即失败。
+
 ## [0.2.5] - 2026-12-16
 
 ### 优化

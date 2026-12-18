@@ -2,6 +2,13 @@
 
 English | [简体中文](CHANGELOG_ZH-CN.md)
 
+## [0.2.5-20261219.1] - 2026-12-19
+
+### Improvements
+
+- **One-tap Refresh SpringBoard**: the hotd0g refresh entry is renamed, shown in black, and now asks for confirmation before respringing, sharing the same confirmation and respring code as the WQ entry.
+- **App Group entitlement**: the IPA binary now embeds the `group.com.wq.hotd0g` App Group entitlement (the tipa carries it too), and the build fails if it is missing.
+
 ## [0.2.5] - 2026-12-16
 
 ### Improved
