@@ -80,19 +80,6 @@ struct GestaltView: View {
                     }
                 }
 
-                if isRunningInLiveContainer() {
-                    Section {
-                        CompactAlert(
-                            title: "检测到当前运行在 LiveContainer 内",
-                            symbol: "shippingbox.circle.fill",
-                            text: "当前运行在 LiveContainer 内，若遇到容器授权失败，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。",
-                            color: .blue
-                        )
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                    }
-                }
-
                 Section {
                     HStack {
                         Text("本机型号")
