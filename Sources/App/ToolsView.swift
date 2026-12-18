@@ -42,8 +42,9 @@ struct ToolsView: View {
     private var utilityTools: [ToolEntry] {
         [
             ToolEntry(icon: "arrow.clockwise",
-                      title: "刷新 SpringBoard",
-                      action: { model.respring() }),
+                      title: "一键刷新SpringBoard",
+                      foregroundColor: .black,
+                      action: { model.confirmRespring(title: "确认一键刷新SpringBoard？") }),
         ]
     }
 
@@ -71,13 +72,14 @@ struct ToolsView: View {
             NavigationLink {
                 destination
             } label: {
-                ToolRow(icon: tool.icon, title: tool.title)
+                ToolRow(icon: tool.icon, title: tool.title, foregroundColor: tool.foregroundColor)
             }
             .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
         } else if let action = tool.action {
             Button(action: action) {
-                ToolRow(icon: tool.icon, title: tool.title)
+                ToolRow(icon: tool.icon, title: tool.title, foregroundColor: tool.foregroundColor)
             }
+            .buttonStyle(.plain)
             .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
         }
     }
@@ -88,12 +90,14 @@ private struct ToolEntry: Identifiable {
     let id = UUID()
     let icon: String
     let title: String
+    var foregroundColor: Color = .primary
     var destination: AnyView?
     var action: (() -> Void)?
 
-    init(icon: String, title: String, destination: AnyView? = nil, action: (() -> Void)? = nil) {
+    init(icon: String, title: String, foregroundColor: Color = .primary, destination: AnyView? = nil, action: (() -> Void)? = nil) {
         self.icon = icon
         self.title = title
+        self.foregroundColor = foregroundColor
         self.destination = destination
         self.action = action
     }
@@ -103,17 +107,18 @@ private struct ToolEntry: Identifiable {
 struct ToolRow: View {
     let icon: String
     let title: String
+    var foregroundColor: Color = .primary
 
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
                 .font(.system(size: 15, weight: .medium))
-                .foregroundStyle(.primary)
+                .foregroundStyle(foregroundColor)
                 .frame(width: 30, height: 30)
                 .facetGlassSurface(cornerRadius: 10)
             Text(title)
                 .font(.body)
-                .foregroundStyle(.primary)
+                .foregroundStyle(foregroundColor)
         }
         .padding(.vertical, 1)
     }

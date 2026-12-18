@@ -10,7 +10,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct GestaltView: View {
-    @EnvironmentObject private var mgr: GestaltManager
+    @EnvironmentObject private var app: AppModel
     @StateObject private var store = GestaltStore.shared
     @AppStorage("mgOverrideGates") private var mgOverrideGates = false
     @Environment(\.dismiss) private var dismiss
@@ -163,7 +163,7 @@ struct GestaltView: View {
 
                 Section {
                     Button("一键注销设备") {
-                        Alertinator.shared.alert(title: "确认一键注销设备？", body: "确认后将注销当前设备！", actionLabel: "确认注销", action: { mgr.shouldRespring = true })
+                        app.confirmRespring(title: "确认一键注销设备？")
                     }
                     .foregroundStyle(.black)
                     HStack(spacing: 8) {
@@ -449,7 +449,7 @@ struct GestaltView: View {
                         title: "已恢复并校验参数！",
                         body: details,
                         actionLabel: "立即注销",
-                        action: { mgr.shouldRespring = true }
+                        action: { app.respring() }
                     )
                 case .blocked(let title, let reason):
                     Alertinator.shared.alert(title: title, body: reason)
@@ -469,7 +469,7 @@ struct GestaltView: View {
                 print("[*] successfully overwrote and verified mobilegestalt!")
                 Haptic.shared.play(.soft)
                 store.mgCurrentDict = mgLoadData()
-                mgr.shouldRespring = true
+                app.respring()
             } else {
                 throw res.1
             }
@@ -483,4 +483,5 @@ struct GestaltView: View {
 
 #Preview {
     GestaltView()
+        .environmentObject(AppModel())
 }

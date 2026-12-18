@@ -38,10 +38,15 @@ final class AppModel: ObservableObject {
     @Published var diagnostics = ""
     @Published var isRespringing = false
 
-    /// Present the Gestalt respring view (direct trigger, no waiting wrapper).
+    /// Shared confirmation for the two respring entries (WQ and hotd0g).
+    func confirmRespring(title: String) {
+        Alertinator.shared.alert(title: title, body: "确认后将注销当前设备！", actionLabel: "确认注销", action: { [weak self] in self?.respring() })
+    }
+
+    /// Present the respring view (direct trigger, no waiting wrapper).
     func respring() {
         guard !isRespringing else { return }
-        FacetLog.shared.append("[springboard] respring requested (Gestalt)")
+        FacetLog.shared.append("[springboard] respring requested")
         isRespringing = true
     }
 
